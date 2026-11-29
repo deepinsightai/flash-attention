@@ -3,3 +3,12 @@ pandas>=2.1
 matplotlib>=3.8
 torch>=2.2
 pytest>=8.0
+triton>=3.0; sys_platform == 'linux'
+requests>=2.31
+transformers>=4.40
+datasets>=2.19
+# Versions used for the paper's results: PyTorch 2.8.0, CUDA 12.8, Triton 3.4.0.
+# The official FlashAttention kernels need an NVIDIA GPU and are installed separately:
+#   pip install flash-attn==2.8.3 --no-build-isolation   (FlashAttention-2)
+#   FlashAttention-1 (flash-attn 1.0.9) shares the module name, so it goes in its own environment.
+#   FlashAttention-3 (H100 only) is built from the hopper/ folder of the flash-attention repository.
