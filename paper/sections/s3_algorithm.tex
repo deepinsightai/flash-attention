@@ -1,0 +1,117 @@
+﻿% Section 3: one subsection per variant in order of appearance, each built on the standard-attention mathematics of 3.1. The four FlashAttention
+% versions share one subsection (3.6): core mathematics, the full forward and backward algorithm, and the innovation of each later version.
+%
+% Sources: Vaswani 2017; Milakov 2018; Wang 2020; Choromanski 2021; Rabe & Staats 2021; papers/1_*.txt (FA1), papers/2_*.txt (FA2, Algorithms 1-2),
+% papers/3_*.pdf (FA3, incoherent processing), papers/4_*.pdf (FA4, Eqs. 4-6). Worked example checked by hand: l_new = 0.368*1.135 + 1.135 = 1.553.
+\section{Attention Variants in Order of Appearance}
+\label{sec:fa}
+
+\subsection{Standard attention}
+\label{sec:std}
+% Sources: Vaswani 2017; docs/mathematical-preliminaries.md
+For one head, with $Q,K,V\in\mathbb{R}^{N\times d}$ and $\tau=1/\sqrt d$,
+\begin{equation}
+S=\tau QK^\top,\qquad P=\mathrm{softmax}(S),\ \ P_{ij}=\frac{e^{S_{ij}}}{\sum_k e^{S_{ik}}},\qquad O=PV,
+\label{eq:std}
+\end{equation}
+and a causal mask sets $S_{ij}=-\infty$ for $j>i$. Given $dO$, the backward pass is
+\begin{equation}
+\begin{gathered}dV=P^\top dO,\quad dP=dO\,V^\top,\quad dS=P\circ(dP-D\mathbf 1^\top),\\ dQ=\tau\,dS\,K,\quad dK=\tau\,dS^\top Q,\end{gathered}
+\label{eq:stdbwd}
+\end{equation}
+with $D_i=\sum_jP_{ij}dP_{ij}=dO_i^\top O_i$. The two matrix products cost $4N^2d$ FLOPs and the backward pass about $2.5\times$ that, the convention we use for throughput. The steps run as separate kernels, so $S$ and $P$ pass through HBM: extra memory $\Theta(N^2)$ and traffic $\Theta(Nd+N^2)$.
+
+\subsection{Online softmax}
+\label{sec:online}
+% Sources: Milakov & Gimelshein 2018
+A row's softmax needs its maximum and sum before any entry is normalized, which seems to need the whole row of $S$. The online form~\cite{milakov2018online} streams over blocks: if the part seen so far has maximum $m_{\rm old}$ and sum $\ell_{\rm old}$, and a new block has $m_{\rm blk}$ and $\ell_{\rm blk}$, then with $m_{\rm new}=\max(m_{\rm old},m_{\rm blk})$
+\begin{equation}
+\ell_{\rm new}=e^{m_{\rm old}-m_{\rm new}}\,\ell_{\rm old}+e^{m_{\rm blk}-m_{\rm new}}\,\ell_{\rm blk}.
+\label{eq:online}
+\end{equation}
+For the row $(1,3,2,0)$ in blocks $(2,0)$ and $(1,3)$, $\ell_{\rm new}=e^{-1}(1.135)+1.135=1.553=\sum_je^{s_j-3}$, the one-pass value. An output accumulator rescaled by the same factor stays exact for any block order.
+
+\subsection{Linformer}
+\label{sec:linformer}
+% Sources: Wang et al. 2020
+Linformer~\cite{wang2020linformer} changes the function: projections $E,F\in\mathbb{R}^{k\times N}$, $k\ll N$, compress the keys and values,
+\begin{equation}
+O=\mathrm{softmax}\!\big(\tau\,Q(EK)^\top\big)\,(FV),
+\end{equation}
+so the scores are $N\times k$: time $O(Nkd)$, memory $O(Nk)$. Each output mixes all positions, so there is no causal form. The paper learns $E,F$; our harness uses Gaussian ones.
+
+\subsection{Performer}
+\label{sec:performer}
+% Sources: Choromanski et al. 2021
+Performer~\cite{choromanski2021performer} replaces the softmax kernel by random features: with $w_i\sim\mathcal N(0,I_d)$ and $\phi(x)=m^{-1/2}e^{-\|x\|^2/2}\big(e^{w_1^\top x},\dots,e^{w_m^\top x}\big)$ applied to $q'=q/d^{1/4}$, $k'=k/d^{1/4}$, $\mathbb{E}[\phi(q')^\top\phi(k')]=e^{q^\top k/\sqrt d}$, and
+\begin{equation}
+\hat O=\mathrm{diag}\!\big(\phi(Q')(\phi(K')^\top\mathbf 1)\big)^{-1}\phi(Q')\big(\phi(K')^\top V\big),
+\end{equation}
+evaluated right to left, so no $N\times N$ matrix appears: time $O(Nmd)$. The estimate is unbiased but its variance grows with $\|q'+k'\|$, so accuracy depends on input scale.
+
+\subsection{Rabe--Staats}
+\label{sec:rabe}
+% Sources: Rabe & Staats 2021
+Rabe and Staats~\cite{rabe2021selfattention} keep the exact function of Eq.~\ref{eq:std} and change the schedule. For each query they process keys in chunks and carry $(v^\ast,s^\ast,m^\ast)$; for a chunk with scores $x_j=\tau\,q_i^\top k_j$,
+\begin{equation}
+\begin{gathered}m'=\max\!\big(m^\ast,\max_jx_j\big),\quad s'=e^{m^\ast-m'}s^\ast+\sum_je^{x_j-m'},\\ v'=e^{m^\ast-m'}v^\ast+\sum_je^{x_j-m'}v_j,\end{gathered}
+\end{equation}
+and $O_i=v^\ast/s^\ast$ at the end: Eq.~\ref{eq:online} applied to the output too. The full matrix is never stored, but each chunk is a separate framework operation whose scores pass through HBM, so traffic stays $\Theta(N^2)$: exact and memory-light, not I/O-aware.
+
+\subsection{FlashAttention}
+\label{sec:fa1}
+% Sources: papers/1_FlashAttention_2022_2205.14135.txt (Sections 3, 3.2, Theorem 2); papers/2 (Algorithms 1-2); papers/3 and 4 (abstracts, Sections 3.3 and 3.1)
+FlashAttention~\cite{dao2022flashattention} applies the recurrence of Eq.~\ref{eq:online} inside one fused kernel whose tiles stay on chip. $Q,O$ are split into $T_r=\lceil N/B_r\rceil$ blocks and $K,V$ into $T_c=\lceil N/B_c\rceil$ blocks with $B_c=\Theta(M/d)$, so that the blocks and the $B_r\times B_c$ score tile fit in $M$ elements of on-chip memory. The tile $S_{ij}=\tau Q_iK_j^\top$ and its exponentials exist only on chip, and only the output block and the row statistics return to HBM. Each $K,V$ block is loaded once and $Q,O$ are reloaded $\Theta(Nd/M)$ times, so
+\begin{equation}
+\text{HBM accesses}=\Theta\!\Big(\frac{N^2d^2}{M}\Big)\ \ \text{against}\ \ \Theta(Nd+N^2),
+\label{eq:io}
+\end{equation}
+for standard attention, a saving of about $M/d^2$ that no exact algorithm can asymptotically beat for all $M$. Extra memory is $O(N)$ and arithmetic is unchanged: FlashAttention removes traffic, not FLOPs. The backward pass stores only $Q,K,V,O$ and the row statistics, recomputes each tile on chip and applies Eq.~\ref{eq:stdbwd} tile by tile. Figure~\ref{alg:fwdbwd} gives both passes. \emph{FlashAttention-2}~\cite{dao2023flashattention2} swaps the loops (queries outside), keeps the output unnormalized and divides by $\ell_i$ once, stores only $L_i=m_i+\log\ell_i$, runs query blocks in parallel across the sequence and skips causal tiles above the diagonal. \emph{FlashAttention-3}~\cite{shah2024flashattention3} keeps this recurrence and overlaps data movement, matrix multiplication and softmax on Hopper's asynchronous units; for FP8 it adds block quantization (one scale per block) and incoherent processing, $(QM)(KM)^\top=QK^\top$ for a random orthogonal $M$, which spreads outliers before quantization. \emph{FlashAttention-4}~\cite{zadouri2026flashattention4} targets Blackwell: it emulates the exponential, $2^x=2^{\lfloor x\rfloor}2^{x-\lfloor x\rfloor}$ with a polynomial for the fractional part, rescales the output only when the running maximum grows by more than $\log_2256$, and uses tensor memory and a two-CTA matrix-multiply mode in the backward pass.
+
+\begin{figure*}[t]
+\small
+\begin{minipage}[t]{0.495\textwidth}
+\begin{algorithmic}[1]
+\Require $Q,K,V\in\mathbb{R}^{N\times d}$ in HBM; on-chip memory of $M$ elements
+\State $B_c\gets\lceil M/4d\rceil$, $B_r\gets\min(\lceil M/4d\rceil,d)$; $T_r\gets\lceil N/B_r\rceil$, $T_c\gets\lceil N/B_c\rceil$
+\State In HBM: $O\gets0$, $\ell\gets0$, $m\gets-\infty$; split $Q,O,\ell,m$ into $T_r$ blocks and $K,V$ into $T_c$ blocks
+\For{$j=1,\dots,T_c$}
+  \State Load $K_j,V_j$ from HBM to SRAM
+  \For{$i=1,\dots,T_r$} \Comment{skip if tile above the diagonal}
+    \State Load $Q_i,O_i,\ell_i,m_i$ to SRAM
+    \State $S_{ij}\gets\tau\,Q_iK_j^\top$ \Comment{on chip}
+    \State $\tilde m_{ij}\gets\mathrm{rowmax}(S_{ij})$; $\tilde P_{ij}\gets\exp(S_{ij}-\tilde m_{ij})$; $\tilde\ell_{ij}\gets\mathrm{rowsum}(\tilde P_{ij})$
+    \State $m_i^{\rm new}\gets\max(m_i,\tilde m_{ij})$; $\ell_i^{\rm new}\gets e^{m_i-m_i^{\rm new}}\ell_i+e^{\tilde m_{ij}-m_i^{\rm new}}\tilde\ell_{ij}$
+    \State $O_i\gets\mathrm{diag}(\ell_i^{\rm new})^{-1}\big(\mathrm{diag}(\ell_i)\,e^{m_i-m_i^{\rm new}}O_i+e^{\tilde m_{ij}-m_i^{\rm new}}\tilde P_{ij}V_j\big)$
+    \State Write $O_i$, $\ell_i\gets\ell_i^{\rm new}$, $m_i\gets m_i^{\rm new}$ to HBM
+  \EndFor
+\EndFor
+\State \Return $O$ (and $\ell,m$ for the backward pass)
+\end{algorithmic}
+\centerline{\textbf{(a) Forward pass}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.495\textwidth}
+\begin{algorithmic}[1]
+\Require $Q,K,V,O,dO\in\mathbb{R}^{N\times d}$, $\ell,m\in\mathbb{R}^N$ in HBM; on-chip memory of $M$ elements
+\State Block sizes and splits as in (a); $dQ,dK,dV\gets0$ in HBM, split like $Q,K,V$
+\For{$j=1,\dots,T_c$}
+  \State Load $K_j,V_j$ to SRAM; $d\tilde K_j\gets0$, $d\tilde V_j\gets0$
+  \For{$i=1,\dots,T_r$} \Comment{skip if tile above the diagonal}
+    \State Load $Q_i,O_i,dO_i,dQ_i,\ell_i,m_i$ to SRAM
+    \State $S_{ij}\gets\tau\,Q_iK_j^\top$; $P_{ij}\gets\mathrm{diag}(\ell_i)^{-1}\exp(S_{ij}-m_i)$ \Comment{recomputed}
+    \State $d\tilde V_j\gets d\tilde V_j+P_{ij}^\top dO_i$
+    \State $dP_{ij}\gets dO_i\,V_j^\top$; $D_i\gets\mathrm{rowsum}(dO_i\circ O_i)$
+    \State $dS_{ij}\gets P_{ij}\circ(dP_{ij}-D_i)$
+    \State $dQ_i\gets dQ_i+\tau\,dS_{ij}K_j$ \Comment{written to HBM}
+    \State $d\tilde K_j\gets d\tilde K_j+\tau\,dS_{ij}^\top Q_i$
+  \EndFor
+  \State Write $dK_j\gets d\tilde K_j$, $dV_j\gets d\tilde V_j$ to HBM
+\EndFor
+\State \Return $dQ,dK,dV$
+\end{algorithmic}
+\centerline{\textbf{(b) Backward pass}}
+\end{minipage}
+\caption{\label{alg:fwdbwd}FlashAttention forward and backward passes for one head~\cite{dao2022flashattention} (Algorithms 1 and 4 of that paper, with dropout omitted and a causal mask handled by skipping tiles). $S$, $\tilde P$, $P$, $dP$, $dS$ are $B_r\times B_c$ tiles that live only on chip; $\tau=1/\sqrt d$.}
+\end{figure*}
+
+

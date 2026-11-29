@@ -1,0 +1,54 @@
+\documentclass[sigconf]{acmart}
+% Final-paper assembly.
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+\setcopyright{none}
+\acmConference[COMP 9060]{COMP 9060 Group Project}{2026}{BCIT, Burnaby, BC, Canada}
+\acmYear{2026}
+\acmDOI{}
+\acmISBN{}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\newcommand{\pending}[1]{{\color{red}[Pending: #1]}}
+\newif\ifextra
+
+\begin{document}
+
+\title{Algorithm or Implementation? Measuring FlashAttention Across Versions, Libraries, and GPUs}
+
+\author{Bahaa Al-Juboori}
+\affiliation{\institution{British Columbia Institute of Technology}\city{Burnaby}\state{BC}\country{Canada}}
+\author{Shaaz E Jahan}
+\affiliation{\institution{British Columbia Institute of Technology}\city{Burnaby}\state{BC}\country{Canada}}
+\author{Jason Fakidis}
+\affiliation{\institution{British Columbia Institute of Technology}\city{Burnaby}\state{BC}\country{Canada}}
+\author{Aneet Kaur}
+\affiliation{\institution{British Columbia Institute of Technology}\city{Burnaby}\state{BC}\country{Canada}}
+
+\begin{abstract}
+% Sources: sections/experimental_final.tex and results_tables/
+FlashAttention computes exact softmax attention without writing the $N\times N$ score matrix to GPU memory. Its papers report large speedups and linear memory, and later versions claim further gains on newer GPUs. We test these claims on one NVIDIA A100-40GB and one H100 PCIe, with ten attention implementations in BF16, sequence lengths 512 to 65{,}536, both masks, and forward and backward passes, and write four algorithms in one toolchain (Triton) to separate algorithm from implementation. On the A100, official FlashAttention-2 is $3.0\times$ (non-causal) and $9.1\times$ (causal) faster than naive attention at 16K tokens, uses $85\times$ less memory and reaches 61--64\% of peak throughput. About 81\% of its forward-pass gain over a same-toolchain naive kernel comes from I/O-aware tiling, but not in the backward pass, and the share changes with the number of heads. FlashAttention-2 matches Performer's speed only up to 16K--32K tokens, with error orders of magnitude lower. FlashAttention-3 is $1.7$--$1.8\times$ faster than FlashAttention-2 on the H100 in the forward pass. Zeroing attention weights does not speed up attention; skipping blocks does.
+\end{abstract}
+
+\keywords{attention, FlashAttention, GPU, benchmarking, reproducibility}
+
+\maketitle
+
+\input{sections/s1_intro}
+\input{sections/s2_background}
+\input{sections/s3_algorithm}
+\input{sections/experimental_final}
+\input{sections/s6_discussion}
+\input{sections/s7_conclusion}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}
+
+
+
+
+
+

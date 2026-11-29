@@ -1,0 +1,26 @@
+﻿% Section 6, merged: the former experimental subsection "Cross-Question Analysis and Limitations" is folded in here.
+% Numbers are from sections/experimental_final.tex and results_tables/.
+\section{Discussion}
+\label{sec:discussion}
+
+% Sources: results_tables/rq2_nsight_bytes.csv, rq1_S1_FA2_speedups.csv, rq2_decomposition.csv, rq1_slopes_throughput.csv, prev_nsight_traffic_slopes.csv
+\textbf{What explains the results.} The speedup is set by how memory-bound the baseline is. Naive attention moves 70.6~GB through HBM at $N{=}8192$ and runs at 64\% of the memory bandwidth, so FlashAttention-2, which moves 1.08~GB and is limited by the tensor cores, gains $2.5\times$ in the forward pass, not $65\times$; the same limit keeps the speedup over naive attention near $3\times$ (non-causal). Memory follows the prediction of Section~\ref{sec:fa} (exponent $1.00$ against $1.99$), but runtime does not become linear ($N^{1.90}$), because FlashAttention removes traffic, not arithmetic. FlashAttention-1 shows the other side of the I/O model: it moves 88~GB at $d{=}128$, more than naive attention, which fits a traffic count proportional to $d^2/M$ that is unfavourable at a large head dimension, and it is only $1.2\times$ faster than naive attention. Our data fit this account but do not isolate it, because we did not vary $d$ in the traffic measurement.
+
+% Sources: results_tables/rq1_S1_FA2_speedups.csv, rq3_FA2_speedup_over_approx_S1.csv, rq4_speedups.csv
+\textbf{Where the modern algorithm wins and where baselines compete.} At $N\ge4$K, in forward+backward, FlashAttention-2 is the fastest exact method with the lowest memory, most of all with a causal mask against naive attention ($9.1\times$), and FlashAttention-3 is about $2\times$ faster again on an H100. Below about 1K tokens with 8 heads the SDPA kernels are faster, because the work is too small to fill the GPU. Above 16K--32K tokens non-causal Performer is faster, and Linformer from 2K, since both have a linear operation count; they pay for it with error above the output norm.
+
+% Sources: results_tables/final_rq6_panel.csv, rq5_lineage_tflops_forward.csv
+\textbf{Trade-offs and practical considerations.} FlashAttention buys speed and memory without changing the function, but not the arithmetic, so linear-time methods overtake it at long sequences. The benefit depends on the GPU generation (293 against 503~TFLOP/s on the H100). On Ampere, PyTorch's SDPA flash backend is within 5\% of the standalone library and needs no extra dependency. Speedups should be quoted with the baseline and the shape: the same kernel is $2.5\times$ to $6.1\times$ faster than ``naive attention'' depending on the naive implementation and the head count.
+
+\textbf{Unexpected finding.} Tiling gives almost nothing in the backward pass at 128 heads, and its gain depends on the head count and sequence length.
+
+% Sources: results_tables/audit.csv, audit_h100.csv, drift_repro_check.csv
+\textbf{Limitations.} We measured one layer on one A100 and one H100, one session each, not end-to-end training; the intervals show repeat noise only. The H100 clocks were unlocked, and the 8-head tiling numbers depend on tiles tuned at 128 heads. The Performer causal mode is a modified implementation that has not been independently reviewed, and the approximate methods were not trained. Real activations reach only $N{=}1024$. FlashAttention-4, FP8 and FP4 were not run, and no downstream model quality was measured.
+
+
+
+
+
+
+
+

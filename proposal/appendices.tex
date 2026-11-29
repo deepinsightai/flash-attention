@@ -1,0 +1,348 @@
+%% COMP 9060 Group Project -- Research Proposal: Supplementary Appendices
+%% Standalone companion to proposal.tex. Contains the theoretical comparison and
+%% the supporting mathematics (attention preliminaries, FlashAttention variants,
+%% and baselines), with algorithms and diagrams.
+%% Format: ACM Conference Proceedings Primary Article Template (acmart, sigconf)
+\documentclass[sigconf,nonacm]{acmart}
+
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+%% Italic run-in lead-in with normal paragraph spacing (acmart-safe).
+\newcommand{\lead}[1]{\textit{#1}\quad}
+\setlength{\parskip}{0.4\baselineskip}
+
+%% Diagrams.
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing}
+
+%% Algorithm pseudocode.
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\begin{document}
+
+\title{Supplementary Appendices: A Reproducibility Benchmark of the FlashAttention Family}
+
+\author{Bahaa Al-Juboori}
+\affiliation{%
+  \institution{British Columbia Institute of Technology}
+  \city{Burnaby}
+  \state{BC}
+  \country{Canada}}
+\author{Shaaz E Jahan}
+\affiliation{%
+  \institution{British Columbia Institute of Technology}
+  \city{Burnaby}
+  \state{BC}
+  \country{Canada}}
+\author{Jason Fakidis}
+\affiliation{%
+  \institution{British Columbia Institute of Technology}
+  \city{Burnaby}
+  \state{BC}
+  \country{Canada}}
+\author{Aneet Kaur}
+\affiliation{%
+  \institution{British Columbia Institute of Technology}
+  \city{Burnaby}
+  \state{BC}
+  \country{Canada}}
+\renewcommand{\shortauthors}{Al-Juboori, Jahan, Fakidis, Kaur}
+
+\begin{abstract}
+\itshape
+These supplementary appendices accompany the research proposal. They provide a
+theoretical comparison of attention methods and the supporting mathematics for
+standard attention, the FlashAttention variants, and the baselines, including
+concise algorithms and diagrams.
+\end{abstract}
+
+\maketitle
+
+\section{Theoretical Comparison of Attention Methods}
+\label{app:theory}
+
+\begin{table}[h]
+  \centering
+  \caption{Theoretical comparison of attention methods ($N$ = sequence length,
+  $d$ = head dimension, $M$ = SRAM size). ``Exact'' means it computes the same
+  function as standard attention.}
+  \label{tab:theory}
+  \small
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Method} & \textbf{Memory} & \textbf{Exact?} & \textbf{IO-aware?} \\
+    \midrule
+    Standard attention~\cite{vaswani2017attention}        & $O(N^2)$ & yes & no \\
+    Reformer~\cite{kitaev2020reformer}                     & $O(N\log N)$ & no & no \\
+    Performer~\cite{choromanski2021performer}              & $O(N)$ & no & no \\
+    Linformer~\cite{wang2020linformer}                     & $O(N)$ & no & no \\
+    Linear attn.~\cite{katharopoulos2020linear}            & $O(N)$ & no & no \\
+    Rabe-Staats~\cite{rabe2021selfattention}              & $O(\log N)$ & yes & no \\
+    FlashAttention~\cite{dao2022flashattention}            & $O(N)$ & yes & yes \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Mathematical Preliminaries for Attention}
+\label{app:prelim}
+Let $Q,K,V \in \mathbb{R}^{N\times d}$ be the query, key, and value matrices for a
+sequence of length $N$ with head dimension $d$. Scaled dot-product
+attention~\cite{vaswani2017attention} computes
+\begin{equation}
+  S = \frac{QK^\top}{\sqrt{d}} \in \mathbb{R}^{N\times N},\quad
+  P = \mathrm{softmax}(S),\quad
+  O = PV \in \mathbb{R}^{N\times d},
+\end{equation}
+where the softmax is applied row-wise. For a row $s \in \mathbb{R}^{N}$,
+\begin{equation}
+  \mathrm{softmax}(s)_j = \frac{e^{\,s_j - m}}{\sum_{k} e^{\,s_k - m}},\qquad
+  m = \max_k s_k,
+\end{equation}
+and subtracting the row maximum $m$ is the standard numerically stable form. A
+direct implementation stores the full $N\times N$ matrices $S$ and $P$, giving
+$O(N^2)$ memory and $O(N^2 d)$ compute (Algorithm~\ref{alg:standard}).
+
+\begin{algorithm}[h]
+\caption{Standard attention}
+\label{alg:standard}
+\begin{algorithmic}[1]
+\Require $Q,K,V \in \mathbb{R}^{N\times d}$ in HBM
+\State Load $Q,K$; compute $S = QK^\top/\sqrt{d}$; write $S$ to HBM
+\State Read $S$; compute $P = \mathrm{softmax}(S)$ row-wise; write $P$ to HBM
+\State Load $P,V$; compute $O = PV$; write $O$ to HBM
+\State \Return $O$
+\end{algorithmic}
+\end{algorithm}
+
+\noindent Every kernel materializes the full $N\times N$ matrix in HBM, so the
+HBM traffic is $\Theta(N^2)$ regardless of SRAM size.
+
+\paragraph{Online (streaming) softmax.}
+The key identity enabling tiled attention~\cite{milakov2018online} is that the
+softmax normalizer can be maintained incrementally. Processing scores in blocks,
+keep a running maximum $m$ and running denominator $\ell$. On seeing a new block
+with local maximum $m'$ and local sum $\ell'$, update
+\begin{equation}
+  m^{\text{new}} = \max(m, m'),\quad
+  \ell^{\text{new}} = e^{\,m - m^{\text{new}}}\ell + e^{\,m' - m^{\text{new}}}\ell',
+\end{equation}
+and rescale the accumulated output by $e^{\,m - m^{\text{new}}}$. The final result
+equals the exact softmax, computed without ever materializing a full row
+(Figure~\ref{fig:tiling}).
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, minimum width=9mm, minimum height=6mm, rounded corners=1pt},
+  qbox/.style={box, fill=black!8},
+  kvbox/.style={box, fill=black!3},
+  stat/.style={box, fill=black!12, minimum width=30mm},
+  >={Stealth[length=2mm]},
+]
+  \node[qbox] (q) at (0,0) {$Q_i$};
+  \node[below=1mm of q, font=\scriptsize] {in SRAM};
+  \node[kvbox] (kv1) at (2.1,0.5) {$K_1,V_1$};
+  \node[kvbox] (kv2) at (2.1,-0.1) {$K_2,V_2$};
+  \node[kvbox] (kv3) at (2.1,-0.7) {$\cdots$};
+  \node[above=1mm of kv1, font=\scriptsize] {streamed from HBM};
+  \node[stat] (st) at (5.6,0) {running $m_i,\ \ell_i,\ O_i$};
+  \draw[->] (q.east) -- ++(0.5,0) |- (kv2.west);
+  \draw[->] (kv1.east) -- ++(0.3,0) |- (st.west);
+  \draw[->] (kv2.east) -- (st.west);
+  \draw[->] (kv3.east) -- ++(0.3,0) |- (st.west);
+  \draw[->] (st.north) .. controls +(0,0.8) and +(0,0.8) .. (st.north west)
+    node[midway, above, font=\scriptsize] {online-softmax update};
+\end{tikzpicture}
+\caption{Tiling with online softmax. A query block $Q_i$ is held in fast SRAM
+while key/value blocks $K_j,V_j$ are streamed from HBM; each block updates the
+running statistics $(m_i,\ell_i,O_i)$ via the online-softmax recurrence, so the
+full $N\times N$ score matrix is never materialized.}
+\label{fig:tiling}
+\end{figure}
+
+\section{Mathematics of the FlashAttention Variants}
+\label{app:fa}
+All variants compute the \emph{same} function (Appendix~\ref{app:prelim}); they
+differ in how the computation is scheduled on the GPU. Each sketch below is
+concise and omits indexing detail.
+
+\paragraph{FlashAttention (FA1).}
+FA1~\cite{dao2022flashattention} tiles $Q,K,V$ into blocks that fit in on-chip
+SRAM and streams them, combining partial results with the online-softmax
+recurrence so the $N\times N$ matrix is never written to HBM
+(Algorithm~\ref{alg:fa1}, Figure~\ref{fig:blocks}).
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\scriptsize, >=Stealth]
+  \foreach \x/\lab in {0/$Q_1$,1.0/$Q_2$,2.0/$\cdots$,3.0/$Q_{T_r}$} {
+    \node[draw, fill=black!6, minimum width=9mm, minimum height=5mm] at (\x,0) {\lab};
+  }
+  \node[left=1mm] at (-0.55,0) {$Q$};
+  \foreach \x/\lab in {0/$K_1$,1.0/$K_2$,2.0/$\cdots$,3.0/$K_{T_c}$} {
+    \node[draw, fill=black!3, minimum width=9mm, minimum height=5mm] at (\x,-0.8) {\lab};
+  }
+  \node[left=1mm] at (-0.55,-0.8) {$K$};
+  \foreach \x/\lab in {0/$V_1$,1.0/$V_2$,2.0/$\cdots$,3.0/$V_{T_c}$} {
+    \node[draw, fill=black!3, minimum width=9mm, minimum height=5mm] at (\x,-1.6) {\lab};
+  }
+  \node[left=1mm] at (-0.55,-1.6) {$V$};
+  \draw[decorate, decoration={brace, amplitude=3pt}] (-0.45,0.3) -- (0.45,0.3)
+    node[midway, above, yshift=1pt] {$B_r$};
+  \draw[decorate, decoration={brace, amplitude=3pt, mirror}] (-0.45,-1.9) -- (0.45,-1.9)
+    node[midway, below, yshift=-1pt] {$B_c$};
+\end{tikzpicture}
+\caption{Block partitioning. $Q$ is split into $T_r=\lceil N/B_r\rceil$ row
+blocks and $K,V$ into $T_c=\lceil N/B_c\rceil$ column blocks; block sizes are
+chosen so that a $Q$ block and a $K,V$ block fit together in SRAM.}
+\label{fig:blocks}
+\end{figure}
+
+\begin{algorithm}[h]
+\caption{FlashAttention forward pass (simplified)}
+\label{alg:fa1}
+\begin{algorithmic}[1]
+\Require $Q,K,V \in \mathbb{R}^{N\times d}$ in HBM; SRAM size $M$
+\State Choose $B_c,B_r$ with $4B_c d \le M$; split $Q$ into $T_r$ row blocks and
+  $K,V$ into $T_c$ column blocks
+\For{$i = 1$ to $T_r$}
+  \State Initialize $O_i \gets 0$, $m_i \gets -\infty$, $\ell_i \gets 0$
+  \For{$j = 1$ to $T_c$}
+    \State Load $Q_i,K_j,V_j$ into SRAM; compute $S_{ij} = Q_iK_j^\top/\sqrt{d}$
+    \State $\tilde m_{ij} \gets \mathrm{rowmax}(S_{ij})$;\;
+      $\tilde P_{ij} \gets \exp(S_{ij}-\tilde m_{ij})$;\;
+      $\tilde\ell_{ij} \gets \mathrm{rowsum}(\tilde P_{ij})$
+    \State $m_i^{\text{new}} \gets \max(m_i,\tilde m_{ij})$
+    \State $\ell_i \gets e^{\,m_i-m_i^{\text{new}}}\ell_i
+      + e^{\,\tilde m_{ij}-m_i^{\text{new}}}\tilde\ell_{ij}$
+    \State $O_i \gets e^{\,m_i-m_i^{\text{new}}} O_i + \tilde P_{ij} V_j$;\;
+      $m_i \gets m_i^{\text{new}}$
+  \EndFor
+  \State $O_i \gets O_i / \ell_i$; write $O_i,m_i,\ell_i$ to HBM
+\EndFor
+\State \Return $O$
+\end{algorithmic}
+\end{algorithm}
+
+This yields $O(N)$ extra memory (Thm.~1) and $\Theta(N^2 d^2 M^{-1})$ HBM accesses
+for SRAM size $M$ (Thm.~2), far fewer than the $\Theta(N^2)$ of a naive kernel.
+The backward pass stores only $O$ and the statistics $(m,\ell)$ and
+\emph{recomputes} the attention tiles, trading extra compute for far less memory
+traffic.
+
+\paragraph{FlashAttention-2 (FA2).}
+FA2~\cite{dao2023flashattention2} keeps the FA1 recurrence but removes two
+inefficiencies that left FA1 at only $30$ to $50\%$ of peak FLOP/s on A100.
+First, it reduces non-matmul operations (the per-step rescaling), which are far
+more expensive per FLOP than matmul on Tensor Cores. Second, it swaps the loop
+order (outer loop over $Q$, inner over $K,V$) and parallelizes over the
+\emph{sequence} dimension, so a long sequence launches many thread blocks (for
+$N=8192$ and block $B_r=128$, $64$ blocks per head) and saturates the GPU even at
+batch size one. Warps split the query block (``split-$Q$'') instead of the keys,
+eliminating inter-warp synchronization, and causal masking lets whole future
+blocks be skipped. The result is roughly $2\times$ over FA1.
+
+\paragraph{FlashAttention-3 (FA3).}
+FA3~\cite{shah2024flashattention3} targets Hopper, whose Tensor Cores are
+asynchronous. It overlaps the two matmuls ($S=QK^\top$ and $O=PV$) with the
+softmax by \emph{warp specialization}: one warpgroup issues asynchronous matmul
+(WGMMA) instructions while another runs the softmax on the multi-function unit, in
+a ping-pong schedule, so Tensor Cores are not idle during the exponential. It adds
+FP8 low precision with block quantization and an in-kernel transpose to meet the
+Tensor-Core layout constraint. These give $1.5$ to $2\times$ over FA2 on H100.
+
+\paragraph{FlashAttention-4 (FA4).}
+FA4~\cite{zadouri2026flashattention4} co-designs the algorithm and kernel for
+Blackwell. There the per-tile cost of the matmul and of the exponential unit are
+\emph{co-bottlenecks} (for a $128^3$ tile each takes on the order of a thousand
+cycles), so speeding only one does not help. FA4 therefore attacks both: it
+pipelines matrix multiplication with the softmax so they run in parallel, offloads
+part of the exponential work onto FMA units that would otherwise be idle, and
+skips rescaling operations that do not affect the final result. It is implemented
+in a Python-embedded kernel DSL (CuTe-DSL).
+
+\section{Mathematics of the Baselines}
+\label{app:baselines}
+The baselines fall into two families: \emph{exact} methods that compute the same
+function as standard attention but with less memory, and \emph{approximate}
+methods that change the function to gain sub-quadratic cost. Naive attention is
+Algorithm~\ref{alg:standard}. Figure~\ref{fig:families} summarizes how each
+reorganizes the computation.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=3mm,
+  b/.style={draw, rounded corners, align=center, minimum height=7mm,
+    text width=20mm, inner sep=2pt}]
+  \node[b, fill=black!8] (naive) {Naive\\$O(N^2)$ mem\\exact};
+  \node[b, fill=black!4, right=of naive] (rs) {Rabe-Staats\\$O(\log N)$ mem\\exact, chunked};
+  \node[b, fill=black!4, right=of rs] (lin) {Linformer\\$O(Nk)$\\low-rank};
+  \node[b, fill=black!4, right=of lin] (perf) {Performer\\$O(N)$\\kernel RF};
+  \node[below=1mm of naive, text width=20mm, align=center] {exact};
+  \node[below=1mm of rs, text width=20mm, align=center] {exact};
+  \node[below=1mm of lin, text width=20mm, align=center] {approximate};
+  \node[below=1mm of perf, text width=20mm, align=center] {approximate};
+\end{tikzpicture}
+\caption{The four baselines by family. Naive and Rabe-Staats compute exact
+attention; Linformer and Performer approximate it for sub-quadratic cost.}
+\label{fig:families}
+\end{figure}
+
+\paragraph{Rabe-Staats memory-efficient attention (exact).}
+Rabe and Staats~\cite{rabe2021selfattention} keep the exact function but observe
+that the softmax statistics can be accumulated with the same online recurrence as
+FlashAttention (Appendix~\ref{app:prelim}), processing keys and values in chunks
+so the $N\times N$ matrix is never stored. This gives $O(\log N)$ memory for
+self-attention while \emph{time stays} $O(N^2)$; unlike FlashAttention it is not
+IO-aware (it does not tile for SRAM), which is exactly the gap our comparison
+isolates.
+\begin{algorithm}[h]
+\caption{Rabe-Staats single-query memory-efficient attention}
+\label{alg:rs}
+\begin{algorithmic}[1]
+\Require query $q$, keys/values $K,V$ in chunks $K_j,V_j$
+\State $m \gets -\infty$,\; $\ell \gets 0$,\; $o \gets 0$
+\For{each chunk $j$}
+  \State $s_j \gets qK_j^\top/\sqrt{d}$;\; $m' \gets \max(m, \max s_j)$
+  \State $o \gets e^{\,m-m'} o + \sum \big(e^{\,s_j - m'}\big) V_j$
+  \State $\ell \gets e^{\,m-m'}\ell + \sum e^{\,s_j - m'}$;\; $m \gets m'$
+\EndFor
+\State \Return $o/\ell$
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Linformer low-rank attention (approximate).}
+Linformer~\cite{wang2020linformer} uses the empirical observation that the
+attention matrix is approximately low-rank. It introduces learned projection
+matrices $E,F \in \mathbb{R}^{k\times N}$ (with $k \ll N$) that compress the keys
+and values along the sequence dimension before attention:
+\begin{equation}
+  O = \mathrm{softmax}\!\left(\frac{Q (EK)^\top}{\sqrt{d}}\right) (FV).
+\end{equation}
+The score matrix is now $N\times k$ rather than $N\times N$, giving $O(Nkd)$ time
+and $O(Nk)$ memory, linear in $N$. The approximation error depends on how well the
+true attention is captured by rank $k$.
+
+\paragraph{Performer / FAVOR+ (approximate).}
+Performer~\cite{choromanski2021performer} linearizes attention with a random
+feature map $\phi(\cdot)$ chosen so that
+$\phi(q)^\top\phi(k) \approx \exp(q^\top k/\sqrt{d})$ (the FAVOR+ construction,
+using positive orthogonal random features for an unbiased estimate). Writing
+$Q' = \phi(Q)$ and $K' = \phi(K)$, the associativity of matrix multiplication lets
+the computation avoid the $N\times N$ product:
+\begin{equation}
+  O = \widehat{D}^{-1}\, Q'\big(K'^\top V\big),\qquad
+  \widehat{D} = \mathrm{diag}\!\big(Q'(K'^\top \mathbf{1}_N)\big).
+\end{equation}
+Computing $K'^\top V$ first costs $O(N m d)$ for $m$ random features, linear in
+$N$. Like Linformer, Performer trades exactness for scalability, which is the
+trade-off our accuracy measurements quantify.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,91 @@
+﻿% Experimental Evaluation, final-paper version: one plot per research question (RQ1-RQ7), simple method notes, and a conclusion per question.
+% Results are limited to the A100 and the H100 (additional A100 sessions are used only to check consistency). No individual's name appears in the text.
+%
+% Every number comes from a CSV in results_tables/ (the `% src:` line above each paragraph names it). Needs booktabs and graphicx (acmart loads both).
+% Bib keys are those of group-project/paper/references.bib. Figures: scripts/paper_figures_final.py.
+
+\section{Experimental Evaluation}
+\label{sec:experiments}
+
+\subsection{Application and Implementation}
+\label{sec:application}
+
+% Sources: docs/study-parameters.md; results_tables/audit.csv
+We benchmark one attention layer in isolation on a single GPU, as the FlashAttention papers do, for forward, backward and forward+backward, with and without a causal mask. The CUDA kernels are reused: the official \texttt{flash-attn} 2.8.3 and 1.0.9~\cite{flashattn_repo}, the official FlashAttention-3 build on the H100, and PyTorch's SDPA backends~\cite{pytorch_sdpa}. Naive attention, Rabe--Staats (chunks 1024 and 4096), Performer ($m{=}621\approx d\ln d$) and Linformer ($k=\min(256,N)$, Gaussian projection) are PyTorch implementations tested against an FP64 reference. For RQ2 we wrote naive, Rabe--Staats, FlashAttention-1 and FlashAttention-2 in Triton~\cite{tillet2019triton}, adapting the official fused-attention tutorial, so that algorithm and code quality can be compared in one toolchain; tile sizes were tuned per kernel at 128 heads. Four adaptations were needed: (i)~FlashAttention-1 and -2 share the \texttt{flash\_attn} module name, so FlashAttention-1 runs in a separate environment. (ii)~Our first Triton FlashAttention-2 backward used atomic adds and took about $16\times$ its forward time; we rewrote it as separate $dK/dV$ and $dQ$ kernels. (iii)~Slicing in the PyTorch Performer made autograd copy whole tensors; \texttt{torch.split} left the output unchanged and made causal forward+backward at 64K about $20\times$ faster. (iv)~cuDNN's backward crashed at $2^{30}$ elements per tensor, and the H100 clocks could not be locked.
+\subsection{Experimental Design and Parameters}
+\label{sec:setup}
+
+% Sources: results_tables/audit.csv, audit_h100.csv
+Every timing is a GPU attention call on random inputs; timing does not depend on the values. We measured the time and the peak extra memory of each call and, for the accuracy questions, the error against an FP64 reference. The primary machine is one NVIDIA A100-SXM4-40GB (PyTorch 2.8.0, CUDA 12.8, Triton 3.4.0, \texttt{flash-attn} 2.8.3.post2 and 1.0.9, BF16). FlashAttention-3 was measured on one H100 PCIe 80GB with the same software.
+We report the median of 10 timed repeats after 3 warm-ups (RQ3 time bars: 5 repeats after 2 warm-ups). Spread is drawn in every plot: the interquartile range (IQR) as a band (RQ1, RQ5), a 95\% bootstrap interval for ratios (RQ2, RQ4, RQ6, RQ7 window and fused; 2000 resamples), and the minimum to maximum of the repeats (RQ3 time bars; RQ7 dense dropout over five seeds); a band narrower than the line is not visible. Error values are one deterministic number per input (one random draw), so they have no spread. A speedup is the ratio of two medians measured on the same machine in the same session. An exponent is the slope of $\log$ median against $\log N$ for $N\ge4096$. Throughput uses the FLOP counts of Section~\ref{sec:std} (halved for a causal mask) against the A100's 312~TFLOP/s BF16 peak. Ratios are never formed between the two GPUs.
+
+\begin{table*}[t]
+  \caption{The experiments in plain terms. S1: $B{=}1$, 8 heads, $d{=}128$; S2: $d{=}64$; S3: $B{=}8$, 32 heads; S4: $B{=}64$, 16 heads, $d{=}64$ ($B$: batch size, $d$: head dimension, $N$: sequence length).}
+  \label{tab:experiments}
+  \footnotesize\setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}p{0.04\textwidth}p{0.50\textwidth}p{0.42\textwidth}@{}}
+  \toprule
+  & What we compare and measure & Settings \\
+  \midrule
+  RQ1 & FlashAttention-2 against nine other implementations; time, peak memory, TFLOP/s; both masks & A100, BF16, forward+backward, S1 (S2--S4 also); $N=512$ to 65{,}536 \\
+  RQ2 & Four algorithms in Triton against their PyTorch or official versions; time, HBM traffic (Nsight Compute) & A100, $d{=}128$, 128 heads (8 also); $N=1$K to 16K; three pass types \\
+  RQ3 & Performer and Linformer against FlashAttention-2; error against FP64, forward time, time against $N$ & $N{=}16384$ (error), S1 (time); features 64--2048, projection 64--1024, input scale 0.25 and 1.0 \\
+  RQ4 & FlashAttention-2 over naive attention and over the memory-efficient kernel; causal and non-causal & BF16, forward+backward; $N$, mask, shapes S1--S4 \\
+  RQ5 & FlashAttention-1 and -2 (A100); FlashAttention-2 and -3 (H100 PCIe); throughput and ratio & S1, forward, non-causal; $N=512$ to 65{,}536 \\
+  RQ6 & PyTorch SDPA backends against the standalone kernel on both GPUs; fp16 against bf16; a rerun in one session & S1, forward+backward; $N$, GPU, precision \\
+  RQ7 & Dropout after the softmax; FlashAttention-2 with a sliding window; with fused dropout; speedup, error against FP64 & Dropout: FP32, one head, $d{=}64$, $N\le1024$, seeds 42--46, $p=0$ to 0.9. Others: S1, BF16, forward, $N=1$K to 64K \\
+  \bottomrule
+  \end{tabular}
+\end{table*}
+
+\subsection{Results and Conclusions by Research Question}
+\label{sec:results}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_final_A.pdf}
+  \caption{One plot per research question, A100-40GB. \textbf{RQ1}: forward+backward time against $N$ (S1, non-causal, median and IQR); the legend gives each method's fitted memory exponent and its throughput at $N{=}16$K as a share of the 312~TFLOP/s peak. \textbf{RQ2}: the same-stack Triton comparison at $N{=}4096$, non-causal: tiling (Triton naive over Triton FlashAttention-2, blue 128 heads, red open 8 heads) and engineering (Triton over official FlashAttention-2, grey). \textbf{RQ3}: relative error against forward time at $N{=}16384$ for Performer and Linformer as their size varies (solid: input standard deviation 1.0; dashed: 0.25); the black point is FlashAttention-2. Above the dotted line the error exceeds the output's norm. \textbf{RQ4}: FlashAttention-2's speedup over naive attention (solid) and over the memory-efficient kernel (dashed), non-causal (blue) and causal (red), with 95\% bands. Spread: RQ1 shaded IQR (narrower than the line for most points); RQ2 bars are 95\% bootstrap intervals; RQ3 horizontal bars are the minimum to maximum of five timed repeats (the error has no spread: one deterministic value per input).}
+  \label{fig:A}
+\end{figure*}
+
+% Sources: results_tables/rq1_S1_summary.csv, rq1_S1_FA2_speedups.csv, rq1_slopes_throughput.csv, rq1_memory_ratio_by_shape.csv, prev_agreement_absolute_S1.csv
+\noindent\textbf{RQ1: Does FlashAttention deliver lower runtime, higher throughput, and $O(N)$ rather than $O(N^2)$ memory than the baselines?} \emph{Method.} We timed ten implementations over eight lengths and four shapes (Figure~\ref{fig:A}, RQ1). \emph{Result.} At $N{=}16$K, non-causal forward+backward takes 20.1~ms with FlashAttention-2 and 60.3~ms with naive attention, $3.00\times$ ($9.09\times$ causal), at 61\% of peak throughput (64\% at large $N$) against 20\% for naive attention. Memory grows with exponent $1.00$ for FlashAttention-2 and $1.99$ for naive attention (193~MB against 16.4~GB at 16K, $85\times$ less), and FlashAttention-2 runs to $N{=}65{,}536$ where naive attention fails above 16K. Runtime still grows as $N^{1.90}$. Rabe--Staats, Performer and Linformer are also linear or flatter in memory (Rabe--Staats $25\times$ slower). Timings are consistent across multiple A100 sessions (217 configurations, median difference 0.3\%). \emph{Conclusion.} Yes for exact attention: FlashAttention-2 is the fastest exact method from 4K tokens, it reaches 61--64\% of peak throughput where the non-flash exact kernels reach 2--50\%, and its memory is linear. The speedup over naive attention is bounded near $3\times$ (non-causal) because the number of operations is unchanged, and linear memory is not unique to it.
+
+% Sources: results_tables/rq2_decomposition.csv, rq2_ratios_all.csv, rq2_ratios_by_heads.csv, rq2_nsight_bytes.csv, prev_nsight_traffic_slopes.csv
+\noindent\textbf{RQ2: How much of FlashAttention's advantage comes specifically from I/O-aware tiling, as opposed to implementation engineering, when isolated against exact attention that is not I/O-aware?} \emph{Method.} To separate the idea from the code, we wrote four algorithms in one toolchain (Triton) and compared each with the PyTorch or official version of the same algorithm; \emph{tiling} is Triton naive over Triton FlashAttention-2 and \emph{engineering} is Triton over official FlashAttention-2. \emph{Result.} For the non-causal forward pass at $N{=}8192$, 128 heads, tiling gives $2.51\times$ and engineering a further $1.23\times$ (tiling is 81\% of the gap in log terms); HBM traffic falls $65\times$ (70.6 to 1.08~GB) but runtime only $2.5\times$, because FlashAttention-2 becomes compute-limited (59\% of peak SM throughput, 2\% of HBM bandwidth) while naive attention is bandwidth-limited (64\%). Nsight traffic against $N$ grows with exponent $2.26$ for naive attention and $1.15$ for FlashAttention-2. In the backward pass tiling gives only $1.06\times$ at 128 heads, and for forward+backward it ($1.35\times$) is smaller than engineering ($1.50\times$). At 8 heads the forward tiling ratio is $1.65\times$ at 2K and rises to $3.5\times$ at 32K, and the backward pass is slower than naive attention ($0.76\times$) at 2K (Figure~\ref{fig:A}, RQ2, shows $N{=}4096$). \emph{Conclusion.} Most of the forward-pass advantage is I/O-aware tiling, but not the backward pass, and the share depends on the number of heads, $N$ and the baseline: the same official kernel is $2.5\times$ to $6.1\times$ faster than ``naive attention'', depending on which naive implementation is used. The split is for the tiles we tuned; we did not run the tile-size ablation.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_final_B.pdf}
+  \caption{\textbf{RQ5}: forward throughput of each FlashAttention version on the GPU it ran on, non-causal, S1 (the two GPUs are plotted side by side and never divided). \textbf{RQ6}: PyTorch backend time over the standalone kernel's time, non-causal forward+backward, S1; above 1 means the standalone kernel helps (A100: official FlashAttention-2, solid; H100: FlashAttention-3, dashed open). \textbf{RQ7}: speedup over the dense run against the fraction of attention blocks computed, A100. Dense dropout (every $p>0$) computes every block and is plotted at a fraction of about 1 with a small horizontal offset for visibility; the dotted line is the ideal $1/$fraction. Spread: RQ5 shaded IQR; RQ6 shaded 95\% bootstrap interval; RQ7 bars are 95\% bootstrap intervals (window, fused) and the minimum to maximum over five seeds (dense dropout, which includes the outlier seed).}
+  \label{fig:B}
+\end{figure*}
+
+% Sources: results_tables/rq3_pareto.csv, rq3_error_vs_N.csv, rq3_FA2_speedup_over_approx_S1.csv
+\noindent\textbf{RQ3: Does FlashAttention match the efficiency of approximate attention methods while introducing no approximation error?} \emph{Method.} We varied the size of each approximation (Performer's random features, Linformer's projection) and plotted error against forward time (Figure~\ref{fig:A}, RQ3), then timed forward+backward against $N$. \emph{Result.} FlashAttention-2 has relative error $0.0023$ (the BF16 rounding level) at every $N$ up to 32K. Performer's error is $10.7$--$13.6$ at input standard deviation 1.0 whatever the feature count, and $0.026$ to $0.163$ at 0.25; Linformer's Gaussian projection gives $72$ to $498$ ($k{=}256$) and grows with $N$. In time, FlashAttention-2 beats Performer up to $N{=}16$K ($1.56\times$) and is slower from 32K ($0.82\times$; $2.4\times$ slower at 64K); with a causal mask it is still $3.1\times$ faster at 64K. Linformer is faster from 2K tokens ($49\times$ at 64K). FlashAttention-2 uses less memory than both. \emph{Conclusion.} Partly: FlashAttention-2 matches the approximations' speed only up to about 16K--32K tokens (non-causal), not Linformer's beyond 2K, and its error is orders of magnitude lower. These are untrained approximations with random Gaussian projections, so the result says nothing about trained-model quality.
+
+% Sources: results_tables/rq4_speedups.csv, rq4_speedups_both_sessions.csv, rq4_causal_ratio_S1_N16K.csv, team_mask_and_backward_ratios.csv
+\noindent\textbf{RQ4: Does FlashAttention's advantage grow with sequence length, and does it differ between causal and non-causal masking?} \emph{Method.} We computed the speedup of FlashAttention-2 over two baselines, with and without a causal mask, for all lengths and four shapes (Figure~\ref{fig:A}, RQ4). \emph{Result.} Over naive attention the non-causal speedup rises from $0.97\times$ at 512 to $3.41\times$ at 8K ($3.00\times$ at 16K; the dip is consistent across multiple sessions) and the causal speedup from $1.23\times$ to $9.09\times$. Over the memory-efficient kernel it levels at $2.4$--$2.5\times$ from 4K for both masks. At 16K the fused kernels take $0.48$--$0.55$ of their non-causal time with a causal mask, naive attention $1.60\times$ longer. With 8 heads and batch 1 FlashAttention-2 is slower than the memory-efficient kernel below 1K tokens ($0.59\times$ at 512), but with large batches it is $2.2$--$2.6\times$ faster from 512. \emph{Conclusion.} The advantage grows with $N$ and then saturates; the mask changes it only against a baseline that cannot skip masked blocks, and the small-$N$ result depends on the shape.
+
+
+
+% Sources: results_tables/rq5_FA3_over_FA2_H100.csv, rq5_lineage_tflops_forward.csv, rq1_S1_FA2_speedups.csv, rq2_fa1_to_fa2.csv, audit_h100.csv
+\noindent\textbf{RQ5: Does each FlashAttention version reproduce its claimed gain over its predecessor across GPU generations?} \emph{Method.} Each version is compared with its predecessor on one machine: FlashAttention-1 and -2 on the A100, FlashAttention-2 and -3 on an H100 PCIe (Figure~\ref{fig:B}, RQ5). \emph{Result.} FlashAttention-2 is $2.1$--$2.5\times$ faster than FlashAttention-1 for forward+backward ($N\ge4$K, non-causal) and $3.4\times$ in the forward pass at 16K; with 128 heads the forward ratio is $3.3$ to $3.6\times$ consistently across multiple A100 sessions. On the H100, FlashAttention-3 is $1.72$--$1.80\times$ faster than FlashAttention-2 in the non-causal forward pass and $1.51$--$1.88\times$ in the backward pass for $N\ge4$K, inside the paper's $1.5$--$2.0\times$ and $1.5$--$1.75\times$~\cite{shah2024flashattention3}, peaking at 503 against 293~TFLOP/s. \emph{Conclusion.} The FlashAttention-1 to -2 and -2 to -3 gains reproduce on Ampere and Hopper. FlashAttention-4 was not tested: it targets Blackwell~\cite{zadouri2026flashattention4}, which we did not run. H100 FlashAttention-2 timings are noisy below 4K tokens (IQR up to 85\% of the median), so ratios there are not interpreted.
+
+% Sources: results_tables/final_rq6_panel.csv, rq6_sdpa_vs_official_both_sessions.csv, prev_precision_fp16_vs_bf16.csv, drift_repro_check.csv
+\noindent\textbf{RQ6: What are the practical limits of adoption (hardware dependence, precision, reproducibility), and how much benefit remains over cuDNN and PyTorch SDPA, which already incorporate these techniques?} \emph{Method.} We timed PyTorch's SDPA backends against the standalone kernel on both GPUs (Figure~\ref{fig:B}, RQ6), compared fp16 with bf16 (128 heads), and reran FlashAttention-2 inside one session. \emph{Result.} On the A100 SDPA flash is within 5\% of the standalone FlashAttention-2 from 4K tokens, cuDNN $1.28\times$ slower and the memory-efficient kernel $2.4\times$ slower; at 512 tokens the SDPA backends are the faster ones ($0.57\times$). On the H100, FlashAttention-3 is $1.6$--$2.2\times$ faster than SDPA flash and $1.1$--$1.5\times$ faster than cuDNN. fp16 is as fast as bf16 with $8\times$ lower forward error. Inside our A100 session a late rerun matched the main run within 3\% for forward+backward but was $23$--$28\%$ slower for non-causal forward, for an unknown reason. \emph{Conclusion.} The benefit of the standalone kernel depends on the GPU generation: about 5\% on Ampere, up to $2.2\times$ on Hopper. Precision changes error, not speed. Because forward timings drifted inside one session, claims rest on forward+backward ratios from one machine and session.
+
+% Sources: results_tables/sparsity_gpu_arms.csv, sparsity_dropout_summary.csv, sparsity_dropout_seed_spread.csv, rq3_error_vs_N.csv
+\noindent\textbf{RQ7: Does sparsity in the attention weights make attention faster, and does it matter whether the zeros are skipped or merely stored?} \emph{Method.} Dropout after the softmax zeroes a random share $p$ of the weights of dense attention (lengths 128 to 1024, $p$ from 0 to 0.9, five seeds, same masks across runs). We added FlashAttention-2 with a sliding window of 256 or 1024 tokens (it skips whole blocks) and with fused dropout (Figure~\ref{fig:B}, RQ7). \emph{Result.} Zeroing weights does not speed up dense attention: the speedup is $0.84$--$0.85$ on the A100 for every $p>0$ and every length (apart from one unexplained outlier seed at $0.27$, $N{=}256$), the cost of one extra pass over the weights (about 19\% more time), and the output's deviation from dense FP64 attention rises with $p$ ($0.313$ at $N{=}128$, $0.120$ at $N{=}1024$, $p{=}0.9$). Skipping blocks does help: a 256-token window is $2.75\times$ faster at $N{=}4096$ and $62.9\times$ at 64K, at $35$--$70\%$ of the ideal $1/$fraction speedup, while fused dropout computes every block and runs at $0.80$--$0.83\times$. Every exact method agrees with FP64 at the BF16 level to 32K tokens. \emph{Conclusion.} Sparsity only pays if the kernel can skip work; zeroing values does not. The window arm changes the output and we did not measure its accuracy, and the gradient check of the backward pass was not run.
+
+
+
+
+
+
+
+
+
+
+
+

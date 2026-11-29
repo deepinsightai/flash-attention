@@ -1,0 +1,14 @@
+﻿% Section 2. The classical baselines and the modern algorithm now have their own
+% subsections, in order of appearance, in Section 3.
+\section{Background and Related Work}
+\label{sec:background}
+
+% Sources: docs/mathematical-preliminaries.md
+{\sloppy\textbf{Problem.} Given $Q,K,V\in\mathbb{R}^{N\times d}$, attention computes $O=PV$, where $P=\mathrm{softmax}(QK^\top/\sqrt d)$ is applied to each row and, for autoregressive models, a causal mask removes the entries above the diagonal. Training also needs the gradients of $Q$, $K$ and $V$.}
+
+\textbf{Context.} Attention~\cite{vaswani2017attention} replaced recurrent sequence models. Its quadratic cost motivated low-rank and kernel approximations~\cite{wang2020linformer,choromanski2021performer}. Systems work then showed that on GPUs the bottleneck is data movement: a kernel is memory-bound when its arithmetic per byte moved is below the machine's ratio of compute to bandwidth~\cite{williams2009roofline}, which is true of the softmax and other element-wise steps of a Transformer~\cite{ivanov2021datamovement}. FlashAttention applies the I/O model~\cite{aggarwal1988io}, which counts transfers between a small fast memory and a large slow one. Section~\ref{sec:fa} presents each attention variant we study, in the order it appeared, as a change to standard attention.
+
+
+
+
+

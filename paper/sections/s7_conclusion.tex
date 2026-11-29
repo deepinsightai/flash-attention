@@ -1,0 +1,8 @@
+﻿% Section 7.
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+% Sources: sections/experimental_final.tex
+On an A100, official FlashAttention-2 reproduces the main published claims at head dimension 128 in BF16: $3.0\times$ ($9.1\times$ causal) faster than naive attention at 16K tokens, $85\times$ less memory and 61--64\% of peak throughput (RQ1). About 81\% of its forward-pass gain is I/O-aware tiling, but not the backward pass, and the share depends on the head count (RQ2). It matches Performer's speed only to about 16K--32K tokens, with far lower error (RQ3), and its advantage saturates with length, with a causal mask mattering only against baselines that cannot skip blocks (RQ4). The gains of FlashAttention-2 over -1 and -3 over -2 reproduce (RQ5); the standalone library adds about 5\% over PyTorch on an A100 and up to $2.2\times$ on an H100 (RQ6); and skipping blocks, not zeroing weights, speeds attention up (RQ7). Exact attention is faster because it stops being memory-bound, so a speedup should be quoted with its baseline, shape and GPU.
+
+{\sloppy\textbf{Future work.} Run the tile-size ablation and re-tune at 8 heads; lock the H100 clocks and run FlashAttention-1 on it; test FlashAttention-4 on a B200 and FP8 on the H100; vary the head dimension in the traffic measurement; train Performer and Linformer; and measure end-to-end training throughput.}

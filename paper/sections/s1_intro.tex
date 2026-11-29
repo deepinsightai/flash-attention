@@ -1,0 +1,17 @@
+﻿% Section 1 (Abstract is in final_paper.tex).
+% Facts are tied to: papers/1_FlashAttention (abstract, intro), results in sections/experimental_final.tex.
+\section{Introduction}
+\label{sec:intro}
+
+% Sources: papers/1_FlashAttention_2022_2205.14135.txt (intro); docs/mathematical-preliminaries.md
+Self-attention~\cite{vaswani2017attention} compares every query with every key. For sequence length $N$ and head dimension $d$ it performs $O(N^2d)$ arithmetic, and a direct implementation writes an $N\times N$ score matrix to GPU high-bandwidth memory (HBM) and reads it back for the softmax and for the product with the values. On current GPUs the time goes mainly to moving that matrix, not to computing with it~\cite{ivanov2021datamovement}.
+
+Three families of remedy exist. \emph{Naive} attention runs the three steps as separate kernels. \emph{Exact but not I/O-aware} methods change the schedule and keep the function, for example by processing keys in chunks~\cite{rabe2021selfattention}. \emph{Approximate} methods change the function to reach linear cost, with low-rank projections~\cite{wang2020linformer} or random features~\cite{choromanski2021performer}. FlashAttention~\cite{dao2022flashattention} is exact, but it also counts reads and writes between HBM and on-chip memory and tiles the computation so that scores never leave the chip. Its authors report a $3\times$ speedup on GPT-2 and linear memory; later versions report gains from work partitioning~\cite{dao2023flashattention2} and newer hardware~\cite{shah2024flashattention3,zadouri2026flashattention4}.
+
+Whether those gains reproduce on other settings, and which part comes from the algorithm and which from engineering, are open questions. We study seven research questions, stated in full in Section~\ref{sec:results} (RQ1 to RQ7), and make three contributions.
+\begin{itemize}
+\item \textbf{A controlled comparison against classical and approximate attention} (RQ1: runtime, throughput and memory; RQ3: exact against approximate; RQ4: sequence length and masking). On one A100, FlashAttention-2 is $3.0\times$ ($9.1\times$ causal) faster than naive attention at 16K tokens with $85\times$ less memory; its advantage grows with length and then saturates, and it matches Performer's speed only up to 16K--32K tokens, with far lower error.
+\item \textbf{A separation of algorithm from implementation} (RQ2: tiling against engineering; RQ7: zeroed against skipped work). Writing four algorithms in one toolchain (Triton) shows that I/O-aware tiling accounts for about 81\% of the forward-pass gain, little of the backward pass, and a share that depends on the number of heads. Zeroing attention weights does not speed attention up ($0.84\times$), whereas skipping blocks does (up to $62.9\times$).
+\item \textbf{A check across versions, GPUs and libraries} (RQ5: each version against its predecessor; RQ6: practical limits and the benefit over cuDNN and PyTorch). FlashAttention-2 over -1 and -3 over -2 reproduce on an A100 and an H100; the standalone library adds about 5\% over PyTorch's flash backend on the A100 and up to $2.2\times$ on the H100; and we report where results do not transfer.
+\end{itemize}
+
