@@ -1,0 +1,24 @@
+$ /home/ubuntu/bench-venv/bin/python -u -m scripts.gradient_check --out /home/ubuntu/session_a100x/gradcheck
+/home/ubuntu/bench-venv/lib/python3.12/site-packages/torch/autograd/graph.py:829: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:179.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+FAIL flash_attn_v3 noncausal N=512 d=64: ModuleNotFoundError("No module named 'flash_attn_interface'")
+FAIL flash_attn_v3 causal N=512 d=64: ModuleNotFoundError("No module named 'flash_attn_interface'")
+FAIL flash_attn_v3 noncausal N=1024 d=64: ModuleNotFoundError("No module named 'flash_attn_interface'")
+FAIL flash_attn_v3 causal N=1024 d=64: ModuleNotFoundError("No module named 'flash_attn_interface'")
+FAIL flash_attn_v3 noncausal N=2048 d=64: ModuleNotFoundError("No module named 'flash_attn_interface'")
+FAIL flash_attn_v3 causal N=2048 d=64: ModuleNotFoundError("No module named 'flash_attn_interface'")
+done d=64
+FAIL flash_attn_v3 noncausal N=512 d=128: ModuleNotFoundError("No module named 'flash_attn_interface'")
+FAIL flash_attn_v3 causal N=512 d=128: ModuleNotFoundError("No module named 'flash_attn_interface'")
+FAIL flash_attn_v3 noncausal N=1024 d=128: ModuleNotFoundError("No module named 'flash_attn_interface'")
+FAIL flash_attn_v3 causal N=1024 d=128: ModuleNotFoundError("No module named 'flash_attn_interface'")
+FAIL flash_attn_v3 noncausal N=2048 d=128: ModuleNotFoundError("No module named 'flash_attn_interface'")
+FAIL flash_attn_v3 causal N=2048 d=128: ModuleNotFoundError("No module named 'flash_attn_interface'")
+done d=128
+wrote /home/ubuntu/session_a100x/gradcheck/nvidia-a100-sxm4-40gb-40gb/gradcheck.csv (162 rows)
+all exact methods within tolerance (forward <= 4x the bf16 floor, gradients <= 0.05 relative error)
+$ /home/ubuntu/fa1-venv/bin/python -u -m scripts.gradient_check --methods flash_attn_v1 --out /home/ubuntu/session_a100x/gradcheck_fa1
+done d=64
+done d=128
+wrote /home/ubuntu/session_a100x/gradcheck_fa1/nvidia-a100-sxm4-40gb-40gb/gradcheck.csv (12 rows)
+all exact methods within tolerance (forward <= 4x the bf16 floor, gradients <= 0.05 relative error)

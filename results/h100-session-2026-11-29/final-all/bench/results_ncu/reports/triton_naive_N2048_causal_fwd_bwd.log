@@ -1,0 +1,11 @@
+==PROF== Connected to process 29071 (/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12)
+==PROF== Profiling "_bmm_kernel" - 0: 0%....50%....100% - 9 passes
+==PROF== Profiling "_softmax_fwd_kernel" - 1: 0%....50%....100% - 9 passes
+==PROF== Profiling "_bmm_kernel" - 2: 0%....50%....100% - 9 passes
+==PROF== Profiling "_bmm_kernel" - 3: 0%....50%....100% - 9 passes
+==PROF== Profiling "_bmm_kernel" - 4: 0%....50%....100% - 9 passes
+==PROF== Profiling "_softmax_bwd_kernel" - 5: 0%....50%....100% - 9 passes
+==PROF== Profiling "_bmm_kernel" - 6: 0%....50%....100% - 9 passes
+==PROF== Profiling "_bmm_kernel" - 7: 0%....50%....100% - 9 passes
+==PROF== Disconnected from process 29071
+==PROF== Report: /home/ubuntu/bench/results_ncu/reports/triton_naive_N2048_causal_fwd_bwd.ncu-rep

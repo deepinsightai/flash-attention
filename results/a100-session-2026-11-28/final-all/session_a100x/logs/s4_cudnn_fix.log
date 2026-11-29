@@ -1,0 +1,32 @@
+$ /home/ubuntu/bench-venv/bin/python -u -m bench.sweep --methods sdpa_cudnn --batch 64 --heads 16 --head-dim 64 --n 512 1024 2048 4096 8192 --mask both --pass-type all --repeats 10 --warmup 3 --dtype bf16 --out-dir /home/ubuntu/session_a100x/rq1_S4_cudnn_fix --max-call-s 240
+GPU: NVIDIA A100-SXM4-40GB 40GB (cc 8.0), torch 2.8.0+cu128, writing to /home/ubuntu/session_a100x/rq1_S4_cudnn_fix/nvidia-a100-sxm4-40gb-40gb
+ok   sdpa_cudnn     noncausal forward          N=512     median     0.573 ms
+ok   sdpa_cudnn     noncausal forward          N=1024    median     1.950 ms
+ok   sdpa_cudnn     noncausal forward          N=2048    median     7.346 ms
+ok   sdpa_cudnn     noncausal forward          N=4096    median    23.478 ms
+ok   sdpa_cudnn     noncausal forward          N=8192    median    93.172 ms
+ok   sdpa_cudnn     causal    forward          N=512     median     0.384 ms
+ok   sdpa_cudnn     causal    forward          N=1024    median     1.095 ms
+ok   sdpa_cudnn     causal    forward          N=2048    median     3.718 ms
+ok   sdpa_cudnn     causal    forward          N=4096    median    17.035 ms
+ok   sdpa_cudnn     causal    forward          N=8192    median    55.026 ms
+ok   sdpa_cudnn     noncausal backward         N=512     median     2.079 ms
+ok   sdpa_cudnn     noncausal backward         N=1024    median     7.779 ms
+ok   sdpa_cudnn     noncausal backward         N=2048    median    23.191 ms
+ok   sdpa_cudnn     noncausal backward         N=4096    median    83.421 ms
+ok   sdpa_cudnn     noncausal backward         N=8192    median   321.057 ms
+ok   sdpa_cudnn     causal    backward         N=512     median     1.675 ms
+ok   sdpa_cudnn     causal    backward         N=1024    median     5.338 ms
+ok   sdpa_cudnn     causal    backward         N=2048    median    13.826 ms
+ok   sdpa_cudnn     causal    backward         N=4096    median    45.626 ms
+ok   sdpa_cudnn     causal    backward         N=8192    median   168.073 ms
+ok   sdpa_cudnn     noncausal forward_backward N=512     median     2.508 ms
+ok   sdpa_cudnn     noncausal forward_backward N=1024    median     7.882 ms
+ok   sdpa_cudnn     noncausal forward_backward N=2048    median    27.877 ms
+ok   sdpa_cudnn     noncausal forward_backward N=4096    median   106.904 ms
+ok   sdpa_cudnn     noncausal forward_backward N=8192    median   414.640 ms
+ok   sdpa_cudnn     causal    forward_backward N=512     median     1.992 ms
+ok   sdpa_cudnn     causal    forward_backward N=1024    median     5.486 ms
+ok   sdpa_cudnn     causal    forward_backward N=2048    median    17.148 ms
+ok   sdpa_cudnn     causal    forward_backward N=4096    median    60.159 ms
+ok   sdpa_cudnn     causal    forward_backward N=8192    median   223.017 ms

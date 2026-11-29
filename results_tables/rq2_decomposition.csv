@@ -1,0 +1,3 @@
+pass_type,N,heads,triton_naive_ms,triton_fa2_ms,pytorch_naive_ms,official_fa2_ms,IO_factor_triton_naive_over_triton_fa2,engineering_factor_triton_fa2_over_official_fa2,combined_pytorch_naive_over_official_fa2,log_share_IO
+forward,8192,128,63.264769,25.1673605,115.15903850000001,20.3811845,2.51376257752576,1.2348330637996041,5.650262304430835,0.8137788244320465
+forward_backward,8192,128,,119.167488,,78.275585,,1.5224094205108782,,

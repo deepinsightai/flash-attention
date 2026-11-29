@@ -1,0 +1,10 @@
+gpu: NVIDIA A100-SXM4-40GB 40GB
+gpu_mem_gb: 39.49
+compute_capability: 8.0
+sm_count: 108
+torch_version: 2.8.0+cu128
+cuda_version: 12.8
+triton_version: 3.4.0
+driver_version: 570.148.08
+git_commit: 0673d0d+working-tree-20261128-2259
+flash_attn_version: 2.8.3.post2

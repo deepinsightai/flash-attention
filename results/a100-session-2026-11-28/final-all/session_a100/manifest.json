@@ -1,0 +1,115 @@
+{
+  "session": "a100",
+  "started_utc": "2026-11-29T07:59:54Z",
+  "quick": false,
+  "budget_min": 240.0,
+  "stages": {
+    "preflight": {
+      "status": "done-earlier"
+    },
+    "rq1_S1": {
+      "status": "done-earlier"
+    },
+    "accuracy": {
+      "status": "done-earlier"
+    },
+    "rq3_scale_pareto": {
+      "status": "done-earlier"
+    },
+    "rq2_triton": {
+      "status": "done-earlier"
+    },
+    "rq1_S2": {
+      "status": "done-earlier"
+    },
+    "rq1_S3": {
+      "status": "ok",
+      "minutes": 9.6,
+      "est_min": 34.5
+    },
+    "rq1_S4": {
+      "status": "failed (exit 1); see /home/ubuntu/session_a100/logs/rq1_S4.log",
+      "minutes": 14.7,
+      "est_min": 25.3
+    },
+    "sparsity": {
+      "status": "ok",
+      "minutes": 0.2,
+      "est_min": 11.5
+    },
+    "nsight": {
+      "status": "failed (exit 1); see /home/ubuntu/session_a100/logs/nsight.log",
+      "minutes": 11.9,
+      "est_min": 40.2
+    },
+    "repro_check": {
+      "status": "ok",
+      "minutes": 0.1,
+      "est_min": 4.6
+    }
+  },
+  "git_commit": "0673d0d+working-tree-20261128-2259",
+  "total_minutes": 36.4,
+  "sha256": {
+    "accuracy/nvidia-a100-sxm4-40gb-40gb/accuracy.csv": "bebff14e2e82c67e23ec9bd54bd5fb27c0d4a38d3053b0384ab8600d6921a48b",
+    "accuracy_large/nvidia-a100-sxm4-40gb-40gb/runs.csv": "3a2efa1eebd2a905f5807e765ce7f63cd84df5ca0413f9dfe08c065a86ade63f",
+    "done/accuracy": "840a885e574a3c2a8967d3c58c2b0f4eb04477924d0aa6d7d2446f551ae342a8",
+    "done/preflight": "155a0a07c2a7d8e25a438957c99711ee01af488ef82a3a47086fcc959ef468e7",
+    "done/repro_check": "c6248453ae867830b42dc9bbafeb49c03fefbae582340c08161c37208662ec7f",
+    "done/rq1_S1": "9c400faddb91d77bb9ef93d7ad8de6943f0721900c12a7f81671e890b1028938",
+    "done/rq1_S2": "df0a4a16689891c2dd740b698bfbe9ff63f0c099b1aecf05a08f72455c5e3287",
+    "done/rq1_S3": "56f05edc331cf8a46c4242786e7ef8387cf74a6fd8de5a21a8c601271e321b1f",
+    "done/rq2_triton": "e1700d559044b01f72eddd03cfd209c7b329a1b8d6302eda78ec4ad4164aefea",
+    "done/rq3_scale_pareto": "b885d512107fe4546331106fb2ff3c7bc4649770a3cfbf0109fa88b3b4aeca6f",
+    "done/sparsity": "9ee9d9307f52cca8d7d1954fcf5afca2a214cb98e1f3d9f9837c07696dc894e5",
+    "manifest.json": "2cd5906c0e21482df453f9db8b5525153262505eb9601b15445e853f22506268",
+    "preflight/flash_attn_S1/nvidia-a100-sxm4-40gb-40gb/runs.csv": "2f20e3518b3264a0b55d1fb7a4eb62ef81c6bbf0d3f854c4d39ce15c1339baa2",
+    "preflight/flash_attn_S3small/nvidia-a100-sxm4-40gb-40gb/runs.csv": "8f769d6d4039ee07700842d7ce0df6333a21bd2709d74efe7ac4d102cb66f255",
+    "preflight/flash_attn_v1_S1/nvidia-a100-sxm4-40gb-40gb/runs.csv": "569083c82f2beeab4ac41464744f1c341675083802bd9b9061e8ec63d2bec427",
+    "preflight/flash_attn_v1_S3small/nvidia-a100-sxm4-40gb-40gb/runs.csv": "ee9a927cd0cf5637b7e68a0691e04ed7981bd4be5b7bd8aabe183f796b3c6ae9",
+    "preflight/linformer_S1/nvidia-a100-sxm4-40gb-40gb/runs.csv": "3cf275464e8cf08729c9eb224808da1491b881a7d60103525fea80d4980c6ba1",
+    "preflight/linformer_S3small/nvidia-a100-sxm4-40gb-40gb/runs.csv": "10200c8a3da0907730b4b41bd0f13a579c07c236171c13b5a7b7bec71a138de6",
+    "preflight/naive_S1/nvidia-a100-sxm4-40gb-40gb/runs.csv": "15c66b3b95ee8041cc543d26f5fe4aec669bf4ff930c390efc8883dff7c7e504",
+    "preflight/naive_S3small/nvidia-a100-sxm4-40gb-40gb/runs.csv": "0d67f8438c1ca1ad46aa8f1a68c48b7cb039fbec3b9aaa6da93b6f1e3b9b8e3e",
+    "preflight/performer_S1/nvidia-a100-sxm4-40gb-40gb/runs.csv": "8b7972498ca35382237cc46b8c971a134481654a92f0abd26d70b072d9e9ab4a",
+    "preflight/performer_S3small/nvidia-a100-sxm4-40gb-40gb/runs.csv": "29b080550c9db6ff1ba34d1556eceacb60c1525a14e8e1fc61a066711fdf455e",
+    "preflight/rabe_staats_S1/nvidia-a100-sxm4-40gb-40gb/runs.csv": "739eb9429c7e0cd74577d6dccba99a0130732e43feefa5ff6af9dfec385d5756",
+    "preflight/rabe_staats_S3small/nvidia-a100-sxm4-40gb-40gb/runs.csv": "53acdde006a74b3e2c09ef2ed28c33563c17962f774a21bbbb2100a492ea6000",
+    "preflight/sdpa_cudnn_S1/nvidia-a100-sxm4-40gb-40gb/runs.csv": "0289871d12d5f2e1e05ff043d8ccc557e0c20c676babf67778f9ab252850d744",
+    "preflight/sdpa_cudnn_S3small/nvidia-a100-sxm4-40gb-40gb/runs.csv": "e6376974dea89d6528d4ade47627151621d79e7b9adfe517ebe457781c15c70f",
+    "preflight/sdpa_efficient_S1/nvidia-a100-sxm4-40gb-40gb/runs.csv": "cee266f444dbf5fdaa232031ff1424931740265ce7aac4ba83b64602268b46ed",
+    "preflight/sdpa_efficient_S3small/nvidia-a100-sxm4-40gb-40gb/runs.csv": "4d88a0ee1ec48dc3b675f7df0f4e45a6e995baddafd7fc0033014e8b5fcb2e2e",
+    "preflight/sdpa_flash_S1/nvidia-a100-sxm4-40gb-40gb/runs.csv": "b65a4fcb88be83d42fd7c044cd4a6fabf16da8b0db761defa1b96466c9fd38b3",
+    "preflight/sdpa_flash_S3small/nvidia-a100-sxm4-40gb-40gb/runs.csv": "b88c8c1ae910d1e8b97169584cffce323b4f53b7ac921d16a13a07e8d51982f4",
+    "preflight/sdpa_math_S1/nvidia-a100-sxm4-40gb-40gb/runs.csv": "258502702814e526d1678561ed5b350c884ec8082205d511e7d2e43b81d32aa7",
+    "preflight/sdpa_math_S3small/nvidia-a100-sxm4-40gb-40gb/runs.csv": "80fb84e15614a78a76103c8bda2a6233f83cfe01b512d807d917314cda5b3af6",
+    "preflight/triton_fa1_S1/nvidia-a100-sxm4-40gb-40gb/runs.csv": "edec6eb4a35e9fa0fa580be529be0bf09b9c9e51e117198fb672cf50e0475bb5",
+    "preflight/triton_fa1_S3small/nvidia-a100-sxm4-40gb-40gb/runs.csv": "2bd7cac0a894bb62007d69aed5df71235a9a0e42685399fa29e7af7e43a3d8cb",
+    "preflight/triton_fa2_S1/nvidia-a100-sxm4-40gb-40gb/runs.csv": "50f25c995150940c2306594813cebf8efbd6ed761e9088c88dc0d8c4c55f23e4",
+    "preflight/triton_fa2_S3small/nvidia-a100-sxm4-40gb-40gb/runs.csv": "caeb75dcf90fcee5d31846b17a44fdb064ce6e53e8bb31b8c6f2684bfafdfce9",
+    "preflight/triton_naive_S1/nvidia-a100-sxm4-40gb-40gb/runs.csv": "c67dfb65d073cd73d049f18499c2457dfddd154806e54f004bed5e1a5f70ecea",
+    "preflight/triton_naive_S3small/nvidia-a100-sxm4-40gb-40gb/runs.csv": "9f8efbbb9a916f52129e0e06bb70f176ac2a9a6ec7a3ced3343fe56dbc7b07b4",
+    "preflight/triton_rabe_staats_S1/nvidia-a100-sxm4-40gb-40gb/runs.csv": "fe259b474e15da6410ce8437d52cc7444bc961d5859e140af03eb4060103dc62",
+    "preflight/triton_rabe_staats_S3small/nvidia-a100-sxm4-40gb-40gb/runs.csv": "800e6c3acdfea4d84e4ceb3abfd90e41e2fc5897d82045e2f22588f2f2c745d8",
+    "repro_check/nvidia-a100-sxm4-40gb-40gb/runs.csv": "bc2d6e698777439ff079ba813e1c461cec70ea9684f977be87a501f9e8e38387",
+    "rq1_S1/nvidia-a100-sxm4-40gb-40gb/oom.csv": "e841a20c2ee5a22f6cf1f36991b39d2db585ec852e32f140d6eb11c91082b760",
+    "rq1_S1/nvidia-a100-sxm4-40gb-40gb/runs.csv": "99f51b1a6d7a237d96d13fd6a346c66728155b094de14908d4387f5aa2806473",
+    "rq1_S2/nvidia-a100-sxm4-40gb-40gb/oom.csv": "f5ae974c9e234305f540bc8e5401455a73047d17cd47381c16fb9eef5cdeb791",
+    "rq1_S2/nvidia-a100-sxm4-40gb-40gb/runs.csv": "788562acafdd840a38747986ecb6544bd1e2d19f6c15e83bd2e5ff59ba2dcc75",
+    "rq1_S3/nvidia-a100-sxm4-40gb-40gb/failures.csv": "8c95ba2f3b4c3147b4070e1afee71f8d54d9fead0e14638fd07887117a9e8a72",
+    "rq1_S3/nvidia-a100-sxm4-40gb-40gb/oom.csv": "eb3c3cb450f726740782d48c2c02f4f9d6a0916fb252a95fa6a808f3cf77043e",
+    "rq1_S3/nvidia-a100-sxm4-40gb-40gb/runs.csv": "e9a09e53555b4191cc351e5f9e5be5f9ae9a4367f58e0cf1fe864945fa245bea",
+    "rq1_S4/nvidia-a100-sxm4-40gb-40gb/failures.csv": "dd3307c8a93d8d96bbecb20ae785aaeb55b9cd4f94330732bca5e316eae1467f",
+    "rq1_S4/nvidia-a100-sxm4-40gb-40gb/oom.csv": "d6ed0c02df3713c0f8d4ebc2375b21ee127a3fbf0176bf1b79082e32b270931e",
+    "rq1_S4/nvidia-a100-sxm4-40gb-40gb/runs.csv": "1caa91f5f1724628bde5484a7501ec804675ce1f4d81ec9abbb870745327a6d8",
+    "rq2_h128/nvidia-a100-sxm4-40gb-40gb/oom.csv": "dc1fde2ee4adf182562e66e46903300328a8737b6e3d3ff92bac852c1b25593a",
+    "rq2_h128/nvidia-a100-sxm4-40gb-40gb/runs.csv": "537f6a1659799312ce84a0d5c92d541a0315a3c872b7af8a3ad1707c5bc69c49",
+    "rq2_h8/nvidia-a100-sxm4-40gb-40gb/oom.csv": "d216281b15a7b61fc6532e5994bc284d5a2273c42537a8c824d390f31cdeee35",
+    "rq2_h8/nvidia-a100-sxm4-40gb-40gb/runs.csv": "e913802f9223d1e26ea2e7ae37fe42c54a491194bdeb974b4a43b6968e85ed0d",
+    "rq3_pareto/nvidia-a100-sxm4-40gb-40gb/pareto.csv": "41534bea27fcebefaf1481b7c9f61933c83b4e3335513ab18f86250073dd1b94",
+    "sparsity/dropout_raw_timings.csv": "e502681380ccd23eab904e2b019cae9fa53bfe567f2706d101edd92bf94239b4",
+    "sparsity/dropout_seed_results.csv": "c5538134768cfb544ea59cbd7c6cc9afa05b8f37f4515ab7560cb8a5d14f4a10",
+    "sparsity/dropout_summary.csv": "108abc804811e38e71be112c85e726d6af09ca1332b43b62048a337b244bbeef",
+    "sparsity/gpu_arms_raw.csv": "3578f754c9f4dcf6f3e3de0f8f53d4cc3e0f0d77e024b051356dee086305a05a"
+  }
+}

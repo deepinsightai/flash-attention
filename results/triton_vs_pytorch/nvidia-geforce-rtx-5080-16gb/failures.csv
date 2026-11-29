@@ -1,0 +1,2 @@
+method,gpu,precision,mask,pass_type,N,batch_size,head_dim,heads,timestamp_utc,error
+rabe_staats,NVIDIA GeForce RTX 5080 16GB,BF16,causal,forward_backward,8192,4,64,8,2026-11-15T00:06:51Z,"AcceleratorError(""CUDA error: unknown error\nSearch for `cudaErrorUnknown' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor de"

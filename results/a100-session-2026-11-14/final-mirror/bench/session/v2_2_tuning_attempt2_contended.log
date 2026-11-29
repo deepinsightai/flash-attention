@@ -1,0 +1,2 @@
+GPU NVIDIA A100-SXM4-40GB 40GB, smem/block 163 KB, batch 1 x heads 128, d 128, bfloat16
+fa1 fwd                best (32, 128, 4, 1) geo-mean     5.309 ms | default     5.309 ms | x1.00 | 60 candidates, 17 s

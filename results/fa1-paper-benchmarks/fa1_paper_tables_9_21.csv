@@ -1,0 +1,1561 @@
+table,quantity,pass,condition,method,category,N,value
+9,runtime_ms,forward,dropout+masking,PyTorch Attention,exact,128,0.36
+9,runtime_ms,forward,dropout+masking,PyTorch Attention,exact,256,0.34
+9,runtime_ms,forward,dropout+masking,PyTorch Attention,exact,512,0.78
+9,runtime_ms,forward,dropout+masking,PyTorch Attention,exact,1024,2.54
+9,runtime_ms,forward,dropout+masking,PyTorch Attention,exact,2048,9.33
+9,runtime_ms,forward,dropout+masking,PyTorch Attention,exact,4096,36.33
+9,runtime_ms,forward,dropout+masking,PyTorch Attention,exact,8192,
+9,runtime_ms,forward,dropout+masking,PyTorch Attention,exact,16384,
+9,runtime_ms,forward,dropout+masking,PyTorch Attention,exact,32768,
+9,runtime_ms,forward,dropout+masking,PyTorch Attention,exact,65536,
+9,runtime_ms,forward,dropout+masking,Megatron,exact,128,0.4
+9,runtime_ms,forward,dropout+masking,Megatron,exact,256,0.4
+9,runtime_ms,forward,dropout+masking,Megatron,exact,512,1.1
+9,runtime_ms,forward,dropout+masking,Megatron,exact,1024,3.65
+9,runtime_ms,forward,dropout+masking,Megatron,exact,2048,16.19
+9,runtime_ms,forward,dropout+masking,Megatron,exact,4096,
+9,runtime_ms,forward,dropout+masking,Megatron,exact,8192,
+9,runtime_ms,forward,dropout+masking,Megatron,exact,16384,
+9,runtime_ms,forward,dropout+masking,Megatron,exact,32768,
+9,runtime_ms,forward,dropout+masking,Megatron,exact,65536,
+9,runtime_ms,forward,dropout+masking,Reformer,approximate,128,2.03
+9,runtime_ms,forward,dropout+masking,Reformer,approximate,256,3.15
+9,runtime_ms,forward,dropout+masking,Reformer,approximate,512,5.67
+9,runtime_ms,forward,dropout+masking,Reformer,approximate,1024,11.02
+9,runtime_ms,forward,dropout+masking,Reformer,approximate,2048,22.59
+9,runtime_ms,forward,dropout+masking,Reformer,approximate,4096,46.14
+9,runtime_ms,forward,dropout+masking,Reformer,approximate,8192,97.38
+9,runtime_ms,forward,dropout+masking,Reformer,approximate,16384,212.13
+9,runtime_ms,forward,dropout+masking,Reformer,approximate,32768,
+9,runtime_ms,forward,dropout+masking,Reformer,approximate,65536,
+9,runtime_ms,forward,dropout+masking,Local Attention,approximate,128,0.83
+9,runtime_ms,forward,dropout+masking,Local Attention,approximate,256,0.86
+9,runtime_ms,forward,dropout+masking,Local Attention,approximate,512,1.01
+9,runtime_ms,forward,dropout+masking,Local Attention,approximate,1024,2.2
+9,runtime_ms,forward,dropout+masking,Local Attention,approximate,2048,7.13
+9,runtime_ms,forward,dropout+masking,Local Attention,approximate,4096,14.32
+9,runtime_ms,forward,dropout+masking,Local Attention,approximate,8192,28.6
+9,runtime_ms,forward,dropout+masking,Local Attention,approximate,16384,57.79
+9,runtime_ms,forward,dropout+masking,Local Attention,approximate,32768,117.67
+9,runtime_ms,forward,dropout+masking,Local Attention,approximate,65536,
+9,runtime_ms,forward,dropout+masking,Linformer,approximate,128,0.67
+9,runtime_ms,forward,dropout+masking,Linformer,approximate,256,0.52
+9,runtime_ms,forward,dropout+masking,Linformer,approximate,512,0.69
+9,runtime_ms,forward,dropout+masking,Linformer,approximate,1024,0.71
+9,runtime_ms,forward,dropout+masking,Linformer,approximate,2048,1.65
+9,runtime_ms,forward,dropout+masking,Linformer,approximate,4096,3.18
+9,runtime_ms,forward,dropout+masking,Linformer,approximate,8192,6.15
+9,runtime_ms,forward,dropout+masking,Linformer,approximate,16384,12.16
+9,runtime_ms,forward,dropout+masking,Linformer,approximate,32768,24.17
+9,runtime_ms,forward,dropout+masking,Linformer,approximate,65536,52.39
+9,runtime_ms,forward,dropout+masking,Smyrf,approximate,128,2.27
+9,runtime_ms,forward,dropout+masking,Smyrf,approximate,256,2.34
+9,runtime_ms,forward,dropout+masking,Smyrf,approximate,512,3.91
+9,runtime_ms,forward,dropout+masking,Smyrf,approximate,1024,7.44
+9,runtime_ms,forward,dropout+masking,Smyrf,approximate,2048,14.71
+9,runtime_ms,forward,dropout+masking,Smyrf,approximate,4096,29.22
+9,runtime_ms,forward,dropout+masking,Smyrf,approximate,8192,58.27
+9,runtime_ms,forward,dropout+masking,Smyrf,approximate,16384,116.41
+9,runtime_ms,forward,dropout+masking,Smyrf,approximate,32768,
+9,runtime_ms,forward,dropout+masking,Smyrf,approximate,65536,
+9,runtime_ms,forward,dropout+masking,LSformer,approximate,128,1.18
+9,runtime_ms,forward,dropout+masking,LSformer,approximate,256,1.27
+9,runtime_ms,forward,dropout+masking,LSformer,approximate,512,1.34
+9,runtime_ms,forward,dropout+masking,LSformer,approximate,1024,3.38
+9,runtime_ms,forward,dropout+masking,LSformer,approximate,2048,11.4
+9,runtime_ms,forward,dropout+masking,LSformer,approximate,4096,22.55
+9,runtime_ms,forward,dropout+masking,LSformer,approximate,8192,44.95
+9,runtime_ms,forward,dropout+masking,LSformer,approximate,16384,89.76
+9,runtime_ms,forward,dropout+masking,LSformer,approximate,32768,179.66
+9,runtime_ms,forward,dropout+masking,LSformer,approximate,65536,
+9,runtime_ms,forward,dropout+masking,Block Sparse,sparse,128,1.12
+9,runtime_ms,forward,dropout+masking,Block Sparse,sparse,256,1.11
+9,runtime_ms,forward,dropout+masking,Block Sparse,sparse,512,2.13
+9,runtime_ms,forward,dropout+masking,Block Sparse,sparse,1024,2.77
+9,runtime_ms,forward,dropout+masking,Block Sparse,sparse,2048,6.95
+9,runtime_ms,forward,dropout+masking,Block Sparse,sparse,4096,20.91
+9,runtime_ms,forward,dropout+masking,Block Sparse,sparse,8192,
+9,runtime_ms,forward,dropout+masking,Block Sparse,sparse,16384,
+9,runtime_ms,forward,dropout+masking,Block Sparse,sparse,32768,
+9,runtime_ms,forward,dropout+masking,Block Sparse,sparse,65536,
+9,runtime_ms,forward,dropout+masking,Longformer,sparse,128,1.22
+9,runtime_ms,forward,dropout+masking,Longformer,sparse,256,1.14
+9,runtime_ms,forward,dropout+masking,Longformer,sparse,512,1.08
+9,runtime_ms,forward,dropout+masking,Longformer,sparse,1024,1.95
+9,runtime_ms,forward,dropout+masking,Longformer,sparse,2048,5.72
+9,runtime_ms,forward,dropout+masking,Longformer,sparse,4096,12.98
+9,runtime_ms,forward,dropout+masking,Longformer,sparse,8192,
+9,runtime_ms,forward,dropout+masking,Longformer,sparse,16384,
+9,runtime_ms,forward,dropout+masking,Longformer,sparse,32768,
+9,runtime_ms,forward,dropout+masking,Longformer,sparse,65536,
+9,runtime_ms,forward,dropout+masking,BigBird,sparse,128,1.13
+9,runtime_ms,forward,dropout+masking,BigBird,sparse,256,1.12
+9,runtime_ms,forward,dropout+masking,BigBird,sparse,512,1.12
+9,runtime_ms,forward,dropout+masking,BigBird,sparse,1024,1.77
+9,runtime_ms,forward,dropout+masking,BigBird,sparse,2048,6.03
+9,runtime_ms,forward,dropout+masking,BigBird,sparse,4096,13.68
+9,runtime_ms,forward,dropout+masking,BigBird,sparse,8192,
+9,runtime_ms,forward,dropout+masking,BigBird,sparse,16384,
+9,runtime_ms,forward,dropout+masking,BigBird,sparse,32768,
+9,runtime_ms,forward,dropout+masking,BigBird,sparse,65536,
+9,runtime_ms,forward,dropout+masking,FlashAttention,"exact (ours, paper)",128,0.04
+9,runtime_ms,forward,dropout+masking,FlashAttention,"exact (ours, paper)",256,0.06
+9,runtime_ms,forward,dropout+masking,FlashAttention,"exact (ours, paper)",512,0.21
+9,runtime_ms,forward,dropout+masking,FlashAttention,"exact (ours, paper)",1024,0.82
+9,runtime_ms,forward,dropout+masking,FlashAttention,"exact (ours, paper)",2048,2.85
+9,runtime_ms,forward,dropout+masking,FlashAttention,"exact (ours, paper)",4096,10.41
+9,runtime_ms,forward,dropout+masking,FlashAttention,"exact (ours, paper)",8192,41.74
+9,runtime_ms,forward,dropout+masking,FlashAttention,"exact (ours, paper)",16384,167.19
+9,runtime_ms,forward,dropout+masking,FlashAttention,"exact (ours, paper)",32768,670.76
+9,runtime_ms,forward,dropout+masking,FlashAttention,"exact (ours, paper)",65536,2682.35
+9,runtime_ms,forward,dropout+masking,Block-Sparse FlashAttention,sparse,128,0.06
+9,runtime_ms,forward,dropout+masking,Block-Sparse FlashAttention,sparse,256,0.06
+9,runtime_ms,forward,dropout+masking,Block-Sparse FlashAttention,sparse,512,0.06
+9,runtime_ms,forward,dropout+masking,Block-Sparse FlashAttention,sparse,1024,0.12
+9,runtime_ms,forward,dropout+masking,Block-Sparse FlashAttention,sparse,2048,0.44
+9,runtime_ms,forward,dropout+masking,Block-Sparse FlashAttention,sparse,4096,0.86
+9,runtime_ms,forward,dropout+masking,Block-Sparse FlashAttention,sparse,8192,1.7
+9,runtime_ms,forward,dropout+masking,Block-Sparse FlashAttention,sparse,16384,3.29
+9,runtime_ms,forward,dropout+masking,Block-Sparse FlashAttention,sparse,32768,6.55
+9,runtime_ms,forward,dropout+masking,Block-Sparse FlashAttention,sparse,65536,13.34
+10,runtime_ms,backward,dropout+masking,PyTorch Attention,exact,128,0.37
+10,runtime_ms,backward,dropout+masking,PyTorch Attention,exact,256,0.49
+10,runtime_ms,backward,dropout+masking,PyTorch Attention,exact,512,1.66
+10,runtime_ms,backward,dropout+masking,PyTorch Attention,exact,1024,5.81
+10,runtime_ms,backward,dropout+masking,PyTorch Attention,exact,2048,22.32
+10,runtime_ms,backward,dropout+masking,PyTorch Attention,exact,4096,87.67
+10,runtime_ms,backward,dropout+masking,PyTorch Attention,exact,8192,
+10,runtime_ms,backward,dropout+masking,PyTorch Attention,exact,16384,
+10,runtime_ms,backward,dropout+masking,PyTorch Attention,exact,32768,
+10,runtime_ms,backward,dropout+masking,PyTorch Attention,exact,65536,
+10,runtime_ms,backward,dropout+masking,Megatron,exact,128,0.35
+10,runtime_ms,backward,dropout+masking,Megatron,exact,256,0.32
+10,runtime_ms,backward,dropout+masking,Megatron,exact,512,0.77
+10,runtime_ms,backward,dropout+masking,Megatron,exact,1024,2.42
+10,runtime_ms,backward,dropout+masking,Megatron,exact,2048,8.43
+10,runtime_ms,backward,dropout+masking,Megatron,exact,4096,
+10,runtime_ms,backward,dropout+masking,Megatron,exact,8192,
+10,runtime_ms,backward,dropout+masking,Megatron,exact,16384,
+10,runtime_ms,backward,dropout+masking,Megatron,exact,32768,
+10,runtime_ms,backward,dropout+masking,Megatron,exact,65536,
+10,runtime_ms,backward,dropout+masking,Reformer,approximate,128,2.37
+10,runtime_ms,backward,dropout+masking,Reformer,approximate,256,4.59
+10,runtime_ms,backward,dropout+masking,Reformer,approximate,512,8.91
+10,runtime_ms,backward,dropout+masking,Reformer,approximate,1024,17.68
+10,runtime_ms,backward,dropout+masking,Reformer,approximate,2048,35.13
+10,runtime_ms,backward,dropout+masking,Reformer,approximate,4096,70.05
+10,runtime_ms,backward,dropout+masking,Reformer,approximate,8192,140.01
+10,runtime_ms,backward,dropout+masking,Reformer,approximate,16384,
+10,runtime_ms,backward,dropout+masking,Reformer,approximate,32768,
+10,runtime_ms,backward,dropout+masking,Reformer,approximate,65536,
+10,runtime_ms,backward,dropout+masking,Local Attention,approximate,128,0.55
+10,runtime_ms,backward,dropout+masking,Local Attention,approximate,256,0.62
+10,runtime_ms,backward,dropout+masking,Local Attention,approximate,512,1.49
+10,runtime_ms,backward,dropout+masking,Local Attention,approximate,1024,4.03
+10,runtime_ms,backward,dropout+masking,Local Attention,approximate,2048,13.78
+10,runtime_ms,backward,dropout+masking,Local Attention,approximate,4096,27.61
+10,runtime_ms,backward,dropout+masking,Local Attention,approximate,8192,55.2
+10,runtime_ms,backward,dropout+masking,Local Attention,approximate,16384,110.27
+10,runtime_ms,backward,dropout+masking,Local Attention,approximate,32768,221.4
+10,runtime_ms,backward,dropout+masking,Local Attention,approximate,65536,
+10,runtime_ms,backward,dropout+masking,Linformer,approximate,128,0.89
+10,runtime_ms,backward,dropout+masking,Linformer,approximate,256,0.8
+10,runtime_ms,backward,dropout+masking,Linformer,approximate,512,0.81
+10,runtime_ms,backward,dropout+masking,Linformer,approximate,1024,0.93
+10,runtime_ms,backward,dropout+masking,Linformer,approximate,2048,2.48
+10,runtime_ms,backward,dropout+masking,Linformer,approximate,4096,4.75
+10,runtime_ms,backward,dropout+masking,Linformer,approximate,8192,9.29
+10,runtime_ms,backward,dropout+masking,Linformer,approximate,16384,18.27
+10,runtime_ms,backward,dropout+masking,Linformer,approximate,32768,36.53
+10,runtime_ms,backward,dropout+masking,Linformer,approximate,65536,
+10,runtime_ms,backward,dropout+masking,Smyrf,approximate,128,1.41
+10,runtime_ms,backward,dropout+masking,Smyrf,approximate,256,2.83
+10,runtime_ms,backward,dropout+masking,Smyrf,approximate,512,5.43
+10,runtime_ms,backward,dropout+masking,Smyrf,approximate,1024,10.72
+10,runtime_ms,backward,dropout+masking,Smyrf,approximate,2048,21.25
+10,runtime_ms,backward,dropout+masking,Smyrf,approximate,4096,42.31
+10,runtime_ms,backward,dropout+masking,Smyrf,approximate,8192,84.48
+10,runtime_ms,backward,dropout+masking,Smyrf,approximate,16384,168.95
+10,runtime_ms,backward,dropout+masking,Smyrf,approximate,32768,
+10,runtime_ms,backward,dropout+masking,Smyrf,approximate,65536,
+10,runtime_ms,backward,dropout+masking,LSformer,approximate,128,1.75
+10,runtime_ms,backward,dropout+masking,LSformer,approximate,256,1.76
+10,runtime_ms,backward,dropout+masking,LSformer,approximate,512,3.01
+10,runtime_ms,backward,dropout+masking,LSformer,approximate,1024,7.5
+10,runtime_ms,backward,dropout+masking,LSformer,approximate,2048,20.07
+10,runtime_ms,backward,dropout+masking,LSformer,approximate,4096,39.08
+10,runtime_ms,backward,dropout+masking,LSformer,approximate,8192,76.39
+10,runtime_ms,backward,dropout+masking,LSformer,approximate,16384,150.82
+10,runtime_ms,backward,dropout+masking,LSformer,approximate,32768,
+10,runtime_ms,backward,dropout+masking,LSformer,approximate,65536,
+10,runtime_ms,backward,dropout+masking,Block Sparse,sparse,128,1.29
+10,runtime_ms,backward,dropout+masking,Block Sparse,sparse,256,1.28
+10,runtime_ms,backward,dropout+masking,Block Sparse,sparse,512,2.18
+10,runtime_ms,backward,dropout+masking,Block Sparse,sparse,1024,3.04
+10,runtime_ms,backward,dropout+masking,Block Sparse,sparse,2048,7.27
+10,runtime_ms,backward,dropout+masking,Block Sparse,sparse,4096,21.16
+10,runtime_ms,backward,dropout+masking,Block Sparse,sparse,8192,
+10,runtime_ms,backward,dropout+masking,Block Sparse,sparse,16384,
+10,runtime_ms,backward,dropout+masking,Block Sparse,sparse,32768,
+10,runtime_ms,backward,dropout+masking,Block Sparse,sparse,65536,
+10,runtime_ms,backward,dropout+masking,Longformer,sparse,128,1.27
+10,runtime_ms,backward,dropout+masking,Longformer,sparse,256,1.31
+10,runtime_ms,backward,dropout+masking,Longformer,sparse,512,1.29
+10,runtime_ms,backward,dropout+masking,Longformer,sparse,1024,2.04
+10,runtime_ms,backward,dropout+masking,Longformer,sparse,2048,5.24
+10,runtime_ms,backward,dropout+masking,Longformer,sparse,4096,10.74
+10,runtime_ms,backward,dropout+masking,Longformer,sparse,8192,25.95
+10,runtime_ms,backward,dropout+masking,Longformer,sparse,16384,
+10,runtime_ms,backward,dropout+masking,Longformer,sparse,32768,
+10,runtime_ms,backward,dropout+masking,Longformer,sparse,65536,
+10,runtime_ms,backward,dropout+masking,BigBird,sparse,128,1.33
+10,runtime_ms,backward,dropout+masking,BigBird,sparse,256,1.28
+10,runtime_ms,backward,dropout+masking,BigBird,sparse,512,1.32
+10,runtime_ms,backward,dropout+masking,BigBird,sparse,1024,1.81
+10,runtime_ms,backward,dropout+masking,BigBird,sparse,2048,5.55
+10,runtime_ms,backward,dropout+masking,BigBird,sparse,4096,11.44
+10,runtime_ms,backward,dropout+masking,BigBird,sparse,8192,27.45
+10,runtime_ms,backward,dropout+masking,BigBird,sparse,16384,
+10,runtime_ms,backward,dropout+masking,BigBird,sparse,32768,
+10,runtime_ms,backward,dropout+masking,BigBird,sparse,65536,
+10,runtime_ms,backward,dropout+masking,FlashAttention,"exact (ours, paper)",128,0.3
+10,runtime_ms,backward,dropout+masking,FlashAttention,"exact (ours, paper)",256,0.26
+10,runtime_ms,backward,dropout+masking,FlashAttention,"exact (ours, paper)",512,0.68
+10,runtime_ms,backward,dropout+masking,FlashAttention,"exact (ours, paper)",1024,2.02
+10,runtime_ms,backward,dropout+masking,FlashAttention,"exact (ours, paper)",2048,6.84
+10,runtime_ms,backward,dropout+masking,FlashAttention,"exact (ours, paper)",4096,26.89
+10,runtime_ms,backward,dropout+masking,FlashAttention,"exact (ours, paper)",8192,105.7
+10,runtime_ms,backward,dropout+masking,FlashAttention,"exact (ours, paper)",16384,418.96
+10,runtime_ms,backward,dropout+masking,FlashAttention,"exact (ours, paper)",32768,1666.89
+10,runtime_ms,backward,dropout+masking,FlashAttention,"exact (ours, paper)",65536,6660.44
+10,runtime_ms,backward,dropout+masking,Block-Sparse FlashAttention,sparse,128,0.3
+10,runtime_ms,backward,dropout+masking,Block-Sparse FlashAttention,sparse,256,0.27
+10,runtime_ms,backward,dropout+masking,Block-Sparse FlashAttention,sparse,512,0.29
+10,runtime_ms,backward,dropout+masking,Block-Sparse FlashAttention,sparse,1024,0.59
+10,runtime_ms,backward,dropout+masking,Block-Sparse FlashAttention,sparse,2048,1.5
+10,runtime_ms,backward,dropout+masking,Block-Sparse FlashAttention,sparse,4096,2.94
+10,runtime_ms,backward,dropout+masking,Block-Sparse FlashAttention,sparse,8192,5.82
+10,runtime_ms,backward,dropout+masking,Block-Sparse FlashAttention,sparse,16384,11.85
+10,runtime_ms,backward,dropout+masking,Block-Sparse FlashAttention,sparse,32768,23.98
+10,runtime_ms,backward,dropout+masking,Block-Sparse FlashAttention,sparse,65536,47.61
+11,runtime_ms,forward+backward,dropout+masking,PyTorch Attention,exact,128,0.84
+11,runtime_ms,forward+backward,dropout+masking,PyTorch Attention,exact,256,0.86
+11,runtime_ms,forward+backward,dropout+masking,PyTorch Attention,exact,512,2.35
+11,runtime_ms,forward+backward,dropout+masking,PyTorch Attention,exact,1024,8.29
+11,runtime_ms,forward+backward,dropout+masking,PyTorch Attention,exact,2048,31.75
+11,runtime_ms,forward+backward,dropout+masking,PyTorch Attention,exact,4096,124.19
+11,runtime_ms,forward+backward,dropout+masking,PyTorch Attention,exact,8192,
+11,runtime_ms,forward+backward,dropout+masking,PyTorch Attention,exact,16384,
+11,runtime_ms,forward+backward,dropout+masking,PyTorch Attention,exact,32768,
+11,runtime_ms,forward+backward,dropout+masking,PyTorch Attention,exact,65536,
+11,runtime_ms,forward+backward,dropout+masking,Megatron,exact,128,0.87
+11,runtime_ms,forward+backward,dropout+masking,Megatron,exact,256,0.89
+11,runtime_ms,forward+backward,dropout+masking,Megatron,exact,512,1.33
+11,runtime_ms,forward+backward,dropout+masking,Megatron,exact,1024,4.21
+11,runtime_ms,forward+backward,dropout+masking,Megatron,exact,2048,16.5
+11,runtime_ms,forward+backward,dropout+masking,Megatron,exact,4096,
+11,runtime_ms,forward+backward,dropout+masking,Megatron,exact,8192,
+11,runtime_ms,forward+backward,dropout+masking,Megatron,exact,16384,
+11,runtime_ms,forward+backward,dropout+masking,Megatron,exact,32768,
+11,runtime_ms,forward+backward,dropout+masking,Megatron,exact,65536,
+11,runtime_ms,forward+backward,dropout+masking,Reformer,approximate,128,4.3
+11,runtime_ms,forward+backward,dropout+masking,Reformer,approximate,256,7.76
+11,runtime_ms,forward+backward,dropout+masking,Reformer,approximate,512,14.6
+11,runtime_ms,forward+backward,dropout+masking,Reformer,approximate,1024,28.74
+11,runtime_ms,forward+backward,dropout+masking,Reformer,approximate,2048,57.79
+11,runtime_ms,forward+backward,dropout+masking,Reformer,approximate,4096,116.34
+11,runtime_ms,forward+backward,dropout+masking,Reformer,approximate,8192,237.57
+11,runtime_ms,forward+backward,dropout+masking,Reformer,approximate,16384,
+11,runtime_ms,forward+backward,dropout+masking,Reformer,approximate,32768,
+11,runtime_ms,forward+backward,dropout+masking,Reformer,approximate,65536,
+11,runtime_ms,forward+backward,dropout+masking,Local Attention,approximate,128,1.4
+11,runtime_ms,forward+backward,dropout+masking,Local Attention,approximate,256,1.6
+11,runtime_ms,forward+backward,dropout+masking,Local Attention,approximate,512,2.06
+11,runtime_ms,forward+backward,dropout+masking,Local Attention,approximate,1024,6.06
+11,runtime_ms,forward+backward,dropout+masking,Local Attention,approximate,2048,20.94
+11,runtime_ms,forward+backward,dropout+masking,Local Attention,approximate,4096,42.01
+11,runtime_ms,forward+backward,dropout+masking,Local Attention,approximate,8192,84.08
+11,runtime_ms,forward+backward,dropout+masking,Local Attention,approximate,16384,168.48
+11,runtime_ms,forward+backward,dropout+masking,Local Attention,approximate,32768,339.45
+11,runtime_ms,forward+backward,dropout+masking,Local Attention,approximate,65536,
+11,runtime_ms,forward+backward,dropout+masking,Linformer,approximate,128,1.57
+11,runtime_ms,forward+backward,dropout+masking,Linformer,approximate,256,1.49
+11,runtime_ms,forward+backward,dropout+masking,Linformer,approximate,512,1.55
+11,runtime_ms,forward+backward,dropout+masking,Linformer,approximate,1024,1.6
+11,runtime_ms,forward+backward,dropout+masking,Linformer,approximate,2048,4.19
+11,runtime_ms,forward+backward,dropout+masking,Linformer,approximate,4096,8.04
+11,runtime_ms,forward+backward,dropout+masking,Linformer,approximate,8192,15.71
+11,runtime_ms,forward+backward,dropout+masking,Linformer,approximate,16384,30.92
+11,runtime_ms,forward+backward,dropout+masking,Linformer,approximate,32768,61.47
+11,runtime_ms,forward+backward,dropout+masking,Linformer,approximate,65536,
+11,runtime_ms,forward+backward,dropout+masking,Smyrf,approximate,128,3.41
+11,runtime_ms,forward+backward,dropout+masking,Smyrf,approximate,256,5.08
+11,runtime_ms,forward+backward,dropout+masking,Smyrf,approximate,512,9.35
+11,runtime_ms,forward+backward,dropout+masking,Smyrf,approximate,1024,18.18
+11,runtime_ms,forward+backward,dropout+masking,Smyrf,approximate,2048,36.03
+11,runtime_ms,forward+backward,dropout+masking,Smyrf,approximate,4096,71.68
+11,runtime_ms,forward+backward,dropout+masking,Smyrf,approximate,8192,143.04
+11,runtime_ms,forward+backward,dropout+masking,Smyrf,approximate,16384,285.87
+11,runtime_ms,forward+backward,dropout+masking,Smyrf,approximate,32768,
+11,runtime_ms,forward+backward,dropout+masking,Smyrf,approximate,65536,
+11,runtime_ms,forward+backward,dropout+masking,LSformer,approximate,128,3.08
+11,runtime_ms,forward+backward,dropout+masking,LSformer,approximate,256,3.1
+11,runtime_ms,forward+backward,dropout+masking,LSformer,approximate,512,4.26
+11,runtime_ms,forward+backward,dropout+masking,LSformer,approximate,1024,10.9
+11,runtime_ms,forward+backward,dropout+masking,LSformer,approximate,2048,31.59
+11,runtime_ms,forward+backward,dropout+masking,LSformer,approximate,4096,61.72
+11,runtime_ms,forward+backward,dropout+masking,LSformer,approximate,8192,121.51
+11,runtime_ms,forward+backward,dropout+masking,LSformer,approximate,16384,241.18
+11,runtime_ms,forward+backward,dropout+masking,LSformer,approximate,32768,
+11,runtime_ms,forward+backward,dropout+masking,LSformer,approximate,65536,
+11,runtime_ms,forward+backward,dropout+masking,Block Sparse,sparse,128,2.54
+11,runtime_ms,forward+backward,dropout+masking,Block Sparse,sparse,256,2.52
+11,runtime_ms,forward+backward,dropout+masking,Block Sparse,sparse,512,3.71
+11,runtime_ms,forward+backward,dropout+masking,Block Sparse,sparse,1024,5.44
+11,runtime_ms,forward+backward,dropout+masking,Block Sparse,sparse,2048,13.29
+11,runtime_ms,forward+backward,dropout+masking,Block Sparse,sparse,4096,39.19
+11,runtime_ms,forward+backward,dropout+masking,Block Sparse,sparse,8192,
+11,runtime_ms,forward+backward,dropout+masking,Block Sparse,sparse,16384,
+11,runtime_ms,forward+backward,dropout+masking,Block Sparse,sparse,32768,
+11,runtime_ms,forward+backward,dropout+masking,Block Sparse,sparse,65536,
+11,runtime_ms,forward+backward,dropout+masking,Longformer,sparse,128,2.47
+11,runtime_ms,forward+backward,dropout+masking,Longformer,sparse,256,2.49
+11,runtime_ms,forward+backward,dropout+masking,Longformer,sparse,512,2.51
+11,runtime_ms,forward+backward,dropout+masking,Longformer,sparse,1024,3.1
+11,runtime_ms,forward+backward,dropout+masking,Longformer,sparse,2048,10.39
+11,runtime_ms,forward+backward,dropout+masking,Longformer,sparse,4096,22.49
+11,runtime_ms,forward+backward,dropout+masking,Longformer,sparse,8192,60.44
+11,runtime_ms,forward+backward,dropout+masking,Longformer,sparse,16384,
+11,runtime_ms,forward+backward,dropout+masking,Longformer,sparse,32768,
+11,runtime_ms,forward+backward,dropout+masking,Longformer,sparse,65536,
+11,runtime_ms,forward+backward,dropout+masking,BigBird,sparse,128,2.51
+11,runtime_ms,forward+backward,dropout+masking,BigBird,sparse,256,2.49
+11,runtime_ms,forward+backward,dropout+masking,BigBird,sparse,512,2.52
+11,runtime_ms,forward+backward,dropout+masking,BigBird,sparse,1024,3.4
+11,runtime_ms,forward+backward,dropout+masking,BigBird,sparse,2048,10.97
+11,runtime_ms,forward+backward,dropout+masking,BigBird,sparse,4096,23.89
+11,runtime_ms,forward+backward,dropout+masking,BigBird,sparse,8192,63.28
+11,runtime_ms,forward+backward,dropout+masking,BigBird,sparse,16384,
+11,runtime_ms,forward+backward,dropout+masking,BigBird,sparse,32768,
+11,runtime_ms,forward+backward,dropout+masking,BigBird,sparse,65536,
+11,runtime_ms,forward+backward,dropout+masking,FlashAttention,"exact (ours, paper)",128,0.43
+11,runtime_ms,forward+backward,dropout+masking,FlashAttention,"exact (ours, paper)",256,0.41
+11,runtime_ms,forward+backward,dropout+masking,FlashAttention,"exact (ours, paper)",512,0.95
+11,runtime_ms,forward+backward,dropout+masking,FlashAttention,"exact (ours, paper)",1024,2.55
+11,runtime_ms,forward+backward,dropout+masking,FlashAttention,"exact (ours, paper)",2048,9.56
+11,runtime_ms,forward+backward,dropout+masking,FlashAttention,"exact (ours, paper)",4096,37.49
+11,runtime_ms,forward+backward,dropout+masking,FlashAttention,"exact (ours, paper)",8192,147.75
+11,runtime_ms,forward+backward,dropout+masking,FlashAttention,"exact (ours, paper)",16384,586.61
+11,runtime_ms,forward+backward,dropout+masking,FlashAttention,"exact (ours, paper)",32768,2339.11
+11,runtime_ms,forward+backward,dropout+masking,FlashAttention,"exact (ours, paper)",65536,9341.3
+11,runtime_ms,forward+backward,dropout+masking,Block-Sparse FlashAttention,sparse,128,0.44
+11,runtime_ms,forward+backward,dropout+masking,Block-Sparse FlashAttention,sparse,256,0.44
+11,runtime_ms,forward+backward,dropout+masking,Block-Sparse FlashAttention,sparse,512,0.45
+11,runtime_ms,forward+backward,dropout+masking,Block-Sparse FlashAttention,sparse,1024,0.89
+11,runtime_ms,forward+backward,dropout+masking,Block-Sparse FlashAttention,sparse,2048,1.95
+11,runtime_ms,forward+backward,dropout+masking,Block-Sparse FlashAttention,sparse,4096,4.12
+11,runtime_ms,forward+backward,dropout+masking,Block-Sparse FlashAttention,sparse,8192,7.64
+11,runtime_ms,forward+backward,dropout+masking,Block-Sparse FlashAttention,sparse,16384,16.6
+11,runtime_ms,forward+backward,dropout+masking,Block-Sparse FlashAttention,sparse,32768,32.73
+11,runtime_ms,forward+backward,dropout+masking,Block-Sparse FlashAttention,sparse,65536,64.11
+12,runtime_ms,forward,masking,PyTorch Attention,exact,128,0.3
+12,runtime_ms,forward,masking,PyTorch Attention,exact,256,0.3
+12,runtime_ms,forward,masking,PyTorch Attention,exact,512,0.63
+12,runtime_ms,forward,masking,PyTorch Attention,exact,1024,1.93
+12,runtime_ms,forward,masking,PyTorch Attention,exact,2048,7.08
+12,runtime_ms,forward,masking,PyTorch Attention,exact,4096,27.45
+12,runtime_ms,forward,masking,PyTorch Attention,exact,8192,112.9
+12,runtime_ms,forward,masking,PyTorch Attention,exact,16384,
+12,runtime_ms,forward,masking,PyTorch Attention,exact,32768,
+12,runtime_ms,forward,masking,PyTorch Attention,exact,65536,
+12,runtime_ms,forward,masking,Megatron,exact,128,0.45
+12,runtime_ms,forward,masking,Megatron,exact,256,0.41
+12,runtime_ms,forward,masking,Megatron,exact,512,0.43
+12,runtime_ms,forward,masking,Megatron,exact,1024,1.52
+12,runtime_ms,forward,masking,Megatron,exact,2048,5.8
+12,runtime_ms,forward,masking,Megatron,exact,4096,
+12,runtime_ms,forward,masking,Megatron,exact,8192,
+12,runtime_ms,forward,masking,Megatron,exact,16384,
+12,runtime_ms,forward,masking,Megatron,exact,32768,
+12,runtime_ms,forward,masking,Megatron,exact,65536,
+12,runtime_ms,forward,masking,Reformer,approximate,128,1.87
+12,runtime_ms,forward,masking,Reformer,approximate,256,3.0
+12,runtime_ms,forward,masking,Reformer,approximate,512,5.37
+12,runtime_ms,forward,masking,Reformer,approximate,1024,10.43
+12,runtime_ms,forward,masking,Reformer,approximate,2048,21.4
+12,runtime_ms,forward,masking,Reformer,approximate,4096,43.83
+12,runtime_ms,forward,masking,Reformer,approximate,8192,92.8
+12,runtime_ms,forward,masking,Reformer,approximate,16384,203.24
+12,runtime_ms,forward,masking,Reformer,approximate,32768,
+12,runtime_ms,forward,masking,Reformer,approximate,65536,
+12,runtime_ms,forward,masking,Local Attention,approximate,128,0.7
+12,runtime_ms,forward,masking,Local Attention,approximate,256,0.81
+12,runtime_ms,forward,masking,Local Attention,approximate,512,1.02
+12,runtime_ms,forward,masking,Local Attention,approximate,1024,2.09
+12,runtime_ms,forward,masking,Local Attention,approximate,2048,6.64
+12,runtime_ms,forward,masking,Local Attention,approximate,4096,13.34
+12,runtime_ms,forward,masking,Local Attention,approximate,8192,26.77
+12,runtime_ms,forward,masking,Local Attention,approximate,16384,54.02
+12,runtime_ms,forward,masking,Local Attention,approximate,32768,110.11
+12,runtime_ms,forward,masking,Local Attention,approximate,65536,
+12,runtime_ms,forward,masking,Linformer,approximate,128,0.63
+12,runtime_ms,forward,masking,Linformer,approximate,256,0.5
+12,runtime_ms,forward,masking,Linformer,approximate,512,0.67
+12,runtime_ms,forward,masking,Linformer,approximate,1024,0.65
+12,runtime_ms,forward,masking,Linformer,approximate,2048,1.36
+12,runtime_ms,forward,masking,Linformer,approximate,4096,2.6
+12,runtime_ms,forward,masking,Linformer,approximate,8192,5.04
+12,runtime_ms,forward,masking,Linformer,approximate,16384,9.92
+12,runtime_ms,forward,masking,Linformer,approximate,32768,19.69
+12,runtime_ms,forward,masking,Linformer,approximate,65536,43.47
+12,runtime_ms,forward,masking,Smyrf,approximate,128,2.38
+12,runtime_ms,forward,masking,Smyrf,approximate,256,2.32
+12,runtime_ms,forward,masking,Smyrf,approximate,512,3.76
+12,runtime_ms,forward,masking,Smyrf,approximate,1024,7.16
+12,runtime_ms,forward,masking,Smyrf,approximate,2048,14.14
+12,runtime_ms,forward,masking,Smyrf,approximate,4096,28.09
+12,runtime_ms,forward,masking,Smyrf,approximate,8192,55.98
+12,runtime_ms,forward,masking,Smyrf,approximate,16384,111.73
+12,runtime_ms,forward,masking,Smyrf,approximate,32768,
+12,runtime_ms,forward,masking,Smyrf,approximate,65536,
+12,runtime_ms,forward,masking,LSformer,approximate,128,1.22
+12,runtime_ms,forward,masking,LSformer,approximate,256,1.29
+12,runtime_ms,forward,masking,LSformer,approximate,512,1.44
+12,runtime_ms,forward,masking,LSformer,approximate,1024,3.28
+12,runtime_ms,forward,masking,LSformer,approximate,2048,10.99
+12,runtime_ms,forward,masking,LSformer,approximate,4096,21.72
+12,runtime_ms,forward,masking,LSformer,approximate,8192,43.29
+12,runtime_ms,forward,masking,LSformer,approximate,16384,86.32
+12,runtime_ms,forward,masking,LSformer,approximate,32768,172.76
+12,runtime_ms,forward,masking,LSformer,approximate,65536,
+12,runtime_ms,forward,masking,Block Sparse,sparse,128,0.96
+12,runtime_ms,forward,masking,Block Sparse,sparse,256,1.04
+12,runtime_ms,forward,masking,Block Sparse,sparse,512,1.66
+12,runtime_ms,forward,masking,Block Sparse,sparse,1024,2.16
+12,runtime_ms,forward,masking,Block Sparse,sparse,2048,5.41
+12,runtime_ms,forward,masking,Block Sparse,sparse,4096,16.15
+12,runtime_ms,forward,masking,Block Sparse,sparse,8192,
+12,runtime_ms,forward,masking,Block Sparse,sparse,16384,
+12,runtime_ms,forward,masking,Block Sparse,sparse,32768,
+12,runtime_ms,forward,masking,Block Sparse,sparse,65536,
+12,runtime_ms,forward,masking,Longformer,sparse,128,0.99
+12,runtime_ms,forward,masking,Longformer,sparse,256,0.98
+12,runtime_ms,forward,masking,Longformer,sparse,512,0.99
+12,runtime_ms,forward,masking,Longformer,sparse,1024,1.56
+12,runtime_ms,forward,masking,Longformer,sparse,2048,4.79
+12,runtime_ms,forward,masking,Longformer,sparse,4096,11.07
+12,runtime_ms,forward,masking,Longformer,sparse,8192,32.98
+12,runtime_ms,forward,masking,Longformer,sparse,16384,
+12,runtime_ms,forward,masking,Longformer,sparse,32768,
+12,runtime_ms,forward,masking,Longformer,sparse,65536,
+12,runtime_ms,forward,masking,BigBird,sparse,128,0.96
+12,runtime_ms,forward,masking,BigBird,sparse,256,1.02
+12,runtime_ms,forward,masking,BigBird,sparse,512,1.02
+12,runtime_ms,forward,masking,BigBird,sparse,1024,1.48
+12,runtime_ms,forward,masking,BigBird,sparse,2048,5.05
+12,runtime_ms,forward,masking,BigBird,sparse,4096,11.59
+12,runtime_ms,forward,masking,BigBird,sparse,8192,34.16
+12,runtime_ms,forward,masking,BigBird,sparse,16384,
+12,runtime_ms,forward,masking,BigBird,sparse,32768,
+12,runtime_ms,forward,masking,BigBird,sparse,65536,
+12,runtime_ms,forward,masking,FlashAttention,"exact (ours, paper)",128,0.03
+12,runtime_ms,forward,masking,FlashAttention,"exact (ours, paper)",256,0.04
+12,runtime_ms,forward,masking,FlashAttention,"exact (ours, paper)",512,0.17
+12,runtime_ms,forward,masking,FlashAttention,"exact (ours, paper)",1024,0.68
+12,runtime_ms,forward,masking,FlashAttention,"exact (ours, paper)",2048,2.28
+12,runtime_ms,forward,masking,FlashAttention,"exact (ours, paper)",4096,8.4
+12,runtime_ms,forward,masking,FlashAttention,"exact (ours, paper)",8192,33.55
+12,runtime_ms,forward,masking,FlashAttention,"exact (ours, paper)",16384,134.14
+12,runtime_ms,forward,masking,FlashAttention,"exact (ours, paper)",32768,537.5
+12,runtime_ms,forward,masking,FlashAttention,"exact (ours, paper)",65536,2150.88
+12,runtime_ms,forward,masking,Block-Sparse FlashAttention,sparse,128,0.05
+12,runtime_ms,forward,masking,Block-Sparse FlashAttention,sparse,256,0.04
+12,runtime_ms,forward,masking,Block-Sparse FlashAttention,sparse,512,0.05
+12,runtime_ms,forward,masking,Block-Sparse FlashAttention,sparse,1024,0.11
+12,runtime_ms,forward,masking,Block-Sparse FlashAttention,sparse,2048,0.35
+12,runtime_ms,forward,masking,Block-Sparse FlashAttention,sparse,4096,0.68
+12,runtime_ms,forward,masking,Block-Sparse FlashAttention,sparse,8192,1.33
+12,runtime_ms,forward,masking,Block-Sparse FlashAttention,sparse,16384,2.54
+12,runtime_ms,forward,masking,Block-Sparse FlashAttention,sparse,32768,5.34
+12,runtime_ms,forward,masking,Block-Sparse FlashAttention,sparse,65536,10.73
+13,runtime_ms,backward,masking,PyTorch Attention,exact,128,0.44
+13,runtime_ms,backward,masking,PyTorch Attention,exact,256,0.46
+13,runtime_ms,backward,masking,PyTorch Attention,exact,512,1.53
+13,runtime_ms,backward,masking,PyTorch Attention,exact,1024,5.33
+13,runtime_ms,backward,masking,PyTorch Attention,exact,2048,20.34
+13,runtime_ms,backward,masking,PyTorch Attention,exact,4096,79.87
+13,runtime_ms,backward,masking,PyTorch Attention,exact,8192,
+13,runtime_ms,backward,masking,PyTorch Attention,exact,16384,
+13,runtime_ms,backward,masking,PyTorch Attention,exact,32768,
+13,runtime_ms,backward,masking,PyTorch Attention,exact,65536,
+13,runtime_ms,backward,masking,Megatron,exact,128,0.29
+13,runtime_ms,backward,masking,Megatron,exact,256,0.31
+13,runtime_ms,backward,masking,Megatron,exact,512,0.65
+13,runtime_ms,backward,masking,Megatron,exact,1024,1.95
+13,runtime_ms,backward,masking,Megatron,exact,2048,6.49
+13,runtime_ms,backward,masking,Megatron,exact,4096,
+13,runtime_ms,backward,masking,Megatron,exact,8192,
+13,runtime_ms,backward,masking,Megatron,exact,16384,
+13,runtime_ms,backward,masking,Megatron,exact,32768,
+13,runtime_ms,backward,masking,Megatron,exact,65536,
+13,runtime_ms,backward,masking,Reformer,approximate,128,2.31
+13,runtime_ms,backward,masking,Reformer,approximate,256,4.47
+13,runtime_ms,backward,masking,Reformer,approximate,512,8.68
+13,runtime_ms,backward,masking,Reformer,approximate,1024,17.2
+13,runtime_ms,backward,masking,Reformer,approximate,2048,34.14
+13,runtime_ms,backward,masking,Reformer,approximate,4096,68.09
+13,runtime_ms,backward,masking,Reformer,approximate,8192,136.02
+13,runtime_ms,backward,masking,Reformer,approximate,16384,
+13,runtime_ms,backward,masking,Reformer,approximate,32768,
+13,runtime_ms,backward,masking,Reformer,approximate,65536,
+13,runtime_ms,backward,masking,Local Attention,approximate,128,0.51
+13,runtime_ms,backward,masking,Local Attention,approximate,256,0.62
+13,runtime_ms,backward,masking,Local Attention,approximate,512,1.3
+13,runtime_ms,backward,masking,Local Attention,approximate,1024,3.81
+13,runtime_ms,backward,masking,Local Attention,approximate,2048,13.33
+13,runtime_ms,backward,masking,Local Attention,approximate,4096,26.72
+13,runtime_ms,backward,masking,Local Attention,approximate,8192,53.41
+13,runtime_ms,backward,masking,Local Attention,approximate,16384,106.82
+13,runtime_ms,backward,masking,Local Attention,approximate,32768,214.15
+13,runtime_ms,backward,masking,Local Attention,approximate,65536,
+13,runtime_ms,backward,masking,Linformer,approximate,128,0.76
+13,runtime_ms,backward,masking,Linformer,approximate,256,0.81
+13,runtime_ms,backward,masking,Linformer,approximate,512,0.94
+13,runtime_ms,backward,masking,Linformer,approximate,1024,0.87
+13,runtime_ms,backward,masking,Linformer,approximate,2048,2.24
+13,runtime_ms,backward,masking,Linformer,approximate,4096,4.25
+13,runtime_ms,backward,masking,Linformer,approximate,8192,8.35
+13,runtime_ms,backward,masking,Linformer,approximate,16384,16.38
+13,runtime_ms,backward,masking,Linformer,approximate,32768,32.67
+13,runtime_ms,backward,masking,Linformer,approximate,65536,72.11
+13,runtime_ms,backward,masking,Smyrf,approximate,128,1.34
+13,runtime_ms,backward,masking,Smyrf,approximate,256,2.77
+13,runtime_ms,backward,masking,Smyrf,approximate,512,5.3
+13,runtime_ms,backward,masking,Smyrf,approximate,1024,10.46
+13,runtime_ms,backward,masking,Smyrf,approximate,2048,20.73
+13,runtime_ms,backward,masking,Smyrf,approximate,4096,41.27
+13,runtime_ms,backward,masking,Smyrf,approximate,8192,82.41
+13,runtime_ms,backward,masking,Smyrf,approximate,16384,164.86
+13,runtime_ms,backward,masking,Smyrf,approximate,32768,
+13,runtime_ms,backward,masking,Smyrf,approximate,65536,
+13,runtime_ms,backward,masking,LSformer,approximate,128,1.66
+13,runtime_ms,backward,masking,LSformer,approximate,256,1.61
+13,runtime_ms,backward,masking,LSformer,approximate,512,3.09
+13,runtime_ms,backward,masking,LSformer,approximate,1024,7.42
+13,runtime_ms,backward,masking,LSformer,approximate,2048,19.68
+13,runtime_ms,backward,masking,LSformer,approximate,4096,38.35
+13,runtime_ms,backward,masking,LSformer,approximate,8192,74.92
+13,runtime_ms,backward,masking,LSformer,approximate,16384,147.86
+13,runtime_ms,backward,masking,LSformer,approximate,32768,
+13,runtime_ms,backward,masking,LSformer,approximate,65536,
+13,runtime_ms,backward,masking,Block Sparse,sparse,128,1.24
+13,runtime_ms,backward,masking,Block Sparse,sparse,256,1.25
+13,runtime_ms,backward,masking,Block Sparse,sparse,512,2.04
+13,runtime_ms,backward,masking,Block Sparse,sparse,1024,2.91
+13,runtime_ms,backward,masking,Block Sparse,sparse,2048,6.78
+13,runtime_ms,backward,masking,Block Sparse,sparse,4096,19.67
+13,runtime_ms,backward,masking,Block Sparse,sparse,8192,
+13,runtime_ms,backward,masking,Block Sparse,sparse,16384,
+13,runtime_ms,backward,masking,Block Sparse,sparse,32768,
+13,runtime_ms,backward,masking,Block Sparse,sparse,65536,
+13,runtime_ms,backward,masking,Longformer,sparse,128,1.27
+13,runtime_ms,backward,masking,Longformer,sparse,256,1.23
+13,runtime_ms,backward,masking,Longformer,sparse,512,1.24
+13,runtime_ms,backward,masking,Longformer,sparse,1024,1.85
+13,runtime_ms,backward,masking,Longformer,sparse,2048,4.99
+13,runtime_ms,backward,masking,Longformer,sparse,4096,10.21
+13,runtime_ms,backward,masking,Longformer,sparse,8192,24.89
+13,runtime_ms,backward,masking,Longformer,sparse,16384,
+13,runtime_ms,backward,masking,Longformer,sparse,32768,
+13,runtime_ms,backward,masking,Longformer,sparse,65536,
+13,runtime_ms,backward,masking,BigBird,sparse,128,1.43
+13,runtime_ms,backward,masking,BigBird,sparse,256,1.5
+13,runtime_ms,backward,masking,BigBird,sparse,512,1.44
+13,runtime_ms,backward,masking,BigBird,sparse,1024,1.69
+13,runtime_ms,backward,masking,BigBird,sparse,2048,5.25
+13,runtime_ms,backward,masking,BigBird,sparse,4096,10.86
+13,runtime_ms,backward,masking,BigBird,sparse,8192,26.26
+13,runtime_ms,backward,masking,BigBird,sparse,16384,
+13,runtime_ms,backward,masking,BigBird,sparse,32768,
+13,runtime_ms,backward,masking,BigBird,sparse,65536,
+13,runtime_ms,backward,masking,FlashAttention,"exact (ours, paper)",128,0.21
+13,runtime_ms,backward,masking,FlashAttention,"exact (ours, paper)",256,0.22
+13,runtime_ms,backward,masking,FlashAttention,"exact (ours, paper)",512,0.62
+13,runtime_ms,backward,masking,FlashAttention,"exact (ours, paper)",1024,1.84
+13,runtime_ms,backward,masking,FlashAttention,"exact (ours, paper)",2048,5.77
+13,runtime_ms,backward,masking,FlashAttention,"exact (ours, paper)",4096,22.25
+13,runtime_ms,backward,masking,FlashAttention,"exact (ours, paper)",8192,86.21
+13,runtime_ms,backward,masking,FlashAttention,"exact (ours, paper)",16384,338.91
+13,runtime_ms,backward,masking,FlashAttention,"exact (ours, paper)",32768,1343.91
+13,runtime_ms,backward,masking,FlashAttention,"exact (ours, paper)",65536,5361.09
+13,runtime_ms,backward,masking,Block-Sparse FlashAttention,sparse,128,0.22
+13,runtime_ms,backward,masking,Block-Sparse FlashAttention,sparse,256,0.22
+13,runtime_ms,backward,masking,Block-Sparse FlashAttention,sparse,512,0.26
+13,runtime_ms,backward,masking,Block-Sparse FlashAttention,sparse,1024,0.57
+13,runtime_ms,backward,masking,Block-Sparse FlashAttention,sparse,2048,1.55
+13,runtime_ms,backward,masking,Block-Sparse FlashAttention,sparse,4096,3.13
+13,runtime_ms,backward,masking,Block-Sparse FlashAttention,sparse,8192,5.98
+13,runtime_ms,backward,masking,Block-Sparse FlashAttention,sparse,16384,12.21
+13,runtime_ms,backward,masking,Block-Sparse FlashAttention,sparse,32768,23.49
+13,runtime_ms,backward,masking,Block-Sparse FlashAttention,sparse,65536,47.85
+14,runtime_ms,forward+backward,masking,PyTorch Attention,exact,128,0.8
+14,runtime_ms,forward+backward,masking,PyTorch Attention,exact,256,0.81
+14,runtime_ms,forward+backward,masking,PyTorch Attention,exact,512,2.08
+14,runtime_ms,forward+backward,masking,PyTorch Attention,exact,1024,7.23
+14,runtime_ms,forward+backward,masking,PyTorch Attention,exact,2048,27.51
+14,runtime_ms,forward+backward,masking,PyTorch Attention,exact,4096,107.58
+14,runtime_ms,forward+backward,masking,PyTorch Attention,exact,8192,
+14,runtime_ms,forward+backward,masking,PyTorch Attention,exact,16384,
+14,runtime_ms,forward+backward,masking,PyTorch Attention,exact,32768,
+14,runtime_ms,forward+backward,masking,PyTorch Attention,exact,65536,
+14,runtime_ms,forward+backward,masking,Megatron,exact,128,0.81
+14,runtime_ms,forward+backward,masking,Megatron,exact,256,0.83
+14,runtime_ms,forward+backward,masking,Megatron,exact,512,1.09
+14,runtime_ms,forward+backward,masking,Megatron,exact,1024,3.36
+14,runtime_ms,forward+backward,masking,Megatron,exact,2048,12.39
+14,runtime_ms,forward+backward,masking,Megatron,exact,4096,
+14,runtime_ms,forward+backward,masking,Megatron,exact,8192,
+14,runtime_ms,forward+backward,masking,Megatron,exact,16384,
+14,runtime_ms,forward+backward,masking,Megatron,exact,32768,
+14,runtime_ms,forward+backward,masking,Megatron,exact,65536,
+14,runtime_ms,forward+backward,masking,Reformer,approximate,128,4.16
+14,runtime_ms,forward+backward,masking,Reformer,approximate,256,7.46
+14,runtime_ms,forward+backward,masking,Reformer,approximate,512,14.06
+14,runtime_ms,forward+backward,masking,Reformer,approximate,1024,27.68
+14,runtime_ms,forward+backward,masking,Reformer,approximate,2048,55.66
+14,runtime_ms,forward+backward,masking,Reformer,approximate,4096,112.15
+14,runtime_ms,forward+backward,masking,Reformer,approximate,8192,229.37
+14,runtime_ms,forward+backward,masking,Reformer,approximate,16384,
+14,runtime_ms,forward+backward,masking,Reformer,approximate,32768,
+14,runtime_ms,forward+backward,masking,Reformer,approximate,65536,
+14,runtime_ms,forward+backward,masking,Local Attention,approximate,128,1.39
+14,runtime_ms,forward+backward,masking,Local Attention,approximate,256,1.68
+14,runtime_ms,forward+backward,masking,Local Attention,approximate,512,2.08
+14,runtime_ms,forward+backward,masking,Local Attention,approximate,1024,5.83
+14,runtime_ms,forward+backward,masking,Local Attention,approximate,2048,20.04
+14,runtime_ms,forward+backward,masking,Local Attention,approximate,4096,40.16
+14,runtime_ms,forward+backward,masking,Local Attention,approximate,8192,80.44
+14,runtime_ms,forward+backward,masking,Local Attention,approximate,16384,161.35
+14,runtime_ms,forward+backward,masking,Local Attention,approximate,32768,325.11
+14,runtime_ms,forward+backward,masking,Local Attention,approximate,65536,
+14,runtime_ms,forward+backward,masking,Linformer,approximate,128,1.51
+14,runtime_ms,forward+backward,masking,Linformer,approximate,256,1.42
+14,runtime_ms,forward+backward,masking,Linformer,approximate,512,1.56
+14,runtime_ms,forward+backward,masking,Linformer,approximate,1024,1.67
+14,runtime_ms,forward+backward,masking,Linformer,approximate,2048,3.67
+14,runtime_ms,forward+backward,masking,Linformer,approximate,4096,6.99
+14,runtime_ms,forward+backward,masking,Linformer,approximate,8192,13.63
+14,runtime_ms,forward+backward,masking,Linformer,approximate,16384,26.77
+14,runtime_ms,forward+backward,masking,Linformer,approximate,32768,53.36
+14,runtime_ms,forward+backward,masking,Linformer,approximate,65536,117.56
+14,runtime_ms,forward+backward,masking,Smyrf,approximate,128,3.38
+14,runtime_ms,forward+backward,masking,Smyrf,approximate,256,4.93
+14,runtime_ms,forward+backward,masking,Smyrf,approximate,512,9.07
+14,runtime_ms,forward+backward,masking,Smyrf,approximate,1024,17.66
+14,runtime_ms,forward+backward,masking,Smyrf,approximate,2048,34.94
+14,runtime_ms,forward+backward,masking,Smyrf,approximate,4096,69.55
+14,runtime_ms,forward+backward,masking,Smyrf,approximate,8192,138.72
+14,runtime_ms,forward+backward,masking,Smyrf,approximate,16384,277.41
+14,runtime_ms,forward+backward,masking,Smyrf,approximate,32768,
+14,runtime_ms,forward+backward,masking,Smyrf,approximate,65536,
+14,runtime_ms,forward+backward,masking,LSformer,approximate,128,3.08
+14,runtime_ms,forward+backward,masking,LSformer,approximate,256,3.1
+14,runtime_ms,forward+backward,masking,LSformer,approximate,512,4.26
+14,runtime_ms,forward+backward,masking,LSformer,approximate,1024,10.9
+14,runtime_ms,forward+backward,masking,LSformer,approximate,2048,31.59
+14,runtime_ms,forward+backward,masking,LSformer,approximate,4096,61.72
+14,runtime_ms,forward+backward,masking,LSformer,approximate,8192,121.51
+14,runtime_ms,forward+backward,masking,LSformer,approximate,16384,241.18
+14,runtime_ms,forward+backward,masking,LSformer,approximate,32768,
+14,runtime_ms,forward+backward,masking,LSformer,approximate,65536,
+14,runtime_ms,forward+backward,masking,Block Sparse,sparse,128,2.39
+14,runtime_ms,forward+backward,masking,Block Sparse,sparse,256,2.4
+14,runtime_ms,forward+backward,masking,Block Sparse,sparse,512,3.31
+14,runtime_ms,forward+backward,masking,Block Sparse,sparse,1024,5.02
+14,runtime_ms,forward+backward,masking,Block Sparse,sparse,2048,12.25
+14,runtime_ms,forward+backward,masking,Block Sparse,sparse,4096,35.94
+14,runtime_ms,forward+backward,masking,Block Sparse,sparse,8192,
+14,runtime_ms,forward+backward,masking,Block Sparse,sparse,16384,
+14,runtime_ms,forward+backward,masking,Block Sparse,sparse,32768,
+14,runtime_ms,forward+backward,masking,Block Sparse,sparse,65536,
+14,runtime_ms,forward+backward,masking,Longformer,sparse,128,2.36
+14,runtime_ms,forward+backward,masking,Longformer,sparse,256,2.34
+14,runtime_ms,forward+backward,masking,Longformer,sparse,512,2.38
+14,runtime_ms,forward+backward,masking,Longformer,sparse,1024,2.94
+14,runtime_ms,forward+backward,masking,Longformer,sparse,2048,9.83
+14,runtime_ms,forward+backward,masking,Longformer,sparse,4096,21.35
+14,runtime_ms,forward+backward,masking,Longformer,sparse,8192,58.12
+14,runtime_ms,forward+backward,masking,Longformer,sparse,16384,
+14,runtime_ms,forward+backward,masking,Longformer,sparse,32768,
+14,runtime_ms,forward+backward,masking,Longformer,sparse,65536,
+14,runtime_ms,forward+backward,masking,BigBird,sparse,128,2.35
+14,runtime_ms,forward+backward,masking,BigBird,sparse,256,2.35
+14,runtime_ms,forward+backward,masking,BigBird,sparse,512,2.37
+14,runtime_ms,forward+backward,masking,BigBird,sparse,1024,3.25
+14,runtime_ms,forward+backward,masking,BigBird,sparse,2048,10.36
+14,runtime_ms,forward+backward,masking,BigBird,sparse,4096,22.57
+14,runtime_ms,forward+backward,masking,BigBird,sparse,8192,60.63
+14,runtime_ms,forward+backward,masking,BigBird,sparse,16384,
+14,runtime_ms,forward+backward,masking,BigBird,sparse,32768,
+14,runtime_ms,forward+backward,masking,BigBird,sparse,65536,
+14,runtime_ms,forward+backward,masking,FlashAttention,"exact (ours, paper)",128,0.32
+14,runtime_ms,forward+backward,masking,FlashAttention,"exact (ours, paper)",256,0.3
+14,runtime_ms,forward+backward,masking,FlashAttention,"exact (ours, paper)",512,0.83
+14,runtime_ms,forward+backward,masking,FlashAttention,"exact (ours, paper)",1024,2.37
+14,runtime_ms,forward+backward,masking,FlashAttention,"exact (ours, paper)",2048,7.95
+14,runtime_ms,forward+backward,masking,FlashAttention,"exact (ours, paper)",4096,30.77
+14,runtime_ms,forward+backward,masking,FlashAttention,"exact (ours, paper)",8192,119.98
+14,runtime_ms,forward+backward,masking,FlashAttention,"exact (ours, paper)",16384,473.65
+14,runtime_ms,forward+backward,masking,FlashAttention,"exact (ours, paper)",32768,1883.43
+14,runtime_ms,forward+backward,masking,FlashAttention,"exact (ours, paper)",65536,7513.01
+14,runtime_ms,forward+backward,masking,Block-Sparse FlashAttention,sparse,128,0.34
+14,runtime_ms,forward+backward,masking,Block-Sparse FlashAttention,sparse,256,0.34
+14,runtime_ms,forward+backward,masking,Block-Sparse FlashAttention,sparse,512,0.36
+14,runtime_ms,forward+backward,masking,Block-Sparse FlashAttention,sparse,1024,0.69
+14,runtime_ms,forward+backward,masking,Block-Sparse FlashAttention,sparse,2048,1.85
+14,runtime_ms,forward+backward,masking,Block-Sparse FlashAttention,sparse,4096,3.89
+14,runtime_ms,forward+backward,masking,Block-Sparse FlashAttention,sparse,8192,7.16
+14,runtime_ms,forward+backward,masking,Block-Sparse FlashAttention,sparse,16384,14.85
+14,runtime_ms,forward+backward,masking,Block-Sparse FlashAttention,sparse,32768,30.46
+14,runtime_ms,forward+backward,masking,Block-Sparse FlashAttention,sparse,65536,60.03
+15,runtime_ms,forward,dropout,PyTorch Attention,exact,128,0.26
+15,runtime_ms,forward,dropout,PyTorch Attention,exact,256,0.24
+15,runtime_ms,forward,dropout,PyTorch Attention,exact,512,0.57
+15,runtime_ms,forward,dropout,PyTorch Attention,exact,1024,1.8
+15,runtime_ms,forward,dropout,PyTorch Attention,exact,2048,6.56
+15,runtime_ms,forward,dropout,PyTorch Attention,exact,4096,25.34
+15,runtime_ms,forward,dropout,PyTorch Attention,exact,8192,
+15,runtime_ms,forward,dropout,PyTorch Attention,exact,16384,
+15,runtime_ms,forward,dropout,PyTorch Attention,exact,32768,
+15,runtime_ms,forward,dropout,PyTorch Attention,exact,65536,
+15,runtime_ms,forward,dropout,Megatron,exact,128,0.27
+15,runtime_ms,forward,dropout,Megatron,exact,256,0.27
+15,runtime_ms,forward,dropout,Megatron,exact,512,0.56
+15,runtime_ms,forward,dropout,Megatron,exact,1024,1.88
+15,runtime_ms,forward,dropout,Megatron,exact,2048,6.56
+15,runtime_ms,forward,dropout,Megatron,exact,4096,
+15,runtime_ms,forward,dropout,Megatron,exact,8192,
+15,runtime_ms,forward,dropout,Megatron,exact,16384,
+15,runtime_ms,forward,dropout,Megatron,exact,32768,
+15,runtime_ms,forward,dropout,Megatron,exact,65536,
+15,runtime_ms,forward,dropout,Reformer,approximate,128,1.83
+15,runtime_ms,forward,dropout,Reformer,approximate,256,2.96
+15,runtime_ms,forward,dropout,Reformer,approximate,512,5.31
+15,runtime_ms,forward,dropout,Reformer,approximate,1024,10.33
+15,runtime_ms,forward,dropout,Reformer,approximate,2048,21.19
+15,runtime_ms,forward,dropout,Reformer,approximate,4096,43.42
+15,runtime_ms,forward,dropout,Reformer,approximate,8192,91.96
+15,runtime_ms,forward,dropout,Reformer,approximate,16384,201.34
+15,runtime_ms,forward,dropout,Reformer,approximate,32768,
+15,runtime_ms,forward,dropout,Reformer,approximate,65536,
+15,runtime_ms,forward,dropout,Local Attention,approximate,128,0.51
+15,runtime_ms,forward,dropout,Local Attention,approximate,256,0.6
+15,runtime_ms,forward,dropout,Local Attention,approximate,512,0.78
+15,runtime_ms,forward,dropout,Local Attention,approximate,1024,2.01
+15,runtime_ms,forward,dropout,Local Attention,approximate,2048,6.23
+15,runtime_ms,forward,dropout,Local Attention,approximate,4096,12.52
+15,runtime_ms,forward,dropout,Local Attention,approximate,8192,25.07
+15,runtime_ms,forward,dropout,Local Attention,approximate,16384,50.5
+15,runtime_ms,forward,dropout,Local Attention,approximate,32768,102.18
+15,runtime_ms,forward,dropout,Local Attention,approximate,65536,
+15,runtime_ms,forward,dropout,Linformer,approximate,128,0.47
+15,runtime_ms,forward,dropout,Linformer,approximate,256,0.37
+15,runtime_ms,forward,dropout,Linformer,approximate,512,0.49
+15,runtime_ms,forward,dropout,Linformer,approximate,1024,0.52
+15,runtime_ms,forward,dropout,Linformer,approximate,2048,1.37
+15,runtime_ms,forward,dropout,Linformer,approximate,4096,2.65
+15,runtime_ms,forward,dropout,Linformer,approximate,8192,5.12
+15,runtime_ms,forward,dropout,Linformer,approximate,16384,10.13
+15,runtime_ms,forward,dropout,Linformer,approximate,32768,20.25
+15,runtime_ms,forward,dropout,Linformer,approximate,65536,44.16
+15,runtime_ms,forward,dropout,Smyrf,approximate,128,2.12
+15,runtime_ms,forward,dropout,Smyrf,approximate,256,2.01
+15,runtime_ms,forward,dropout,Smyrf,approximate,512,3.15
+15,runtime_ms,forward,dropout,Smyrf,approximate,1024,5.97
+15,runtime_ms,forward,dropout,Smyrf,approximate,2048,11.83
+15,runtime_ms,forward,dropout,Smyrf,approximate,4096,23.36
+15,runtime_ms,forward,dropout,Smyrf,approximate,8192,46.48
+15,runtime_ms,forward,dropout,Smyrf,approximate,16384,92.72
+15,runtime_ms,forward,dropout,Smyrf,approximate,32768,
+15,runtime_ms,forward,dropout,Smyrf,approximate,65536,
+15,runtime_ms,forward,dropout,LSformer,approximate,128,1.28
+15,runtime_ms,forward,dropout,LSformer,approximate,256,1.33
+15,runtime_ms,forward,dropout,LSformer,approximate,512,1.51
+15,runtime_ms,forward,dropout,LSformer,approximate,1024,3.39
+15,runtime_ms,forward,dropout,LSformer,approximate,2048,11.4
+15,runtime_ms,forward,dropout,LSformer,approximate,4096,22.54
+15,runtime_ms,forward,dropout,LSformer,approximate,8192,44.96
+15,runtime_ms,forward,dropout,LSformer,approximate,16384,89.85
+15,runtime_ms,forward,dropout,LSformer,approximate,32768,179.73
+15,runtime_ms,forward,dropout,LSformer,approximate,65536,
+15,runtime_ms,forward,dropout,Block Sparse,sparse,128,1.03
+15,runtime_ms,forward,dropout,Block Sparse,sparse,256,1.0
+15,runtime_ms,forward,dropout,Block Sparse,sparse,512,1.72
+15,runtime_ms,forward,dropout,Block Sparse,sparse,1024,2.39
+15,runtime_ms,forward,dropout,Block Sparse,sparse,2048,5.96
+15,runtime_ms,forward,dropout,Block Sparse,sparse,4096,17.88
+15,runtime_ms,forward,dropout,Block Sparse,sparse,8192,
+15,runtime_ms,forward,dropout,Block Sparse,sparse,16384,
+15,runtime_ms,forward,dropout,Block Sparse,sparse,32768,
+15,runtime_ms,forward,dropout,Block Sparse,sparse,65536,
+15,runtime_ms,forward,dropout,Longformer,sparse,128,1.02
+15,runtime_ms,forward,dropout,Longformer,sparse,256,1.03
+15,runtime_ms,forward,dropout,Longformer,sparse,512,1.03
+15,runtime_ms,forward,dropout,Longformer,sparse,1024,1.73
+15,runtime_ms,forward,dropout,Longformer,sparse,2048,5.1
+15,runtime_ms,forward,dropout,Longformer,sparse,4096,11.63
+15,runtime_ms,forward,dropout,Longformer,sparse,8192,34.22
+15,runtime_ms,forward,dropout,Longformer,sparse,16384,
+15,runtime_ms,forward,dropout,Longformer,sparse,32768,
+15,runtime_ms,forward,dropout,Longformer,sparse,65536,
+15,runtime_ms,forward,dropout,BigBird,sparse,128,0.99
+15,runtime_ms,forward,dropout,BigBird,sparse,256,1.03
+15,runtime_ms,forward,dropout,BigBird,sparse,512,1.01
+15,runtime_ms,forward,dropout,BigBird,sparse,1024,1.58
+15,runtime_ms,forward,dropout,BigBird,sparse,2048,5.36
+15,runtime_ms,forward,dropout,BigBird,sparse,4096,12.27
+15,runtime_ms,forward,dropout,BigBird,sparse,8192,35.56
+15,runtime_ms,forward,dropout,BigBird,sparse,16384,
+15,runtime_ms,forward,dropout,BigBird,sparse,32768,
+15,runtime_ms,forward,dropout,BigBird,sparse,65536,
+15,runtime_ms,forward,dropout,FlashAttention,"exact (ours, paper)",128,0.1
+15,runtime_ms,forward,dropout,FlashAttention,"exact (ours, paper)",256,0.1
+15,runtime_ms,forward,dropout,FlashAttention,"exact (ours, paper)",512,0.22
+15,runtime_ms,forward,dropout,FlashAttention,"exact (ours, paper)",1024,0.83
+15,runtime_ms,forward,dropout,FlashAttention,"exact (ours, paper)",2048,2.81
+15,runtime_ms,forward,dropout,FlashAttention,"exact (ours, paper)",4096,10.38
+15,runtime_ms,forward,dropout,FlashAttention,"exact (ours, paper)",8192,41.63
+15,runtime_ms,forward,dropout,FlashAttention,"exact (ours, paper)",16384,167.01
+15,runtime_ms,forward,dropout,FlashAttention,"exact (ours, paper)",32768,668.74
+15,runtime_ms,forward,dropout,FlashAttention,"exact (ours, paper)",65536,2678.11
+15,runtime_ms,forward,dropout,Block-Sparse FlashAttention,sparse,128,0.54
+15,runtime_ms,forward,dropout,Block-Sparse FlashAttention,sparse,256,0.51
+15,runtime_ms,forward,dropout,Block-Sparse FlashAttention,sparse,512,0.68
+15,runtime_ms,forward,dropout,Block-Sparse FlashAttention,sparse,1024,0.61
+15,runtime_ms,forward,dropout,Block-Sparse FlashAttention,sparse,2048,0.67
+15,runtime_ms,forward,dropout,Block-Sparse FlashAttention,sparse,4096,1.1
+15,runtime_ms,forward,dropout,Block-Sparse FlashAttention,sparse,8192,1.89
+15,runtime_ms,forward,dropout,Block-Sparse FlashAttention,sparse,16384,3.71
+15,runtime_ms,forward,dropout,Block-Sparse FlashAttention,sparse,32768,7.18
+15,runtime_ms,forward,dropout,Block-Sparse FlashAttention,sparse,65536,14.41
+16,runtime_ms,backward,dropout,PyTorch Attention,exact,128,0.44
+16,runtime_ms,backward,dropout,PyTorch Attention,exact,256,0.35
+16,runtime_ms,backward,dropout,PyTorch Attention,exact,512,0.9
+16,runtime_ms,backward,dropout,PyTorch Attention,exact,1024,2.94
+16,runtime_ms,backward,dropout,PyTorch Attention,exact,2048,10.77
+16,runtime_ms,backward,dropout,PyTorch Attention,exact,4096,41.67
+16,runtime_ms,backward,dropout,PyTorch Attention,exact,8192,
+16,runtime_ms,backward,dropout,PyTorch Attention,exact,16384,
+16,runtime_ms,backward,dropout,PyTorch Attention,exact,32768,
+16,runtime_ms,backward,dropout,PyTorch Attention,exact,65536,
+16,runtime_ms,backward,dropout,Megatron,exact,128,0.28
+16,runtime_ms,backward,dropout,Megatron,exact,256,0.33
+16,runtime_ms,backward,dropout,Megatron,exact,512,0.92
+16,runtime_ms,backward,dropout,Megatron,exact,1024,2.94
+16,runtime_ms,backward,dropout,Megatron,exact,2048,10.8
+16,runtime_ms,backward,dropout,Megatron,exact,4096,
+16,runtime_ms,backward,dropout,Megatron,exact,8192,
+16,runtime_ms,backward,dropout,Megatron,exact,16384,
+16,runtime_ms,backward,dropout,Megatron,exact,32768,
+16,runtime_ms,backward,dropout,Megatron,exact,65536,
+16,runtime_ms,backward,dropout,Reformer,approximate,128,2.24
+16,runtime_ms,backward,dropout,Reformer,approximate,256,4.34
+16,runtime_ms,backward,dropout,Reformer,approximate,512,8.39
+16,runtime_ms,backward,dropout,Reformer,approximate,1024,16.62
+16,runtime_ms,backward,dropout,Reformer,approximate,2048,33.02
+16,runtime_ms,backward,dropout,Reformer,approximate,4096,65.77
+16,runtime_ms,backward,dropout,Reformer,approximate,8192,131.52
+16,runtime_ms,backward,dropout,Reformer,approximate,16384,
+16,runtime_ms,backward,dropout,Reformer,approximate,32768,
+16,runtime_ms,backward,dropout,Reformer,approximate,65536,
+16,runtime_ms,backward,dropout,Local Attention,approximate,128,0.51
+16,runtime_ms,backward,dropout,Local Attention,approximate,256,0.58
+16,runtime_ms,backward,dropout,Local Attention,approximate,512,1.41
+16,runtime_ms,backward,dropout,Local Attention,approximate,1024,3.71
+16,runtime_ms,backward,dropout,Local Attention,approximate,2048,12.96
+16,runtime_ms,backward,dropout,Local Attention,approximate,4096,25.98
+16,runtime_ms,backward,dropout,Local Attention,approximate,8192,51.94
+16,runtime_ms,backward,dropout,Local Attention,approximate,16384,103.72
+16,runtime_ms,backward,dropout,Local Attention,approximate,32768,207.78
+16,runtime_ms,backward,dropout,Local Attention,approximate,65536,
+16,runtime_ms,backward,dropout,Linformer,approximate,128,0.84
+16,runtime_ms,backward,dropout,Linformer,approximate,256,0.74
+16,runtime_ms,backward,dropout,Linformer,approximate,512,0.79
+16,runtime_ms,backward,dropout,Linformer,approximate,1024,0.85
+16,runtime_ms,backward,dropout,Linformer,approximate,2048,2.28
+16,runtime_ms,backward,dropout,Linformer,approximate,4096,4.37
+16,runtime_ms,backward,dropout,Linformer,approximate,8192,8.66
+16,runtime_ms,backward,dropout,Linformer,approximate,16384,17.02
+16,runtime_ms,backward,dropout,Linformer,approximate,32768,33.78
+16,runtime_ms,backward,dropout,Linformer,approximate,65536,
+16,runtime_ms,backward,dropout,Smyrf,approximate,128,1.27
+16,runtime_ms,backward,dropout,Smyrf,approximate,256,2.56
+16,runtime_ms,backward,dropout,Smyrf,approximate,512,4.9
+16,runtime_ms,backward,dropout,Smyrf,approximate,1024,9.66
+16,runtime_ms,backward,dropout,Smyrf,approximate,2048,19.16
+16,runtime_ms,backward,dropout,Smyrf,approximate,4096,38.13
+16,runtime_ms,backward,dropout,Smyrf,approximate,8192,76.17
+16,runtime_ms,backward,dropout,Smyrf,approximate,16384,152.39
+16,runtime_ms,backward,dropout,Smyrf,approximate,32768,
+16,runtime_ms,backward,dropout,Smyrf,approximate,65536,
+16,runtime_ms,backward,dropout,LSformer,approximate,128,1.67
+16,runtime_ms,backward,dropout,LSformer,approximate,256,1.77
+16,runtime_ms,backward,dropout,LSformer,approximate,512,3.03
+16,runtime_ms,backward,dropout,LSformer,approximate,1024,7.52
+16,runtime_ms,backward,dropout,LSformer,approximate,2048,20.1
+16,runtime_ms,backward,dropout,LSformer,approximate,4096,39.13
+16,runtime_ms,backward,dropout,LSformer,approximate,8192,76.35
+16,runtime_ms,backward,dropout,LSformer,approximate,16384,150.83
+16,runtime_ms,backward,dropout,LSformer,approximate,32768,
+16,runtime_ms,backward,dropout,LSformer,approximate,65536,
+16,runtime_ms,backward,dropout,Block Sparse,sparse,128,1.27
+16,runtime_ms,backward,dropout,Block Sparse,sparse,256,1.36
+16,runtime_ms,backward,dropout,Block Sparse,sparse,512,2.15
+16,runtime_ms,backward,dropout,Block Sparse,sparse,1024,3.04
+16,runtime_ms,backward,dropout,Block Sparse,sparse,2048,7.27
+16,runtime_ms,backward,dropout,Block Sparse,sparse,4096,21.18
+16,runtime_ms,backward,dropout,Block Sparse,sparse,8192,
+16,runtime_ms,backward,dropout,Block Sparse,sparse,16384,
+16,runtime_ms,backward,dropout,Block Sparse,sparse,32768,
+16,runtime_ms,backward,dropout,Block Sparse,sparse,65536,
+16,runtime_ms,backward,dropout,Longformer,sparse,128,1.28
+16,runtime_ms,backward,dropout,Longformer,sparse,256,1.34
+16,runtime_ms,backward,dropout,Longformer,sparse,512,1.38
+16,runtime_ms,backward,dropout,Longformer,sparse,1024,1.98
+16,runtime_ms,backward,dropout,Longformer,sparse,2048,5.24
+16,runtime_ms,backward,dropout,Longformer,sparse,4096,10.74
+16,runtime_ms,backward,dropout,Longformer,sparse,8192,25.95
+16,runtime_ms,backward,dropout,Longformer,sparse,16384,
+16,runtime_ms,backward,dropout,Longformer,sparse,32768,
+16,runtime_ms,backward,dropout,Longformer,sparse,65536,
+16,runtime_ms,backward,dropout,BigBird,sparse,128,1.48
+16,runtime_ms,backward,dropout,BigBird,sparse,256,1.47
+16,runtime_ms,backward,dropout,BigBird,sparse,512,1.5
+16,runtime_ms,backward,dropout,BigBird,sparse,1024,1.81
+16,runtime_ms,backward,dropout,BigBird,sparse,2048,5.57
+16,runtime_ms,backward,dropout,BigBird,sparse,4096,11.38
+16,runtime_ms,backward,dropout,BigBird,sparse,8192,27.43
+16,runtime_ms,backward,dropout,BigBird,sparse,16384,
+16,runtime_ms,backward,dropout,BigBird,sparse,32768,
+16,runtime_ms,backward,dropout,BigBird,sparse,65536,
+16,runtime_ms,backward,dropout,FlashAttention,"exact (ours, paper)",128,0.15
+16,runtime_ms,backward,dropout,FlashAttention,"exact (ours, paper)",256,0.18
+16,runtime_ms,backward,dropout,FlashAttention,"exact (ours, paper)",512,0.58
+16,runtime_ms,backward,dropout,FlashAttention,"exact (ours, paper)",1024,1.86
+16,runtime_ms,backward,dropout,FlashAttention,"exact (ours, paper)",2048,6.5
+16,runtime_ms,backward,dropout,FlashAttention,"exact (ours, paper)",4096,26.21
+16,runtime_ms,backward,dropout,FlashAttention,"exact (ours, paper)",8192,104.27
+16,runtime_ms,backward,dropout,FlashAttention,"exact (ours, paper)",16384,416.1
+16,runtime_ms,backward,dropout,FlashAttention,"exact (ours, paper)",32768,1661.92
+16,runtime_ms,backward,dropout,FlashAttention,"exact (ours, paper)",65536,6643.01
+16,runtime_ms,backward,dropout,Block-Sparse FlashAttention,sparse,128,0.17
+16,runtime_ms,backward,dropout,Block-Sparse FlashAttention,sparse,256,0.17
+16,runtime_ms,backward,dropout,Block-Sparse FlashAttention,sparse,512,0.17
+16,runtime_ms,backward,dropout,Block-Sparse FlashAttention,sparse,1024,0.4
+16,runtime_ms,backward,dropout,Block-Sparse FlashAttention,sparse,2048,1.1
+16,runtime_ms,backward,dropout,Block-Sparse FlashAttention,sparse,4096,2.04
+16,runtime_ms,backward,dropout,Block-Sparse FlashAttention,sparse,8192,4.43
+16,runtime_ms,backward,dropout,Block-Sparse FlashAttention,sparse,16384,9.33
+16,runtime_ms,backward,dropout,Block-Sparse FlashAttention,sparse,32768,18.28
+16,runtime_ms,backward,dropout,Block-Sparse FlashAttention,sparse,65536,37.31
+17,runtime_ms,forward+backward,dropout,PyTorch Attention,exact,128,0.66
+17,runtime_ms,forward+backward,dropout,PyTorch Attention,exact,256,0.67
+17,runtime_ms,forward+backward,dropout,PyTorch Attention,exact,512,1.43
+17,runtime_ms,forward+backward,dropout,PyTorch Attention,exact,1024,4.82
+17,runtime_ms,forward+backward,dropout,PyTorch Attention,exact,2048,17.47
+17,runtime_ms,forward+backward,dropout,PyTorch Attention,exact,4096,67.29
+17,runtime_ms,forward+backward,dropout,PyTorch Attention,exact,8192,
+17,runtime_ms,forward+backward,dropout,PyTorch Attention,exact,16384,
+17,runtime_ms,forward+backward,dropout,PyTorch Attention,exact,32768,
+17,runtime_ms,forward+backward,dropout,PyTorch Attention,exact,65536,
+17,runtime_ms,forward+backward,dropout,Megatron,exact,128,0.88
+17,runtime_ms,forward+backward,dropout,Megatron,exact,256,0.9
+17,runtime_ms,forward+backward,dropout,Megatron,exact,512,1.49
+17,runtime_ms,forward+backward,dropout,Megatron,exact,1024,4.73
+17,runtime_ms,forward+backward,dropout,Megatron,exact,2048,17.41
+17,runtime_ms,forward+backward,dropout,Megatron,exact,4096,
+17,runtime_ms,forward+backward,dropout,Megatron,exact,8192,
+17,runtime_ms,forward+backward,dropout,Megatron,exact,16384,
+17,runtime_ms,forward+backward,dropout,Megatron,exact,32768,
+17,runtime_ms,forward+backward,dropout,Megatron,exact,65536,
+17,runtime_ms,forward+backward,dropout,Reformer,approximate,128,4.06
+17,runtime_ms,forward+backward,dropout,Reformer,approximate,256,7.28
+17,runtime_ms,forward+backward,dropout,Reformer,approximate,512,13.68
+17,runtime_ms,forward+backward,dropout,Reformer,approximate,1024,26.98
+17,runtime_ms,forward+backward,dropout,Reformer,approximate,2048,54.27
+17,runtime_ms,forward+backward,dropout,Reformer,approximate,4096,109.39
+17,runtime_ms,forward+backward,dropout,Reformer,approximate,8192,223.8
+17,runtime_ms,forward+backward,dropout,Reformer,approximate,16384,
+17,runtime_ms,forward+backward,dropout,Reformer,approximate,32768,
+17,runtime_ms,forward+backward,dropout,Reformer,approximate,65536,
+17,runtime_ms,forward+backward,dropout,Local Attention,approximate,128,1.09
+17,runtime_ms,forward+backward,dropout,Local Attention,approximate,256,1.4
+17,runtime_ms,forward+backward,dropout,Local Attention,approximate,512,1.99
+17,runtime_ms,forward+backward,dropout,Local Attention,approximate,1024,5.61
+17,runtime_ms,forward+backward,dropout,Local Attention,approximate,2048,19.23
+17,runtime_ms,forward+backward,dropout,Local Attention,approximate,4096,38.62
+17,runtime_ms,forward+backward,dropout,Local Attention,approximate,8192,77.3
+17,runtime_ms,forward+backward,dropout,Local Attention,approximate,16384,154.63
+17,runtime_ms,forward+backward,dropout,Local Attention,approximate,32768,311.12
+17,runtime_ms,forward+backward,dropout,Local Attention,approximate,65536,
+17,runtime_ms,forward+backward,dropout,Linformer,approximate,128,1.31
+17,runtime_ms,forward+backward,dropout,Linformer,approximate,256,1.21
+17,runtime_ms,forward+backward,dropout,Linformer,approximate,512,1.3
+17,runtime_ms,forward+backward,dropout,Linformer,approximate,1024,1.39
+17,runtime_ms,forward+backward,dropout,Linformer,approximate,2048,3.73
+17,runtime_ms,forward+backward,dropout,Linformer,approximate,4096,7.15
+17,runtime_ms,forward+backward,dropout,Linformer,approximate,8192,14.05
+17,runtime_ms,forward+backward,dropout,Linformer,approximate,16384,27.69
+17,runtime_ms,forward+backward,dropout,Linformer,approximate,32768,55.0
+17,runtime_ms,forward+backward,dropout,Linformer,approximate,65536,
+17,runtime_ms,forward+backward,dropout,Smyrf,approximate,128,3.0
+17,runtime_ms,forward+backward,dropout,Smyrf,approximate,256,4.37
+17,runtime_ms,forward+backward,dropout,Smyrf,approximate,512,8.05
+17,runtime_ms,forward+backward,dropout,Smyrf,approximate,1024,15.66
+17,runtime_ms,forward+backward,dropout,Smyrf,approximate,2048,31.04
+17,runtime_ms,forward+backward,dropout,Smyrf,approximate,4096,61.64
+17,runtime_ms,forward+backward,dropout,Smyrf,approximate,8192,123.04
+17,runtime_ms,forward+backward,dropout,Smyrf,approximate,16384,245.65
+17,runtime_ms,forward+backward,dropout,Smyrf,approximate,32768,
+17,runtime_ms,forward+backward,dropout,Smyrf,approximate,65536,
+17,runtime_ms,forward+backward,dropout,LSformer,approximate,128,3.07
+17,runtime_ms,forward+backward,dropout,LSformer,approximate,256,3.17
+17,runtime_ms,forward+backward,dropout,LSformer,approximate,512,4.31
+17,runtime_ms,forward+backward,dropout,LSformer,approximate,1024,10.89
+17,runtime_ms,forward+backward,dropout,LSformer,approximate,2048,31.54
+17,runtime_ms,forward+backward,dropout,LSformer,approximate,4096,61.78
+17,runtime_ms,forward+backward,dropout,LSformer,approximate,8192,121.56
+17,runtime_ms,forward+backward,dropout,LSformer,approximate,16384,240.94
+17,runtime_ms,forward+backward,dropout,LSformer,approximate,32768,
+17,runtime_ms,forward+backward,dropout,LSformer,approximate,65536,
+17,runtime_ms,forward+backward,dropout,Block Sparse,sparse,128,2.54
+17,runtime_ms,forward+backward,dropout,Block Sparse,sparse,256,2.52
+17,runtime_ms,forward+backward,dropout,Block Sparse,sparse,512,3.71
+17,runtime_ms,forward+backward,dropout,Block Sparse,sparse,1024,5.44
+17,runtime_ms,forward+backward,dropout,Block Sparse,sparse,2048,13.29
+17,runtime_ms,forward+backward,dropout,Block Sparse,sparse,4096,39.19
+17,runtime_ms,forward+backward,dropout,Block Sparse,sparse,8192,
+17,runtime_ms,forward+backward,dropout,Block Sparse,sparse,16384,
+17,runtime_ms,forward+backward,dropout,Block Sparse,sparse,32768,
+17,runtime_ms,forward+backward,dropout,Block Sparse,sparse,65536,
+17,runtime_ms,forward+backward,dropout,Longformer,sparse,128,2.47
+17,runtime_ms,forward+backward,dropout,Longformer,sparse,256,2.49
+17,runtime_ms,forward+backward,dropout,Longformer,sparse,512,2.51
+17,runtime_ms,forward+backward,dropout,Longformer,sparse,1024,3.1
+17,runtime_ms,forward+backward,dropout,Longformer,sparse,2048,10.39
+17,runtime_ms,forward+backward,dropout,Longformer,sparse,4096,22.49
+17,runtime_ms,forward+backward,dropout,Longformer,sparse,8192,60.44
+17,runtime_ms,forward+backward,dropout,Longformer,sparse,16384,
+17,runtime_ms,forward+backward,dropout,Longformer,sparse,32768,
+17,runtime_ms,forward+backward,dropout,Longformer,sparse,65536,
+17,runtime_ms,forward+backward,dropout,BigBird,sparse,128,2.51
+17,runtime_ms,forward+backward,dropout,BigBird,sparse,256,2.49
+17,runtime_ms,forward+backward,dropout,BigBird,sparse,512,2.52
+17,runtime_ms,forward+backward,dropout,BigBird,sparse,1024,3.4
+17,runtime_ms,forward+backward,dropout,BigBird,sparse,2048,10.97
+17,runtime_ms,forward+backward,dropout,BigBird,sparse,4096,23.89
+17,runtime_ms,forward+backward,dropout,BigBird,sparse,8192,63.28
+17,runtime_ms,forward+backward,dropout,BigBird,sparse,16384,
+17,runtime_ms,forward+backward,dropout,BigBird,sparse,32768,
+17,runtime_ms,forward+backward,dropout,BigBird,sparse,65536,
+17,runtime_ms,forward+backward,dropout,FlashAttention,"exact (ours, paper)",128,0.35
+17,runtime_ms,forward+backward,dropout,FlashAttention,"exact (ours, paper)",256,0.36
+17,runtime_ms,forward+backward,dropout,FlashAttention,"exact (ours, paper)",512,0.8
+17,runtime_ms,forward+backward,dropout,FlashAttention,"exact (ours, paper)",1024,2.52
+17,runtime_ms,forward+backward,dropout,FlashAttention,"exact (ours, paper)",2048,9.16
+17,runtime_ms,forward+backward,dropout,FlashAttention,"exact (ours, paper)",4096,36.7
+17,runtime_ms,forward+backward,dropout,FlashAttention,"exact (ours, paper)",8192,146.13
+17,runtime_ms,forward+backward,dropout,FlashAttention,"exact (ours, paper)",16384,583.45
+17,runtime_ms,forward+backward,dropout,FlashAttention,"exact (ours, paper)",32768,2332.01
+17,runtime_ms,forward+backward,dropout,FlashAttention,"exact (ours, paper)",65536,9323.63
+17,runtime_ms,forward+backward,dropout,Block-Sparse FlashAttention,sparse,128,0.91
+17,runtime_ms,forward+backward,dropout,Block-Sparse FlashAttention,sparse,256,0.83
+17,runtime_ms,forward+backward,dropout,Block-Sparse FlashAttention,sparse,512,0.94
+17,runtime_ms,forward+backward,dropout,Block-Sparse FlashAttention,sparse,1024,0.92
+17,runtime_ms,forward+backward,dropout,Block-Sparse FlashAttention,sparse,2048,1.83
+17,runtime_ms,forward+backward,dropout,Block-Sparse FlashAttention,sparse,4096,3.5
+17,runtime_ms,forward+backward,dropout,Block-Sparse FlashAttention,sparse,8192,7.02
+17,runtime_ms,forward+backward,dropout,Block-Sparse FlashAttention,sparse,16384,13.56
+17,runtime_ms,forward+backward,dropout,Block-Sparse FlashAttention,sparse,32768,26.71
+17,runtime_ms,forward+backward,dropout,Block-Sparse FlashAttention,sparse,65536,53.92
+18,runtime_ms,forward,none,PyTorch Attention,exact,128,0.21
+18,runtime_ms,forward,none,PyTorch Attention,exact,256,0.22
+18,runtime_ms,forward,none,PyTorch Attention,exact,512,0.43
+18,runtime_ms,forward,none,PyTorch Attention,exact,1024,1.27
+18,runtime_ms,forward,none,PyTorch Attention,exact,2048,4.32
+18,runtime_ms,forward,none,PyTorch Attention,exact,4096,16.47
+18,runtime_ms,forward,none,PyTorch Attention,exact,8192,67.77
+18,runtime_ms,forward,none,PyTorch Attention,exact,16384,
+18,runtime_ms,forward,none,PyTorch Attention,exact,32768,
+18,runtime_ms,forward,none,PyTorch Attention,exact,65536,
+18,runtime_ms,forward,none,Megatron,exact,128,0.24
+18,runtime_ms,forward,none,Megatron,exact,256,0.26
+18,runtime_ms,forward,none,Megatron,exact,512,0.42
+18,runtime_ms,forward,none,Megatron,exact,1024,1.33
+18,runtime_ms,forward,none,Megatron,exact,2048,4.28
+18,runtime_ms,forward,none,Megatron,exact,4096,
+18,runtime_ms,forward,none,Megatron,exact,8192,
+18,runtime_ms,forward,none,Megatron,exact,16384,
+18,runtime_ms,forward,none,Megatron,exact,32768,
+18,runtime_ms,forward,none,Megatron,exact,65536,
+18,runtime_ms,forward,none,Reformer,approximate,128,1.77
+18,runtime_ms,forward,none,Reformer,approximate,256,2.82
+18,runtime_ms,forward,none,Reformer,approximate,512,5.01
+18,runtime_ms,forward,none,Reformer,approximate,1024,9.74
+18,runtime_ms,forward,none,Reformer,approximate,2048,20.03
+18,runtime_ms,forward,none,Reformer,approximate,4096,41.11
+18,runtime_ms,forward,none,Reformer,approximate,8192,87.39
+18,runtime_ms,forward,none,Reformer,approximate,16384,192.4
+18,runtime_ms,forward,none,Reformer,approximate,32768,
+18,runtime_ms,forward,none,Reformer,approximate,65536,
+18,runtime_ms,forward,none,Local Attention,approximate,128,0.48
+18,runtime_ms,forward,none,Local Attention,approximate,256,0.57
+18,runtime_ms,forward,none,Local Attention,approximate,512,0.8
+18,runtime_ms,forward,none,Local Attention,approximate,1024,1.9
+18,runtime_ms,forward,none,Local Attention,approximate,2048,5.76
+18,runtime_ms,forward,none,Local Attention,approximate,4096,11.56
+18,runtime_ms,forward,none,Local Attention,approximate,8192,23.13
+18,runtime_ms,forward,none,Local Attention,approximate,16384,46.65
+18,runtime_ms,forward,none,Local Attention,approximate,32768,94.74
+18,runtime_ms,forward,none,Local Attention,approximate,65536,
+18,runtime_ms,forward,none,Linformer,approximate,128,0.46
+18,runtime_ms,forward,none,Linformer,approximate,256,0.36
+18,runtime_ms,forward,none,Linformer,approximate,512,0.45
+18,runtime_ms,forward,none,Linformer,approximate,1024,0.5
+18,runtime_ms,forward,none,Linformer,approximate,2048,1.09
+18,runtime_ms,forward,none,Linformer,approximate,4096,2.09
+18,runtime_ms,forward,none,Linformer,approximate,8192,4.01
+18,runtime_ms,forward,none,Linformer,approximate,16384,7.9
+18,runtime_ms,forward,none,Linformer,approximate,32768,15.7
+18,runtime_ms,forward,none,Linformer,approximate,65536,35.4
+18,runtime_ms,forward,none,Smyrf,approximate,128,1.94
+18,runtime_ms,forward,none,Smyrf,approximate,256,1.96
+18,runtime_ms,forward,none,Smyrf,approximate,512,3.01
+18,runtime_ms,forward,none,Smyrf,approximate,1024,5.69
+18,runtime_ms,forward,none,Smyrf,approximate,2048,11.26
+18,runtime_ms,forward,none,Smyrf,approximate,4096,22.23
+18,runtime_ms,forward,none,Smyrf,approximate,8192,44.21
+18,runtime_ms,forward,none,Smyrf,approximate,16384,88.22
+18,runtime_ms,forward,none,Smyrf,approximate,32768,
+18,runtime_ms,forward,none,Smyrf,approximate,65536,
+18,runtime_ms,forward,none,LSformer,approximate,128,1.21
+18,runtime_ms,forward,none,LSformer,approximate,256,1.34
+18,runtime_ms,forward,none,LSformer,approximate,512,1.34
+18,runtime_ms,forward,none,LSformer,approximate,1024,3.31
+18,runtime_ms,forward,none,LSformer,approximate,2048,11.01
+18,runtime_ms,forward,none,LSformer,approximate,4096,21.71
+18,runtime_ms,forward,none,LSformer,approximate,8192,43.27
+18,runtime_ms,forward,none,LSformer,approximate,16384,86.32
+18,runtime_ms,forward,none,LSformer,approximate,32768,172.85
+18,runtime_ms,forward,none,LSformer,approximate,65536,
+18,runtime_ms,forward,none,Block Sparse,sparse,128,0.96
+18,runtime_ms,forward,none,Block Sparse,sparse,256,1.04
+18,runtime_ms,forward,none,Block Sparse,sparse,512,1.66
+18,runtime_ms,forward,none,Block Sparse,sparse,1024,2.16
+18,runtime_ms,forward,none,Block Sparse,sparse,2048,5.41
+18,runtime_ms,forward,none,Block Sparse,sparse,4096,16.15
+18,runtime_ms,forward,none,Block Sparse,sparse,8192,
+18,runtime_ms,forward,none,Block Sparse,sparse,16384,
+18,runtime_ms,forward,none,Block Sparse,sparse,32768,
+18,runtime_ms,forward,none,Block Sparse,sparse,65536,
+18,runtime_ms,forward,none,Longformer,sparse,128,0.99
+18,runtime_ms,forward,none,Longformer,sparse,256,0.98
+18,runtime_ms,forward,none,Longformer,sparse,512,0.99
+18,runtime_ms,forward,none,Longformer,sparse,1024,1.56
+18,runtime_ms,forward,none,Longformer,sparse,2048,4.79
+18,runtime_ms,forward,none,Longformer,sparse,4096,11.07
+18,runtime_ms,forward,none,Longformer,sparse,8192,32.98
+18,runtime_ms,forward,none,Longformer,sparse,16384,
+18,runtime_ms,forward,none,Longformer,sparse,32768,
+18,runtime_ms,forward,none,Longformer,sparse,65536,
+18,runtime_ms,forward,none,BigBird,sparse,128,0.96
+18,runtime_ms,forward,none,BigBird,sparse,256,1.02
+18,runtime_ms,forward,none,BigBird,sparse,512,1.02
+18,runtime_ms,forward,none,BigBird,sparse,1024,1.48
+18,runtime_ms,forward,none,BigBird,sparse,2048,5.05
+18,runtime_ms,forward,none,BigBird,sparse,4096,11.59
+18,runtime_ms,forward,none,BigBird,sparse,8192,34.16
+18,runtime_ms,forward,none,BigBird,sparse,16384,
+18,runtime_ms,forward,none,BigBird,sparse,32768,
+18,runtime_ms,forward,none,BigBird,sparse,65536,
+18,runtime_ms,forward,none,FlashAttention,"exact (ours, paper)",128,0.08
+18,runtime_ms,forward,none,FlashAttention,"exact (ours, paper)",256,0.09
+18,runtime_ms,forward,none,FlashAttention,"exact (ours, paper)",512,0.18
+18,runtime_ms,forward,none,FlashAttention,"exact (ours, paper)",1024,0.68
+18,runtime_ms,forward,none,FlashAttention,"exact (ours, paper)",2048,2.4
+18,runtime_ms,forward,none,FlashAttention,"exact (ours, paper)",4096,8.42
+18,runtime_ms,forward,none,FlashAttention,"exact (ours, paper)",8192,33.54
+18,runtime_ms,forward,none,FlashAttention,"exact (ours, paper)",16384,134.03
+18,runtime_ms,forward,none,FlashAttention,"exact (ours, paper)",32768,535.95
+18,runtime_ms,forward,none,FlashAttention,"exact (ours, paper)",65536,2147.05
+18,runtime_ms,forward,none,Block-Sparse FlashAttention,sparse,128,0.56
+18,runtime_ms,forward,none,Block-Sparse FlashAttention,sparse,256,0.52
+18,runtime_ms,forward,none,Block-Sparse FlashAttention,sparse,512,0.63
+18,runtime_ms,forward,none,Block-Sparse FlashAttention,sparse,1024,0.65
+18,runtime_ms,forward,none,Block-Sparse FlashAttention,sparse,2048,0.61
+18,runtime_ms,forward,none,Block-Sparse FlashAttention,sparse,4096,0.96
+18,runtime_ms,forward,none,Block-Sparse FlashAttention,sparse,8192,1.69
+18,runtime_ms,forward,none,Block-Sparse FlashAttention,sparse,16384,3.02
+18,runtime_ms,forward,none,Block-Sparse FlashAttention,sparse,32768,5.69
+18,runtime_ms,forward,none,Block-Sparse FlashAttention,sparse,65536,11.77
+19,runtime_ms,backward,none,PyTorch Attention,exact,128,0.26
+19,runtime_ms,backward,none,PyTorch Attention,exact,256,0.29
+19,runtime_ms,backward,none,PyTorch Attention,exact,512,0.78
+19,runtime_ms,backward,none,PyTorch Attention,exact,1024,2.44
+19,runtime_ms,backward,none,PyTorch Attention,exact,2048,8.82
+19,runtime_ms,backward,none,PyTorch Attention,exact,4096,33.87
+19,runtime_ms,backward,none,PyTorch Attention,exact,8192,
+19,runtime_ms,backward,none,PyTorch Attention,exact,16384,
+19,runtime_ms,backward,none,PyTorch Attention,exact,32768,
+19,runtime_ms,backward,none,PyTorch Attention,exact,65536,
+19,runtime_ms,backward,none,Megatron,exact,128,0.29
+19,runtime_ms,backward,none,Megatron,exact,256,0.3
+19,runtime_ms,backward,none,Megatron,exact,512,0.8
+19,runtime_ms,backward,none,Megatron,exact,1024,2.59
+19,runtime_ms,backward,none,Megatron,exact,2048,8.86
+19,runtime_ms,backward,none,Megatron,exact,4096,
+19,runtime_ms,backward,none,Megatron,exact,8192,
+19,runtime_ms,backward,none,Megatron,exact,16384,
+19,runtime_ms,backward,none,Megatron,exact,32768,
+19,runtime_ms,backward,none,Megatron,exact,65536,
+19,runtime_ms,backward,none,Reformer,approximate,128,2.18
+19,runtime_ms,backward,none,Reformer,approximate,256,4.21
+19,runtime_ms,backward,none,Reformer,approximate,512,8.14
+19,runtime_ms,backward,none,Reformer,approximate,1024,16.12
+19,runtime_ms,backward,none,Reformer,approximate,2048,32.02
+19,runtime_ms,backward,none,Reformer,approximate,4096,63.84
+19,runtime_ms,backward,none,Reformer,approximate,8192,127.6
+19,runtime_ms,backward,none,Reformer,approximate,16384,
+19,runtime_ms,backward,none,Reformer,approximate,32768,
+19,runtime_ms,backward,none,Reformer,approximate,65536,
+19,runtime_ms,backward,none,Local Attention,approximate,128,0.51
+19,runtime_ms,backward,none,Local Attention,approximate,256,0.64
+19,runtime_ms,backward,none,Local Attention,approximate,512,1.28
+19,runtime_ms,backward,none,Local Attention,approximate,1024,3.6
+19,runtime_ms,backward,none,Local Attention,approximate,2048,12.52
+19,runtime_ms,backward,none,Local Attention,approximate,4096,25.08
+19,runtime_ms,backward,none,Local Attention,approximate,8192,50.22
+19,runtime_ms,backward,none,Local Attention,approximate,16384,100.23
+19,runtime_ms,backward,none,Local Attention,approximate,32768,200.66
+19,runtime_ms,backward,none,Local Attention,approximate,65536,
+19,runtime_ms,backward,none,Linformer,approximate,128,0.69
+19,runtime_ms,backward,none,Linformer,approximate,256,0.76
+19,runtime_ms,backward,none,Linformer,approximate,512,0.69
+19,runtime_ms,backward,none,Linformer,approximate,1024,0.8
+19,runtime_ms,backward,none,Linformer,approximate,2048,2.04
+19,runtime_ms,backward,none,Linformer,approximate,4096,3.88
+19,runtime_ms,backward,none,Linformer,approximate,8192,7.67
+19,runtime_ms,backward,none,Linformer,approximate,16384,15.04
+19,runtime_ms,backward,none,Linformer,approximate,32768,30.11
+19,runtime_ms,backward,none,Linformer,approximate,65536,63.15
+19,runtime_ms,backward,none,Smyrf,approximate,128,1.24
+19,runtime_ms,backward,none,Smyrf,approximate,256,2.49
+19,runtime_ms,backward,none,Smyrf,approximate,512,4.77
+19,runtime_ms,backward,none,Smyrf,approximate,1024,9.42
+19,runtime_ms,backward,none,Smyrf,approximate,2048,18.65
+19,runtime_ms,backward,none,Smyrf,approximate,4096,37.12
+19,runtime_ms,backward,none,Smyrf,approximate,8192,74.15
+19,runtime_ms,backward,none,Smyrf,approximate,16384,148.35
+19,runtime_ms,backward,none,Smyrf,approximate,32768,
+19,runtime_ms,backward,none,Smyrf,approximate,65536,
+19,runtime_ms,backward,none,LSformer,approximate,128,1.68
+19,runtime_ms,backward,none,LSformer,approximate,256,1.61
+19,runtime_ms,backward,none,LSformer,approximate,512,3.02
+19,runtime_ms,backward,none,LSformer,approximate,1024,7.4
+19,runtime_ms,backward,none,LSformer,approximate,2048,19.72
+19,runtime_ms,backward,none,LSformer,approximate,4096,38.27
+19,runtime_ms,backward,none,LSformer,approximate,8192,74.89
+19,runtime_ms,backward,none,LSformer,approximate,16384,147.99
+19,runtime_ms,backward,none,LSformer,approximate,32768,
+19,runtime_ms,backward,none,LSformer,approximate,65536,
+19,runtime_ms,backward,none,Block Sparse,sparse,128,1.24
+19,runtime_ms,backward,none,Block Sparse,sparse,256,1.25
+19,runtime_ms,backward,none,Block Sparse,sparse,512,2.04
+19,runtime_ms,backward,none,Block Sparse,sparse,1024,2.91
+19,runtime_ms,backward,none,Block Sparse,sparse,2048,6.78
+19,runtime_ms,backward,none,Block Sparse,sparse,4096,19.67
+19,runtime_ms,backward,none,Block Sparse,sparse,8192,
+19,runtime_ms,backward,none,Block Sparse,sparse,16384,
+19,runtime_ms,backward,none,Block Sparse,sparse,32768,
+19,runtime_ms,backward,none,Block Sparse,sparse,65536,
+19,runtime_ms,backward,none,Longformer,sparse,128,1.27
+19,runtime_ms,backward,none,Longformer,sparse,256,1.23
+19,runtime_ms,backward,none,Longformer,sparse,512,1.24
+19,runtime_ms,backward,none,Longformer,sparse,1024,1.85
+19,runtime_ms,backward,none,Longformer,sparse,2048,4.99
+19,runtime_ms,backward,none,Longformer,sparse,4096,10.21
+19,runtime_ms,backward,none,Longformer,sparse,8192,24.89
+19,runtime_ms,backward,none,Longformer,sparse,16384,
+19,runtime_ms,backward,none,Longformer,sparse,32768,
+19,runtime_ms,backward,none,Longformer,sparse,65536,
+19,runtime_ms,backward,none,BigBird,sparse,128,1.43
+19,runtime_ms,backward,none,BigBird,sparse,256,1.5
+19,runtime_ms,backward,none,BigBird,sparse,512,1.44
+19,runtime_ms,backward,none,BigBird,sparse,1024,1.69
+19,runtime_ms,backward,none,BigBird,sparse,2048,5.25
+19,runtime_ms,backward,none,BigBird,sparse,4096,10.86
+19,runtime_ms,backward,none,BigBird,sparse,8192,26.26
+19,runtime_ms,backward,none,BigBird,sparse,16384,
+19,runtime_ms,backward,none,BigBird,sparse,32768,
+19,runtime_ms,backward,none,BigBird,sparse,65536,
+19,runtime_ms,backward,none,FlashAttention,"exact (ours, paper)",128,0.11
+19,runtime_ms,backward,none,FlashAttention,"exact (ours, paper)",256,0.16
+19,runtime_ms,backward,none,FlashAttention,"exact (ours, paper)",512,0.52
+19,runtime_ms,backward,none,FlashAttention,"exact (ours, paper)",1024,1.62
+19,runtime_ms,backward,none,FlashAttention,"exact (ours, paper)",2048,5.45
+19,runtime_ms,backward,none,FlashAttention,"exact (ours, paper)",4096,21.57
+19,runtime_ms,backward,none,FlashAttention,"exact (ours, paper)",8192,84.75
+19,runtime_ms,backward,none,FlashAttention,"exact (ours, paper)",16384,336.0
+19,runtime_ms,backward,none,FlashAttention,"exact (ours, paper)",32768,1338.56
+19,runtime_ms,backward,none,FlashAttention,"exact (ours, paper)",65536,5343.19
+19,runtime_ms,backward,none,Block-Sparse FlashAttention,sparse,128,0.11
+19,runtime_ms,backward,none,Block-Sparse FlashAttention,sparse,256,0.12
+19,runtime_ms,backward,none,Block-Sparse FlashAttention,sparse,512,0.16
+19,runtime_ms,backward,none,Block-Sparse FlashAttention,sparse,1024,0.38
+19,runtime_ms,backward,none,Block-Sparse FlashAttention,sparse,2048,1.2
+19,runtime_ms,backward,none,Block-Sparse FlashAttention,sparse,4096,2.34
+19,runtime_ms,backward,none,Block-Sparse FlashAttention,sparse,8192,4.69
+19,runtime_ms,backward,none,Block-Sparse FlashAttention,sparse,16384,9.1
+19,runtime_ms,backward,none,Block-Sparse FlashAttention,sparse,32768,18.74
+19,runtime_ms,backward,none,Block-Sparse FlashAttention,sparse,65536,37.04
+20,runtime_ms,forward+backward,none,PyTorch Attention,exact,128,0.67
+20,runtime_ms,forward+backward,none,PyTorch Attention,exact,256,0.7
+20,runtime_ms,forward+backward,none,PyTorch Attention,exact,512,1.18
+20,runtime_ms,forward+backward,none,PyTorch Attention,exact,1024,3.67
+20,runtime_ms,forward+backward,none,PyTorch Attention,exact,2048,13.22
+20,runtime_ms,forward+backward,none,PyTorch Attention,exact,4096,50.44
+20,runtime_ms,forward+backward,none,PyTorch Attention,exact,8192,
+20,runtime_ms,forward+backward,none,PyTorch Attention,exact,16384,
+20,runtime_ms,forward+backward,none,PyTorch Attention,exact,32768,
+20,runtime_ms,forward+backward,none,PyTorch Attention,exact,65536,
+20,runtime_ms,forward+backward,none,Megatron,exact,128,0.74
+20,runtime_ms,forward+backward,none,Megatron,exact,256,0.65
+20,runtime_ms,forward+backward,none,Megatron,exact,512,1.23
+20,runtime_ms,forward+backward,none,Megatron,exact,1024,3.8
+20,runtime_ms,forward+backward,none,Megatron,exact,2048,13.21
+20,runtime_ms,forward+backward,none,Megatron,exact,4096,
+20,runtime_ms,forward+backward,none,Megatron,exact,8192,
+20,runtime_ms,forward+backward,none,Megatron,exact,16384,
+20,runtime_ms,forward+backward,none,Megatron,exact,32768,
+20,runtime_ms,forward+backward,none,Megatron,exact,65536,
+20,runtime_ms,forward+backward,none,Reformer,approximate,128,3.93
+20,runtime_ms,forward+backward,none,Reformer,approximate,256,7.01
+20,runtime_ms,forward+backward,none,Reformer,approximate,512,13.15
+20,runtime_ms,forward+backward,none,Reformer,approximate,1024,25.89
+20,runtime_ms,forward+backward,none,Reformer,approximate,2048,52.09
+20,runtime_ms,forward+backward,none,Reformer,approximate,4096,105.0
+20,runtime_ms,forward+backward,none,Reformer,approximate,8192,215.13
+20,runtime_ms,forward+backward,none,Reformer,approximate,16384,
+20,runtime_ms,forward+backward,none,Reformer,approximate,32768,
+20,runtime_ms,forward+backward,none,Reformer,approximate,65536,
+20,runtime_ms,forward+backward,none,Local Attention,approximate,128,1.09
+20,runtime_ms,forward+backward,none,Local Attention,approximate,256,1.27
+20,runtime_ms,forward+backward,none,Local Attention,approximate,512,1.99
+20,runtime_ms,forward+backward,none,Local Attention,approximate,1024,5.38
+20,runtime_ms,forward+backward,none,Local Attention,approximate,2048,18.32
+20,runtime_ms,forward+backward,none,Local Attention,approximate,4096,36.77
+20,runtime_ms,forward+backward,none,Local Attention,approximate,8192,73.67
+20,runtime_ms,forward+backward,none,Local Attention,approximate,16384,147.29
+20,runtime_ms,forward+backward,none,Local Attention,approximate,32768,296.35
+20,runtime_ms,forward+backward,none,Local Attention,approximate,65536,
+20,runtime_ms,forward+backward,none,Linformer,approximate,128,1.31
+20,runtime_ms,forward+backward,none,Linformer,approximate,256,1.25
+20,runtime_ms,forward+backward,none,Linformer,approximate,512,1.3
+20,runtime_ms,forward+backward,none,Linformer,approximate,1024,1.29
+20,runtime_ms,forward+backward,none,Linformer,approximate,2048,3.2
+20,runtime_ms,forward+backward,none,Linformer,approximate,4096,6.1
+20,runtime_ms,forward+backward,none,Linformer,approximate,8192,11.93
+20,runtime_ms,forward+backward,none,Linformer,approximate,16384,23.39
+20,runtime_ms,forward+backward,none,Linformer,approximate,32768,46.72
+20,runtime_ms,forward+backward,none,Linformer,approximate,65536,100.52
+20,runtime_ms,forward+backward,none,Smyrf,approximate,128,2.98
+20,runtime_ms,forward+backward,none,Smyrf,approximate,256,4.23
+20,runtime_ms,forward+backward,none,Smyrf,approximate,512,7.78
+20,runtime_ms,forward+backward,none,Smyrf,approximate,1024,15.12
+20,runtime_ms,forward+backward,none,Smyrf,approximate,2048,29.96
+20,runtime_ms,forward+backward,none,Smyrf,approximate,4096,59.45
+20,runtime_ms,forward+backward,none,Smyrf,approximate,8192,118.6
+20,runtime_ms,forward+backward,none,Smyrf,approximate,16384,237.02
+20,runtime_ms,forward+backward,none,Smyrf,approximate,32768,
+20,runtime_ms,forward+backward,none,Smyrf,approximate,65536,
+20,runtime_ms,forward+backward,none,LSformer,approximate,128,3.03
+20,runtime_ms,forward+backward,none,LSformer,approximate,256,3.05
+20,runtime_ms,forward+backward,none,LSformer,approximate,512,4.26
+20,runtime_ms,forward+backward,none,LSformer,approximate,1024,10.7
+20,runtime_ms,forward+backward,none,LSformer,approximate,2048,30.77
+20,runtime_ms,forward+backward,none,LSformer,approximate,4096,60.15
+20,runtime_ms,forward+backward,none,LSformer,approximate,8192,118.33
+20,runtime_ms,forward+backward,none,LSformer,approximate,16384,234.94
+20,runtime_ms,forward+backward,none,LSformer,approximate,32768,
+20,runtime_ms,forward+backward,none,LSformer,approximate,65536,
+20,runtime_ms,forward+backward,none,Block Sparse,sparse,128,2.39
+20,runtime_ms,forward+backward,none,Block Sparse,sparse,256,2.4
+20,runtime_ms,forward+backward,none,Block Sparse,sparse,512,3.31
+20,runtime_ms,forward+backward,none,Block Sparse,sparse,1024,5.02
+20,runtime_ms,forward+backward,none,Block Sparse,sparse,2048,12.25
+20,runtime_ms,forward+backward,none,Block Sparse,sparse,4096,35.94
+20,runtime_ms,forward+backward,none,Block Sparse,sparse,8192,
+20,runtime_ms,forward+backward,none,Block Sparse,sparse,16384,
+20,runtime_ms,forward+backward,none,Block Sparse,sparse,32768,
+20,runtime_ms,forward+backward,none,Block Sparse,sparse,65536,
+20,runtime_ms,forward+backward,none,Longformer,sparse,128,2.36
+20,runtime_ms,forward+backward,none,Longformer,sparse,256,2.34
+20,runtime_ms,forward+backward,none,Longformer,sparse,512,2.38
+20,runtime_ms,forward+backward,none,Longformer,sparse,1024,2.94
+20,runtime_ms,forward+backward,none,Longformer,sparse,2048,9.83
+20,runtime_ms,forward+backward,none,Longformer,sparse,4096,21.35
+20,runtime_ms,forward+backward,none,Longformer,sparse,8192,58.12
+20,runtime_ms,forward+backward,none,Longformer,sparse,16384,
+20,runtime_ms,forward+backward,none,Longformer,sparse,32768,
+20,runtime_ms,forward+backward,none,Longformer,sparse,65536,
+20,runtime_ms,forward+backward,none,BigBird,sparse,128,2.35
+20,runtime_ms,forward+backward,none,BigBird,sparse,256,2.35
+20,runtime_ms,forward+backward,none,BigBird,sparse,512,2.37
+20,runtime_ms,forward+backward,none,BigBird,sparse,1024,3.25
+20,runtime_ms,forward+backward,none,BigBird,sparse,2048,10.36
+20,runtime_ms,forward+backward,none,BigBird,sparse,4096,22.57
+20,runtime_ms,forward+backward,none,BigBird,sparse,8192,60.63
+20,runtime_ms,forward+backward,none,BigBird,sparse,16384,
+20,runtime_ms,forward+backward,none,BigBird,sparse,32768,
+20,runtime_ms,forward+backward,none,BigBird,sparse,65536,
+20,runtime_ms,forward+backward,none,FlashAttention,"exact (ours, paper)",128,0.31
+20,runtime_ms,forward+backward,none,FlashAttention,"exact (ours, paper)",256,0.31
+20,runtime_ms,forward+backward,none,FlashAttention,"exact (ours, paper)",512,0.73
+20,runtime_ms,forward+backward,none,FlashAttention,"exact (ours, paper)",1024,2.29
+20,runtime_ms,forward+backward,none,FlashAttention,"exact (ours, paper)",2048,7.64
+20,runtime_ms,forward+backward,none,FlashAttention,"exact (ours, paper)",4096,30.09
+20,runtime_ms,forward+backward,none,FlashAttention,"exact (ours, paper)",8192,118.5
+20,runtime_ms,forward+backward,none,FlashAttention,"exact (ours, paper)",16384,470.51
+20,runtime_ms,forward+backward,none,FlashAttention,"exact (ours, paper)",32768,1876.08
+20,runtime_ms,forward+backward,none,FlashAttention,"exact (ours, paper)",65536,7492.85
+20,runtime_ms,forward+backward,none,Block-Sparse FlashAttention,sparse,128,0.74
+20,runtime_ms,forward+backward,none,Block-Sparse FlashAttention,sparse,256,0.77
+20,runtime_ms,forward+backward,none,Block-Sparse FlashAttention,sparse,512,0.82
+20,runtime_ms,forward+backward,none,Block-Sparse FlashAttention,sparse,1024,0.88
+20,runtime_ms,forward+backward,none,Block-Sparse FlashAttention,sparse,2048,1.71
+20,runtime_ms,forward+backward,none,Block-Sparse FlashAttention,sparse,4096,3.21
+20,runtime_ms,forward+backward,none,Block-Sparse FlashAttention,sparse,8192,6.56
+20,runtime_ms,forward+backward,none,Block-Sparse FlashAttention,sparse,16384,12.6
+20,runtime_ms,forward+backward,none,Block-Sparse FlashAttention,sparse,32768,24.93
+20,runtime_ms,forward+backward,none,Block-Sparse FlashAttention,sparse,65536,50.39
+21,memory_MB,forward+backward,none,PyTorch Attention,exact,128,36.0
+21,memory_MB,forward+backward,none,PyTorch Attention,exact,256,104.0
+21,memory_MB,forward+backward,none,PyTorch Attention,exact,512,336.0
+21,memory_MB,forward+backward,none,PyTorch Attention,exact,1024,1184.0
+21,memory_MB,forward+backward,none,PyTorch Attention,exact,2048,4416.0
+21,memory_MB,forward+backward,none,PyTorch Attention,exact,4096,17024.0
+21,memory_MB,forward+backward,none,PyTorch Attention,exact,8192,
+21,memory_MB,forward+backward,none,PyTorch Attention,exact,16384,
+21,memory_MB,forward+backward,none,PyTorch Attention,exact,32768,
+21,memory_MB,forward+backward,none,PyTorch Attention,exact,65536,
+21,memory_MB,forward+backward,none,Megatron,exact,128,36.0
+21,memory_MB,forward+backward,none,Megatron,exact,256,104.0
+21,memory_MB,forward+backward,none,Megatron,exact,512,336.0
+21,memory_MB,forward+backward,none,Megatron,exact,1024,1184.0
+21,memory_MB,forward+backward,none,Megatron,exact,2048,4416.0
+21,memory_MB,forward+backward,none,Megatron,exact,4096,
+21,memory_MB,forward+backward,none,Megatron,exact,8192,
+21,memory_MB,forward+backward,none,Megatron,exact,16384,
+21,memory_MB,forward+backward,none,Megatron,exact,32768,
+21,memory_MB,forward+backward,none,Megatron,exact,65536,
+21,memory_MB,forward+backward,none,Reformer,approximate,128,377.0
+21,memory_MB,forward+backward,none,Reformer,approximate,256,754.0
+21,memory_MB,forward+backward,none,Reformer,approximate,512,1508.0
+21,memory_MB,forward+backward,none,Reformer,approximate,1024,3016.0
+21,memory_MB,forward+backward,none,Reformer,approximate,2048,6033.0
+21,memory_MB,forward+backward,none,Reformer,approximate,4096,12067.0
+21,memory_MB,forward+backward,none,Reformer,approximate,8192,24134.0
+21,memory_MB,forward+backward,none,Reformer,approximate,16384,
+21,memory_MB,forward+backward,none,Reformer,approximate,32768,
+21,memory_MB,forward+backward,none,Reformer,approximate,65536,
+21,memory_MB,forward+backward,none,Local Attention,approximate,128,53.0
+21,memory_MB,forward+backward,none,Local Attention,approximate,256,110.0
+21,memory_MB,forward+backward,none,Local Attention,approximate,512,232.0
+21,memory_MB,forward+backward,none,Local Attention,approximate,1024,592.0
+21,memory_MB,forward+backward,none,Local Attention,approximate,2048,1696.0
+21,memory_MB,forward+backward,none,Local Attention,approximate,4096,3392.0
+21,memory_MB,forward+backward,none,Local Attention,approximate,8192,6784.0
+21,memory_MB,forward+backward,none,Local Attention,approximate,16384,13568.0
+21,memory_MB,forward+backward,none,Local Attention,approximate,32768,27136.0
+21,memory_MB,forward+backward,none,Local Attention,approximate,65536,
+21,memory_MB,forward+backward,none,Linformer,approximate,128,25.0
+21,memory_MB,forward+backward,none,Linformer,approximate,256,52.0
+21,memory_MB,forward+backward,none,Linformer,approximate,512,114.0
+21,memory_MB,forward+backward,none,Linformer,approximate,1024,287.0
+21,memory_MB,forward+backward,none,Linformer,approximate,2048,832.0
+21,memory_MB,forward+backward,none,Linformer,approximate,4096,1652.0
+21,memory_MB,forward+backward,none,Linformer,approximate,8192,3292.0
+21,memory_MB,forward+backward,none,Linformer,approximate,16384,6572.0
+21,memory_MB,forward+backward,none,Linformer,approximate,32768,13132.0
+21,memory_MB,forward+backward,none,Linformer,approximate,65536,26252.0
+21,memory_MB,forward+backward,none,Smyrf,approximate,128,217.0
+21,memory_MB,forward+backward,none,Smyrf,approximate,256,434.0
+21,memory_MB,forward+backward,none,Smyrf,approximate,512,868.0
+21,memory_MB,forward+backward,none,Smyrf,approximate,1024,1737.0
+21,memory_MB,forward+backward,none,Smyrf,approximate,2048,3474.0
+21,memory_MB,forward+backward,none,Smyrf,approximate,4096,6947.0
+21,memory_MB,forward+backward,none,Smyrf,approximate,8192,13894.0
+21,memory_MB,forward+backward,none,Smyrf,approximate,16384,27788.0
+21,memory_MB,forward+backward,none,Smyrf,approximate,32768,
+21,memory_MB,forward+backward,none,Smyrf,approximate,65536,
+21,memory_MB,forward+backward,none,LSformer,approximate,128,72.0
+21,memory_MB,forward+backward,none,LSformer,approximate,256,152.0
+21,memory_MB,forward+backward,none,LSformer,approximate,512,333.0
+21,memory_MB,forward+backward,none,LSformer,approximate,1024,796.0
+21,memory_MB,forward+backward,none,LSformer,approximate,2048,2540.0
+21,memory_MB,forward+backward,none,LSformer,approximate,4096,5068.0
+21,memory_MB,forward+backward,none,LSformer,approximate,8192,10125.0
+21,memory_MB,forward+backward,none,LSformer,approximate,16384,20240.0
+21,memory_MB,forward+backward,none,LSformer,approximate,32768,
+21,memory_MB,forward+backward,none,LSformer,approximate,65536,
+21,memory_MB,forward+backward,none,Block Sparse,sparse,128,33.0
+21,memory_MB,forward+backward,none,Block Sparse,sparse,256,82.0
+21,memory_MB,forward+backward,none,Block Sparse,sparse,512,228.0
+21,memory_MB,forward+backward,none,Block Sparse,sparse,1024,408.0
+21,memory_MB,forward+backward,none,Block Sparse,sparse,2048,910.0
+21,memory_MB,forward+backward,none,Block Sparse,sparse,4096,2401.0
+21,memory_MB,forward+backward,none,Block Sparse,sparse,8192,
+21,memory_MB,forward+backward,none,Block Sparse,sparse,16384,
+21,memory_MB,forward+backward,none,Block Sparse,sparse,32768,
+21,memory_MB,forward+backward,none,Block Sparse,sparse,65536,
+21,memory_MB,forward+backward,none,Longformer,sparse,128,30.0
+21,memory_MB,forward+backward,none,Longformer,sparse,256,61.0
+21,memory_MB,forward+backward,none,Longformer,sparse,512,124.0
+21,memory_MB,forward+backward,none,Longformer,sparse,1024,277.0
+21,memory_MB,forward+backward,none,Longformer,sparse,2048,681.0
+21,memory_MB,forward+backward,none,Longformer,sparse,4096,1370.0
+21,memory_MB,forward+backward,none,Longformer,sparse,8192,2748.0
+21,memory_MB,forward+backward,none,Longformer,sparse,16384,
+21,memory_MB,forward+backward,none,Longformer,sparse,32768,
+21,memory_MB,forward+backward,none,Longformer,sparse,65536,
+21,memory_MB,forward+backward,none,BigBird,sparse,128,33.0
+21,memory_MB,forward+backward,none,BigBird,sparse,256,66.0
+21,memory_MB,forward+backward,none,BigBird,sparse,512,131.0
+21,memory_MB,forward+backward,none,BigBird,sparse,1024,294.0
+21,memory_MB,forward+backward,none,BigBird,sparse,2048,708.0
+21,memory_MB,forward+backward,none,BigBird,sparse,4096,1431.0
+21,memory_MB,forward+backward,none,BigBird,sparse,8192,2872.0
+21,memory_MB,forward+backward,none,BigBird,sparse,16384,
+21,memory_MB,forward+backward,none,BigBird,sparse,32768,
+21,memory_MB,forward+backward,none,BigBird,sparse,65536,
+21,memory_MB,forward+backward,none,FlashAttention,"exact (ours, paper)",128,22.0
+21,memory_MB,forward+backward,none,FlashAttention,"exact (ours, paper)",256,44.0
+21,memory_MB,forward+backward,none,FlashAttention,"exact (ours, paper)",512,104.0
+21,memory_MB,forward+backward,none,FlashAttention,"exact (ours, paper)",1024,209.0
+21,memory_MB,forward+backward,none,FlashAttention,"exact (ours, paper)",2048,418.0
+21,memory_MB,forward+backward,none,FlashAttention,"exact (ours, paper)",4096,836.0
+21,memory_MB,forward+backward,none,FlashAttention,"exact (ours, paper)",8192,1672.0
+21,memory_MB,forward+backward,none,FlashAttention,"exact (ours, paper)",16384,3344.0
+21,memory_MB,forward+backward,none,FlashAttention,"exact (ours, paper)",32768,6688.0
+21,memory_MB,forward+backward,none,FlashAttention,"exact (ours, paper)",65536,13376.0
+21,memory_MB,forward+backward,none,Block-Sparse FlashAttention,sparse,128,22.0
+21,memory_MB,forward+backward,none,Block-Sparse FlashAttention,sparse,256,44.0
+21,memory_MB,forward+backward,none,Block-Sparse FlashAttention,sparse,512,104.0
+21,memory_MB,forward+backward,none,Block-Sparse FlashAttention,sparse,1024,209.0
+21,memory_MB,forward+backward,none,Block-Sparse FlashAttention,sparse,2048,418.0
+21,memory_MB,forward+backward,none,Block-Sparse FlashAttention,sparse,4096,836.0
+21,memory_MB,forward+backward,none,Block-Sparse FlashAttention,sparse,8192,1672.0
+21,memory_MB,forward+backward,none,Block-Sparse FlashAttention,sparse,16384,3344.0
+21,memory_MB,forward+backward,none,Block-Sparse FlashAttention,sparse,32768,6690.0
+21,memory_MB,forward+backward,none,Block-Sparse FlashAttention,sparse,65536,13384.0

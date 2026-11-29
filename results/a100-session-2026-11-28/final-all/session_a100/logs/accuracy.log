@@ -1,0 +1,47 @@
+$ /home/ubuntu/bench-venv/bin/python -u -m scripts.accuracy_sweep --heads 8 --n 512 1024 2048 4096 --out /home/ubuntu/session_a100/accuracy
+done normal_1 N=512
+done normal_1 N=1024
+done normal_1 N=2048
+done normal_1 N=4096
+done normal_0.5 N=512
+done normal_0.5 N=1024
+done normal_0.5 N=2048
+done normal_0.5 N=4096
+done lowrank_16 N=512
+done lowrank_16 N=1024
+done lowrank_16 N=2048
+done lowrank_16 N=4096
+done smooth N=512
+done smooth N=1024
+done smooth N=2048
+done smooth N=4096
+done gpt2_layer0 N=512
+done gpt2_layer0 N=1024
+done gpt2_layer5 N=512
+done gpt2_layer5 N=1024
+done gpt2_layer11 N=512
+done gpt2_layer11 N=1024
+wrote /home/ubuntu/session_a100/accuracy/nvidia-a100-sxm4-40gb-40gb/accuracy.csv (638 rows)
+$ /home/ubuntu/bench-venv/bin/python -u -m bench.sweep --methods sdpa_flash flash_attn naive rabe_staats performer linformer triton_fa2 --batch 1 --heads 8 --head-dim 128 --n 8192 16384 32768 --mask noncausal --pass-type forward --repeats 3 --warmup 3 --dtype bf16 --out-dir /home/ubuntu/session_a100/accuracy_large --check-error --error-chunked --error-max-n 32768
+GPU: NVIDIA A100-SXM4-40GB 40GB (cc 8.0), torch 2.8.0+cu128, writing to /home/ubuntu/session_a100/accuracy_large/nvidia-a100-sxm4-40gb-40gb
+ok   sdpa_flash     noncausal forward          N=8192    median     1.849 ms
+ok   sdpa_flash     noncausal forward          N=16384   median     5.503 ms
+ok   sdpa_flash     noncausal forward          N=32768   median    21.675 ms
+ok   flash_attn     noncausal forward          N=8192    median     1.392 ms
+ok   flash_attn     noncausal forward          N=16384   median     5.143 ms
+ok   flash_attn     noncausal forward          N=32768   median    20.340 ms
+ok   naive          noncausal forward          N=8192    median     7.234 ms
+ok   naive          noncausal forward          N=16384   median    20.764 ms
+ok   naive          noncausal forward          N=32768   median    85.566 ms
+ok   rabe_staats    noncausal forward          N=8192    median    32.664 ms
+ok   rabe_staats    noncausal forward          N=16384   median   127.225 ms
+ok   rabe_staats    noncausal forward          N=32768   median   508.395 ms
+ok   performer      noncausal forward          N=8192    median     6.794 ms
+ok   performer      noncausal forward          N=16384   median    13.349 ms
+ok   performer      noncausal forward          N=32768   median    26.307 ms
+ok   linformer      noncausal forward          N=8192    median     0.419 ms
+ok   linformer      noncausal forward          N=16384   median     0.706 ms
+ok   linformer      noncausal forward          N=32768   median     1.286 ms
+ok   triton_fa2     noncausal forward          N=8192    median     1.755 ms
+ok   triton_fa2     noncausal forward          N=16384   median     6.482 ms
+ok   triton_fa2     noncausal forward          N=32768   median    25.217 ms

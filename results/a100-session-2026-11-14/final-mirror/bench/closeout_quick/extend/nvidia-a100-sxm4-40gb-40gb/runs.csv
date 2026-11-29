@@ -1,0 +1,3 @@
+method,gpu,precision,mask,pass_type,N,batch_size,head_dim,repeat,runtime_ms,peak_memory_mb,heads,numerical_error,max_abs_error,gpu_mem_gb,compute_capability,sm_count,torch_version,cuda_version,triton_version,driver_version,git_commit,timestamp_utc,seed,warmup
+flash_attn,NVIDIA A100-SXM4-40GB 40GB,BF16,causal,forward,65536,1,128,0,50.869247,130.0,8,,,39.49,8.0,108,2.8.0+cu128,12.8,3.4.0,570.148.08,0f72783+working-tree-20261114-2051-v2,2026-11-15T04:25:38Z,0,1
+flash_attn,NVIDIA A100-SXM4-40GB 40GB,BF16,causal,forward,65536,1,128,1,50.790401,130.0,8,,,39.49,8.0,108,2.8.0+cu128,12.8,3.4.0,570.148.08,0f72783+working-tree-20261114-2051-v2,2026-11-15T04:25:38Z,0,1

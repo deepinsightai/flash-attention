@@ -1,0 +1,24 @@
+$ /home/ubuntu/bench-venv/bin/python -u -m bench.sweep --methods flash_attn sdpa_flash --batch 1 --heads 8 --head-dim 128 --n 1024 4096 16384 --mask noncausal --pass-type forward --repeats 10 --warmup 3 --dtype bf16 --out-dir /home/ubuntu/session_a100x/drift_1
+GPU: NVIDIA A100-SXM4-40GB 40GB (cc 8.0), torch 2.8.0+cu128, writing to /home/ubuntu/session_a100x/drift_1/nvidia-a100-sxm4-40gb-40gb
+ok   flash_attn     noncausal forward          N=1024    median     0.178 ms
+ok   flash_attn     noncausal forward          N=4096    median     0.616 ms
+ok   flash_attn     noncausal forward          N=16384   median     6.561 ms
+ok   sdpa_flash     noncausal forward          N=1024    median     0.122 ms
+ok   sdpa_flash     noncausal forward          N=4096    median     0.578 ms
+ok   sdpa_flash     noncausal forward          N=16384   median     6.491 ms
+$ /home/ubuntu/bench-venv/bin/python -u -m bench.sweep --methods flash_attn sdpa_flash --batch 1 --heads 8 --head-dim 128 --n 1024 4096 16384 --mask noncausal --pass-type forward --repeats 10 --warmup 3 --dtype bf16 --out-dir /home/ubuntu/session_a100x/drift_2
+GPU: NVIDIA A100-SXM4-40GB 40GB (cc 8.0), torch 2.8.0+cu128, writing to /home/ubuntu/session_a100x/drift_2/nvidia-a100-sxm4-40gb-40gb
+ok   flash_attn     noncausal forward          N=1024    median     0.171 ms
+ok   flash_attn     noncausal forward          N=4096    median     0.610 ms
+ok   flash_attn     noncausal forward          N=16384   median     6.565 ms
+ok   sdpa_flash     noncausal forward          N=1024    median     0.123 ms
+ok   sdpa_flash     noncausal forward          N=4096    median     0.583 ms
+ok   sdpa_flash     noncausal forward          N=16384   median     6.573 ms
+$ /home/ubuntu/bench-venv/bin/python -u -m bench.sweep --methods flash_attn sdpa_flash --batch 1 --heads 8 --head-dim 128 --n 1024 4096 16384 --mask noncausal --pass-type forward --repeats 10 --warmup 3 --dtype bf16 --out-dir /home/ubuntu/session_a100x/drift_3
+GPU: NVIDIA A100-SXM4-40GB 40GB (cc 8.0), torch 2.8.0+cu128, writing to /home/ubuntu/session_a100x/drift_3/nvidia-a100-sxm4-40gb-40gb
+ok   flash_attn     noncausal forward          N=1024    median     0.174 ms
+ok   flash_attn     noncausal forward          N=4096    median     0.611 ms
+ok   flash_attn     noncausal forward          N=16384   median     6.564 ms
+ok   sdpa_flash     noncausal forward          N=1024    median     0.124 ms
+ok   sdpa_flash     noncausal forward          N=4096    median     0.589 ms
+ok   sdpa_flash     noncausal forward          N=16384   median     6.575 ms

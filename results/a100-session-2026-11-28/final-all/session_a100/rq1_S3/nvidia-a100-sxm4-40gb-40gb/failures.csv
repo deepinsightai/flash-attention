@@ -1,0 +1,2 @@
+method,gpu,precision,mask,pass_type,N,batch_size,head_dim,heads,input_scale,timestamp_utc,error
+sdpa_cudnn,NVIDIA A100-SXM4-40GB 40GB,BF16,noncausal,backward,32768,8,128,32,1.0,2026-11-29T07:19:18Z,"AcceleratorError('CUDA error: an illegal memory access was encountered\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-s"

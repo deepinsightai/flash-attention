@@ -1,0 +1,59 @@
+=== 03:31:04 waiting for the timed sweeps to finish
+=== 03:36:04 timed sweeps finished
+=== 03:36:04 installing Nsight Compute
+E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/m/mesa/libegl-mesa0_23.2.1-1ubuntu3.1%7e22.04.3_amd64.deb  404  Not Found [IP: 91.189.90.13 80]
+E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?
+scripts/ncu_rq2.sh: line 22: : command not found
+ncu:  ()
+=== 03:36:10 profiling
+FAIL triton_naive_N2048_noncausal_fwd: 
+FAIL triton_rabe_staats_N2048_noncausal_fwd: 
+FAIL triton_fa1_N2048_noncausal_fwd: 
+FAIL triton_fa2_N2048_noncausal_fwd: 
+FAIL flash_attn_N2048_noncausal_fwd: 
+FAIL flash_attn_v1_N2048_noncausal_fwd: 
+FAIL triton_naive_N2048_noncausal_fwd_bwd: 
+FAIL triton_rabe_staats_N2048_noncausal_fwd_bwd: 
+FAIL triton_fa1_N2048_noncausal_fwd_bwd: 
+FAIL triton_fa2_N2048_noncausal_fwd_bwd: 
+FAIL flash_attn_N2048_noncausal_fwd_bwd: 
+FAIL flash_attn_v1_N2048_noncausal_fwd_bwd: 
+FAIL triton_naive_N2048_causal_fwd: 
+FAIL triton_rabe_staats_N2048_causal_fwd: 
+FAIL triton_fa1_N2048_causal_fwd: 
+FAIL triton_fa2_N2048_causal_fwd: 
+FAIL flash_attn_N2048_causal_fwd: 
+FAIL flash_attn_v1_N2048_causal_fwd: 
+FAIL triton_naive_N2048_causal_fwd_bwd: 
+FAIL triton_rabe_staats_N2048_causal_fwd_bwd: 
+FAIL triton_fa1_N2048_causal_fwd_bwd: 
+FAIL triton_fa2_N2048_causal_fwd_bwd: 
+FAIL flash_attn_N2048_causal_fwd_bwd: 
+FAIL flash_attn_v1_N2048_causal_fwd_bwd: 
+FAIL triton_naive_N8192_noncausal_fwd: 
+FAIL triton_rabe_staats_N8192_noncausal_fwd: 
+FAIL triton_fa1_N8192_noncausal_fwd: 
+FAIL triton_fa2_N8192_noncausal_fwd: 
+FAIL flash_attn_N8192_noncausal_fwd: 
+FAIL flash_attn_v1_N8192_noncausal_fwd: 
+FAIL triton_naive_N8192_noncausal_fwd_bwd: 
+FAIL triton_rabe_staats_N8192_noncausal_fwd_bwd: 
+FAIL triton_fa1_N8192_noncausal_fwd_bwd: 
+FAIL triton_fa2_N8192_noncausal_fwd_bwd: 
+FAIL flash_attn_N8192_noncausal_fwd_bwd: 
+FAIL flash_attn_v1_N8192_noncausal_fwd_bwd: 
+FAIL triton_naive_N8192_causal_fwd: 
+FAIL triton_rabe_staats_N8192_causal_fwd: 
+FAIL triton_fa1_N8192_causal_fwd: 
+FAIL triton_fa2_N8192_causal_fwd: 
+FAIL flash_attn_N8192_causal_fwd: 
+FAIL flash_attn_v1_N8192_causal_fwd: 
+FAIL triton_naive_N8192_causal_fwd_bwd: 
+FAIL triton_rabe_staats_N8192_causal_fwd_bwd: 
+FAIL triton_fa1_N8192_causal_fwd_bwd: 
+FAIL triton_fa2_N8192_causal_fwd_bwd: 
+FAIL flash_attn_N8192_causal_fwd_bwd: 
+FAIL flash_attn_v1_N8192_causal_fwd_bwd: 
+=== 03:36:11 summary
+method                    N mask      pass     kernels     HBM MB   time ms   BW %
+=== 03:36:12 NCU DONE

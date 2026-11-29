@@ -1,0 +1,9 @@
+$ /home/ubuntu/bench-venv/bin/python -u -m study.sparsity --out /home/ubuntu/session_a100x/sparsity_seeded
+N=128   p=0.0  0.1126 ms  speedup 1.000
+N=128   p=0.9  0.1352 ms  speedup 0.833
+N=256   p=0.0  0.1178 ms  speedup 1.000
+N=256   p=0.9  0.1403 ms  speedup 0.839
+N=512   p=0.0  0.1193 ms  speedup 1.000
+N=512   p=0.9  0.1423 ms  speedup 0.835
+N=1024  p=0.0  0.1208 ms  speedup 1.000
+N=1024  p=0.9  0.1439 ms  speedup 0.840

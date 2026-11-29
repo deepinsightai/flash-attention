@@ -1,0 +1,6 @@
+method,gpu,precision,mask,pass_type,N,batch_size,head_dim,heads,timestamp_utc,error
+tutorial_fa2,NVIDIA A100-SXM4-40GB 40GB,FP16,noncausal,forward_backward,1024,1,128,128,2026-11-15T03:21:12Z,NotImplementedError('Triton tutorial backward is causal-only')
+tutorial_fa2,NVIDIA A100-SXM4-40GB 40GB,FP16,noncausal,forward_backward,2048,1,128,128,2026-11-15T03:21:12Z,NotImplementedError('Triton tutorial backward is causal-only')
+tutorial_fa2,NVIDIA A100-SXM4-40GB 40GB,FP16,noncausal,forward_backward,4096,1,128,128,2026-11-15T03:21:12Z,NotImplementedError('Triton tutorial backward is causal-only')
+tutorial_fa2,NVIDIA A100-SXM4-40GB 40GB,FP16,noncausal,forward_backward,8192,1,128,128,2026-11-15T03:21:12Z,NotImplementedError('Triton tutorial backward is causal-only')
+tutorial_fa2,NVIDIA A100-SXM4-40GB 40GB,FP16,noncausal,forward_backward,16384,1,128,128,2026-11-15T03:21:12Z,NotImplementedError('Triton tutorial backward is causal-only')

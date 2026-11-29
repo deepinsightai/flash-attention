@@ -1,0 +1,19 @@
+$ /home/ubuntu/bench-venv/bin/python -u -m scripts.preflight --out /home/ubuntu/session_a100/preflight --session a100 --fa1-python /home/ubuntu/fa1-venv/bin/python
+
+PREFLIGHT RESULT
+  ok   naive                (REQUIRED)
+  ok   rabe_staats          (REQUIRED)
+  ok   sdpa_math            (REQUIRED)
+  ok   sdpa_efficient       (REQUIRED)
+  ok   sdpa_flash           (REQUIRED)
+  ok   sdpa_cudnn           (optional)
+  ok   flash_attn           (REQUIRED)
+  ok   performer            (REQUIRED)
+  ok   linformer            (REQUIRED)
+  ok   triton_naive         (REQUIRED)
+  ok   triton_rabe_staats   (REQUIRED)
+  ok   triton_fa1           (REQUIRED)
+  ok   triton_fa2           (REQUIRED)
+  ok   flash_attn_v1        (REQUIRED)
+
+All required methods run. Optional failures are recorded; their rows will be marked as failures in the data.

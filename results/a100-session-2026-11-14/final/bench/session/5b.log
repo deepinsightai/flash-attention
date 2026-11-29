@@ -1,0 +1,21 @@
+GPU: NVIDIA A100-SXM4-40GB 40GB (cc 8.0), torch 2.8.0+cu128, writing to results_rq2_fa1venv/nvidia-a100-sxm4-40gb-40gb
+ok   flash_attn_v1  noncausal forward          N=1024    median     1.214 ms
+ok   flash_attn_v1  noncausal forward          N=2048    median     4.807 ms
+ok   flash_attn_v1  noncausal forward          N=4096    median    18.068 ms
+ok   flash_attn_v1  noncausal forward          N=8192    median    68.632 ms
+ok   flash_attn_v1  noncausal forward          N=16384   median   271.912 ms
+ok   flash_attn_v1  causal    forward          N=1024    median     0.679 ms
+ok   flash_attn_v1  causal    forward          N=2048    median     2.458 ms
+ok   flash_attn_v1  causal    forward          N=4096    median     9.507 ms
+ok   flash_attn_v1  causal    forward          N=8192    median    35.230 ms
+ok   flash_attn_v1  causal    forward          N=16384   median   138.104 ms
+FAIL flash_attn_v1 noncausal forward_backward N=1024: RuntimeError('Expected out.is_contiguous() to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)')
+FAIL flash_attn_v1 noncausal forward_backward N=2048: RuntimeError('Expected out.is_contiguous() to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)')
+FAIL flash_attn_v1 noncausal forward_backward N=4096: RuntimeError('Expected out.is_contiguous() to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)')
+FAIL flash_attn_v1 noncausal forward_backward N=8192: RuntimeError('Expected out.is_contiguous() to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)')
+FAIL flash_attn_v1 noncausal forward_backward N=16384: RuntimeError('Expected out.is_contiguous() to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)')
+FAIL flash_attn_v1 causal forward_backward N=1024: RuntimeError('Expected out.is_contiguous() to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)')
+FAIL flash_attn_v1 causal forward_backward N=2048: RuntimeError('Expected out.is_contiguous() to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)')
+FAIL flash_attn_v1 causal forward_backward N=4096: RuntimeError('Expected out.is_contiguous() to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)')
+FAIL flash_attn_v1 causal forward_backward N=8192: RuntimeError('Expected out.is_contiguous() to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)')
+FAIL flash_attn_v1 causal forward_backward N=16384: RuntimeError('Expected out.is_contiguous() to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)')

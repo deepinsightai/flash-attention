@@ -1,0 +1,171 @@
+=== 04:33:50 smoke test with the A100 metric names
+"0","51167","python3.12","127.0.0.1","_fa2_fwd_kernel","1","7","(128, 1, 1)","(8, 8, 1)","0","8.0","0","0","368","3","0","1","1","1","0","1","0","1","0","368","
+ncu smoke test ok
+=== 04:33:54 ncu: HBM traffic vs N (closeout stage: 8 heads, d=128, causal, bf16)
+TOTAL triton_naive fwd N=1024  read_MB 39.9  write_MB 3.2  gpu_time_us 113.5
+TOTAL triton_naive bwd N=1024  read_MB 134.3  write_MB 9.5  gpu_time_us 279.5
+TOTAL triton_rabe_staats fwd N=1024  read_MB 65.2  write_MB 22.8  gpu_time_us 152.5
+TOTAL triton_rabe_staats bwd N=1024  read_MB 226.9  write_MB 67.2  gpu_time_us 451.7
+TOTAL triton_fa1 fwd N=1024  read_MB 14.9  write_MB 0.0  gpu_time_us 774.4
+TOTAL triton_fa1 bwd N=1024  read_MB 36.0  write_MB 0.0  gpu_time_us 2404.4
+TOTAL triton_fa2 fwd N=1024  read_MB 6.4  write_MB 0.0  gpu_time_us 92.9
+TOTAL triton_fa2 bwd N=1024  read_MB 27.5  write_MB 0.0  gpu_time_us 342.8
+TOTAL flash_attn fwd N=1024  read_MB 19.0  write_MB 0.1  gpu_time_us 60.0
+TOTAL flash_attn bwd N=1024  read_MB 40.2  write_MB 0.1  gpu_time_us 208.3
+TOTAL triton_naive fwd N=2048  read_MB 147.3  write_MB 101.2  gpu_time_us 340.4
+TOTAL triton_naive bwd N=2048  read_MB 504.4  write_MB 203.4  gpu_time_us 835.9
+TOTAL triton_rabe_staats fwd N=2048  read_MB 243.7  write_MB 142.8  gpu_time_us 477.5
+TOTAL triton_rabe_staats bwd N=2048  read_MB 832.0  write_MB 433.7  gpu_time_us 1476.9
+TOTAL triton_fa1 fwd N=2048  read_MB 29.8  write_MB 0.0  gpu_time_us 2767.3
+TOTAL triton_fa1 bwd N=2048  read_MB 71.9  write_MB 2.2  gpu_time_us 8846.2
+TOTAL triton_fa2 fwd N=2048  read_MB 12.6  write_MB 0.2  gpu_time_us 222.0
+TOTAL triton_fa2 bwd N=2048  read_MB 55.1  write_MB 1.0  gpu_time_us 788.6
+TOTAL flash_attn fwd N=2048  read_MB 12.7  write_MB 0.3  gpu_time_us 156.3
+TOTAL flash_attn bwd N=2048  read_MB 55.2  write_MB 2.3  gpu_time_us 449.0
+TOTAL triton_naive fwd N=4096  read_MB 568.3  write_MB 509.7  gpu_time_us 1191.8
+TOTAL triton_naive bwd N=4096  read_MB 1986.7  write_MB 1033.3  gpu_time_us 2975.5
+TOTAL triton_rabe_staats fwd N=4096  read_MB 924.2  write_MB 669.1  gpu_time_us 1643.6
+TOTAL triton_rabe_staats bwd N=4096  read_MB 3160.4  write_MB 2118.0  gpu_time_us 5198.6
+TOTAL triton_fa1 fwd N=4096  read_MB 66.1  write_MB 19.9  gpu_time_us 10648.6
+TOTAL triton_fa1 bwd N=4096  read_MB 404.8  write_MB 196.6  gpu_time_us 36106.8
+TOTAL triton_fa2 fwd N=4096  read_MB 25.4  write_MB 5.4  gpu_time_us 529.0
+TOTAL triton_fa2 bwd N=4096  read_MB 112.9  write_MB 20.1  gpu_time_us 2141.0
+TOTAL flash_attn fwd N=4096  read_MB 26.1  write_MB 7.5  gpu_time_us 381.9
+TOTAL flash_attn bwd N=4096  read_MB 111.4  write_MB 26.8  gpu_time_us 1273.2
+TOTAL triton_naive fwd N=8192  read_MB 2249.5  write_MB 2128.3  gpu_time_us 4789.9
+TOTAL triton_naive bwd N=8192  read_MB 9744.8  write_MB 4291.9  gpu_time_us 13095.1
+TOTAL triton_rabe_staats fwd N=8192  read_MB 2763.7  write_MB 2003.4  gpu_time_us 4826.0
+TOTAL triton_rabe_staats bwd N=8192  read_MB 9404.4  write_MB 6407.0  gpu_time_us 15399.2
+TOTAL triton_fa1 fwd N=8192  read_MB 1164.4  write_MB 815.1  gpu_time_us 45229.5
+TOTAL triton_fa1 bwd N=8192  read_MB 4753.0  write_MB 2638.4  gpu_time_us 154037.2
+TOTAL triton_fa2 fwd N=8192  read_MB 51.4  write_MB 18.5  gpu_time_us 1634.3
+TOTAL triton_fa2 bwd N=8192  read_MB 227.3  write_MB 64.1  gpu_time_us 6616.4
+TOTAL flash_attn fwd N=8192  read_MB 73.5  write_MB 22.2  gpu_time_us 1134.0
+TOTAL flash_attn bwd N=8192  read_MB 244.1  write_MB 98.4  gpu_time_us 3891.1
+TOTAL triton_naive fwd N=16384  read_MB 17302.5  write_MB 8589.0  gpu_time_us 22886.8
+TOTAL triton_naive bwd N=16384  read_MB 49172.9  write_MB 17245.6  gpu_time_us 56140.2
+TOTAL triton_rabe_staats fwd N=16384  read_MB 9191.4  write_MB 6682.2  gpu_time_us 15804.2
+TOTAL triton_rabe_staats bwd N=16384  read_MB 31147.6  write_MB 21370.3  gpu_time_us 50456.2
+TOTAL triton_fa1 fwd N=16384  read_MB 6141.5  write_MB 4157.0  gpu_time_us 183377.1
+TOTAL triton_fa1 bwd N=16384  read_MB 22913.6  write_MB 12564.8  gpu_time_us 625701.5
+TOTAL triton_fa2 fwd N=16384  read_MB 103.6  write_MB 42.8  gpu_time_us 5372.8
+TOTAL triton_fa2 bwd N=16384  read_MB 456.8  write_MB 151.2  gpu_time_us 22399.0
+TOTAL flash_attn fwd N=16384  read_MB 277.0  write_MB 49.7  gpu_time_us 3830.8
+TOTAL flash_attn bwd N=16384  read_MB 631.5  write_MB 250.9  gpu_time_us 13154.1
+--- units row of one raw export (ncu_dram.sh assumes bytes)
+255:"pass"
+256:"warp"
+257:"%"
+258:"warp"
+=== 04:38:21 bwd: full profile of the backward kernels (closeout stage; regex widened to both FA2 kernels)
+== triton_fa2 (_fa2_bwd)
+ _fa2_bwd_kernel (128, 128, 1)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.0
+ Memory Throughput % 73.05
+ DRAM Throughput % 2.73
+ Duration ms 38.58
+ Compute (SM) Throughput % 47.45
+ Memory Throughput Gbyte/s 42.48
+ Block Size 128
+ Grid Size 16384
+ Registers Per Thread register/thread 255
+ Theoretical Occupancy % 12.50
+ Achieved Occupancy % 12.47
+ _fa2_bwd_dq_kernel (64, 128, 1)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.0
+ Memory Throughput % 56.73
+ DRAM Throughput % 4.35
+ Duration ms 24.13
+ Compute (SM) Throughput % 57.36
+ Memory Throughput Gbyte/s 67.58
+ Block Size 128
+ Grid Size 8192
+ Registers Per Thread register/thread 255
+ Theoretical Occupancy % 12.50
+ Achieved Occupancy % 12.43
+== triton_fa1 (_fa1_bwd_kernel)
+ _fa1_bwd_kernel (128, 1, 1)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.0
+ Memory Throughput % 43.75
+ DRAM Throughput % 43.75
+ Duration ms 154.88
+ Compute (SM) Throughput % 14.76
+ Memory Throughput Gbyte/s 680.43
+ Block Size 128
+ Grid Size 128
+ Registers Per Thread register/thread 255
+ Theoretical Occupancy % 12.50
+ Achieved Occupancy % 7.61
+== flash_attn (flash_bwd)
+ void flash_bwd_dot_do_o_kernel<1, Flash_bwd_kernel_traits<128, 64, 128, 8, 2, 4, 2, 0, 0, bfloat16_t, Flash_kernel_traits<128, 64, 128, 8, bfloat16_t>>>(Flash_bwd_params) (128, 1, 128)x(256, 1, 1), Context 1, Stream 7, Device 0, CC 8.0
+ Memory Throughput % 85.20
+ DRAM Throughput % 85.20
+ Duration us 802.08
+ Compute (SM) Throughput % 11.68
+ Memory Throughput Tbyte/s 1.32
+ Block Size 256
+ Grid Size 16384
+ Registers Per Thread register/thread 49
+ Theoretical Occupancy % 50
+ Achieved Occupancy % 40.70
+=== 04:39:27 corrected RQ2 profiling (ncu_rq2.sh: 128 heads, both masks, base units, official FA1)
+ok   triton_rabe_staats_N8192_causal_fwd
+ok   triton_fa1_N8192_causal_fwd
+ok   triton_fa2_N8192_causal_fwd
+ok   flash_attn_N8192_causal_fwd
+ok   flash_attn_v1_N8192_causal_fwd
+FAIL triton_naive_N8192_causal_fwd_bwd: Traceback (most recent call last):
+ok   triton_rabe_staats_N8192_causal_fwd_bwd
+ok   triton_fa1_N8192_causal_fwd_bwd
+ok   triton_fa2_N8192_causal_fwd_bwd
+ok   flash_attn_N8192_causal_fwd_bwd
+ok   flash_attn_v1_N8192_causal_fwd_bwd
+=== 04:53:20 summary
+method                    N mask      pass     kernels     HBM MB   time ms   BW %
+flash_attn             2048 causal    fwd            1      353.3     0.959   23.7
+flash_attn             2048 causal    fwd_bwd        4     1490.1     3.887   24.7
+flash_attn             2048 noncausal fwd            1      290.1     1.583   11.8
+flash_attn             2048 noncausal fwd_bwd        4     1449.9     6.386   14.6
+flash_attn             8192 causal    fwd            1     1969.3    12.907    9.8
+flash_attn             8192 causal    fwd_bwd        4     6679.2    50.434    8.5
+flash_attn             8192 noncausal fwd            1     1274.7    24.443    3.4
+flash_attn             8192 noncausal fwd_bwd        4     6751.8    94.990    4.6
+flash_attn_v1          2048 causal    fwd            1     3005.5     2.546   75.9
+flash_attn_v1          2048 causal    fwd_bwd        8     7266.6     8.568   54.5
+flash_attn_v1          2048 noncausal fwd            1     5766.7     4.602   80.6
+flash_attn_v1          2048 noncausal fwd_bwd        8    13085.4    15.503   54.3
+flash_attn_v1          8192 causal    fwd            1    45044.8    36.621   79.1
+flash_attn_v1          8192 causal    fwd_bwd        8   101402.4   121.706   53.6
+flash_attn_v1          8192 noncausal fwd            1    88105.2    70.547   80.3
+flash_attn_v1          8192 noncausal fwd_bwd        8   195478.4   236.922   53.1
+triton_fa1             2048 causal    fwd            7     3168.2     4.430   46.0
+triton_fa1             2048 causal    fwd_bwd       11    10355.3    14.748   45.2
+triton_fa1             2048 noncausal fwd            7     5865.2     8.339   45.2
+triton_fa1             2048 noncausal fwd_bwd       11    19589.2    27.792   45.3
+triton_fa1             8192 causal    fwd            7    45648.3    63.840   46.0
+triton_fa1             8192 causal    fwd_bwd       11   152959.5   219.862   44.7
+triton_fa1             8192 noncausal fwd            7    88839.7   129.287   44.2
+triton_fa1             8192 noncausal fwd_bwd       11   299356.0   433.954   44.4
+triton_fa2             2048 causal    fwd            1      285.4     1.368   13.4
+triton_fa2             2048 causal    fwd_bwd        4     1228.5     5.912   13.4
+triton_fa2             2048 noncausal fwd            1      262.9     1.995    8.5
+triton_fa2             2048 noncausal fwd_bwd        4     1224.7     9.748    8.1
+triton_fa2             8192 causal    fwd            1     1185.6    18.682    4.1
+triton_fa2             8192 causal    fwd_bwd        4     5047.0    81.881    4.0
+triton_fa2             8192 noncausal fwd            1     1077.3    30.915    2.2
+triton_fa2             8192 noncausal fwd_bwd        4     5057.5   149.415    2.2
+triton_naive           2048 causal    fwd            3     4552.4     4.814   60.8
+triton_naive           2048 causal    fwd_bwd        8    13003.1    11.846   70.6
+triton_naive           2048 noncausal fwd            3     4552.0     4.512   64.9
+triton_naive           2048 noncausal fwd_bwd        8    12994.8    11.545   72.4
+triton_naive           8192 causal    fwd            3    70167.4    75.313   59.9
+triton_naive           8192 noncausal fwd            3    70472.3    70.185   64.6
+triton_rabe_staats     2048 causal    fwd           14     7592.9     6.259   78.0
+triton_rabe_staats     2048 causal    fwd_bwd       37    25426.2    20.009   81.7
+triton_rabe_staats     2048 noncausal fwd           14     7592.8     6.243   78.2
+triton_rabe_staats     2048 noncausal fwd_bwd       37    25454.5    20.002   81.8
+triton_rabe_staats     8192 causal    fwd           72    87623.8    69.886   80.6
+triton_rabe_staats     8192 causal    fwd_bwd      167   285988.0   226.212   81.3
+triton_rabe_staats     8192 noncausal fwd           88   116519.3    92.560   80.9
+triton_rabe_staats     8192 noncausal fwd_bwd      207   379363.3   299.897   81.3
+=== 04:53:22 NCU DONE
+=== 04:53:22 bundle
+-rw-rw-r-- 1 ubuntu ubuntu 53568291 Nov 15 04:53 closeout.tar.gz
+=== 04:53:36 NSIGHT DONE

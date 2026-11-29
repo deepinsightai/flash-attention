@@ -1,0 +1,11 @@
+GPU NVIDIA A100-SXM4-40GB 40GB, smem/block 163 KB, batch 1 x heads 128, d 128, bfloat16
+fa1 fwd                best (32, 128, 4, 2) geo-mean     5.298 ms | default     6.170 ms | x1.16 | 60 candidates, 29 s
+fa1 bwd                best (16, 64, 4, 1) geo-mean    17.199 ms | default    18.403 ms | x1.07 | 46 candidates, 152 s
+fa2 fwd                best (128, 32, 4, 3) geo-mean     5.720 ms | default     6.662 ms | x1.16 | 44 candidates, 85 s
+fa2 bwd                best (32, 64, 4, 1) geo-mean    26.490 ms | default    26.490 ms | x1.00 | 46 candidates, 225 s
+fa2 bwd_dq             best (128, 32, 4, 2) geo-mean    24.810 ms | default    26.491 ms | x1.07 | 34 candidates, 215 s
+bmm[naive]             best (128, 64, 64, 4, 3) geo-mean    11.463 ms | default    13.239 ms | x1.15 | 100 candidates, 88 s
+softmax[naive]         best (1024, 8) geo-mean    11.142 ms | default    11.453 ms | x1.03 | 20 candidates, 14 s
+bmm[rabe_staats]       best (128, 64, 64, 4, 3) geo-mean    36.270 ms | default    40.080 ms | x1.11 | 100 candidates, 151 s
+rs_elem[rabe_staats]   best (16, 2) geo-mean    36.251 ms | default    36.294 ms | x1.00 | 12 candidates, 15 s
+wrote /home/ubuntu/bench/configs/tuning/nvidia-a100-sxm4-40gb-40gb.json

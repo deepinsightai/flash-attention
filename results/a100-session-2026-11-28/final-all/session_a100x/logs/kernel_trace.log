@@ -1,0 +1,16 @@
+$ /home/ubuntu/bench-venv/bin/python -u -m scripts.kernel_trace --method naive --out /home/ubuntu/session_a100x/trace
+N=4096   total GPU kernel time 2.05 ms, 4 distinct kernels
+N=8192   total GPU kernel time 8.58 ms, 4 distinct kernels
+N=12288  total GPU kernel time 13.81 ms, 4 distinct kernels
+N=16384  total GPU kernel time 20.96 ms, 4 distinct kernels
+N=24576  total GPU kernel time 47.28 ms, 4 distinct kernels
+N=32768  total GPU kernel time 85.73 ms, 4 distinct kernels
+wrote /home/ubuntu/session_a100x/trace/nvidia-a100-sxm4-40gb-40gb/trace_naive.csv
+$ /home/ubuntu/bench-venv/bin/python -u -m scripts.kernel_trace --method naive --causal --out /home/ubuntu/session_a100x/trace
+N=4096   total GPU kernel time 3.51 ms, 8 distinct kernels
+N=8192   total GPU kernel time 14.33 ms, 8 distinct kernels
+N=12288  total GPU kernel time 23.39 ms, 8 distinct kernels
+N=16384  total GPU kernel time 40.66 ms, 8 distinct kernels
+N=24576  total GPU kernel time 85.59 ms, 8 distinct kernels
+FAIL N=32768: OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 GiB. GPU 0 has a total capacity of 39.49 GiB of which 6.
+wrote /home/ubuntu/session_a100x/trace/nvidia-a100-sxm4-40gb-40gb/trace_naive.csv

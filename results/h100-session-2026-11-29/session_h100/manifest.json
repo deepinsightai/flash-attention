@@ -1,0 +1,75 @@
+{
+  "session": "hopper",
+  "started_utc": "2026-11-29T08:25:17Z",
+  "quick": false,
+  "budget_min": 200.0,
+  "stages": {
+    "preflight": {
+      "status": "ok",
+      "minutes": 3.5,
+      "est_min": 6
+    },
+    "lineage_S1": {
+      "status": "ok",
+      "minutes": 11.6,
+      "est_min": 16.1
+    },
+    "lineage_S2": {
+      "status": "ok",
+      "minutes": 1.4,
+      "est_min": 5.8
+    },
+    "lineage_triton": {
+      "status": "ok",
+      "minutes": 22.9,
+      "est_min": 34.5
+    },
+    "accuracy": {
+      "status": "ok",
+      "minutes": 0.1,
+      "est_min": 3.4
+    }
+  },
+  "git_commit": "0673d0d+working-tree-hopper-20261129-0119",
+  "total_minutes": 39.4,
+  "sha256": {
+    "accuracy_large/nvidia-h100-pcie-80gb/runs.csv": "04655087be08b16c304dcb26437fcdcd1217280a9570e51e7fcf48d2e885310f",
+    "done/accuracy": "45bd21a717c276ae7eb8c74efbe1c6f2ec33bd41638b0ea82dad3b8dabe9abee",
+    "done/lineage_S1": "2037e292bcaebe13e397e59f8bf33ba615e29902df66556649e38a5f1c018bb0",
+    "done/lineage_S2": "f75c819122c41cbe3ce81a95897f892abdc49498e941e540ef6cec952ab8c2c1",
+    "done/lineage_triton": "e3245a77aec06b65a3b8e436d33c90b4ee9b2a866e00b2778fff3d5587f2c085",
+    "done/preflight": "7d1bf143264d656d0e9feea84a318029a52012337e6c080c407153d78b32a08f",
+    "lineage_S1/nvidia-h100-pcie-80gb/oom.csv": "fa663cc9e99e6324bc00e4aa375acbe8701a22fcec66372b5a836fee30f1fc46",
+    "lineage_S1/nvidia-h100-pcie-80gb/runs.csv": "de6533eba9a169d75c469410e294e05c924c29bf41bdc17d92ffaa8b8a9a5516",
+    "lineage_S2/nvidia-h100-pcie-80gb/runs.csv": "0fee8988c9114e47a2284a9252d8f25b3b1d03f4eb6eb0874c797d64e40f2dc9",
+    "lineage_triton/nvidia-h100-pcie-80gb/oom.csv": "cd10c697c4d221f6fba8c7216922f21898cfcc64bdfb6c85e8d6bc36b89b3f2f",
+    "lineage_triton/nvidia-h100-pcie-80gb/runs.csv": "130d4bc31ba5e279ec7d6f6af98474a069a3436096dc7e70a8c75a2b68e147f6",
+    "preflight/flash_attn_S1/nvidia-h100-pcie-80gb/runs.csv": "1b25c4900318757f02af7360c0674bd89e545d7f3c240a9049701d8ec7830b1e",
+    "preflight/flash_attn_S3small/nvidia-h100-pcie-80gb/runs.csv": "2f9cf2526d641606ee2c5fc199808976eb6eb652d240afef68b3c3beb3cbbbce",
+    "preflight/flash_attn_v3_S1/nvidia-h100-pcie-80gb/runs.csv": "1741b1bbb011bc5de23675a9d870775c4f6b5211608528b6757a8f6bc1fae88c",
+    "preflight/linformer_S1/nvidia-h100-pcie-80gb/runs.csv": "437af41864c84b64c8721055755cb3ecab6722772639d920dafafa48f3178c92",
+    "preflight/linformer_S3small/nvidia-h100-pcie-80gb/runs.csv": "74c6740910f69e205bd1476566903466c73f98a5db345ca61ed48a22ee8e0ee1",
+    "preflight/naive_S1/nvidia-h100-pcie-80gb/runs.csv": "453443cd6aad6086108b8986d484741250b245479433bd2841e3d09dd5ec43e4",
+    "preflight/naive_S3small/nvidia-h100-pcie-80gb/runs.csv": "6e5dd27aaef584aa2ef010050481f48785c59938e58bcbd888a939b4a97572fe",
+    "preflight/performer_S1/nvidia-h100-pcie-80gb/runs.csv": "2f3f8721b2e058d5cc343b96d52a7c79c1a4736aca69d51ee1fd5e78504a1244",
+    "preflight/performer_S3small/nvidia-h100-pcie-80gb/runs.csv": "e2036e24817c56d8115b32f0d79dcb1a8097de92acbe8a656dc82c92fb17f2b4",
+    "preflight/rabe_staats_S1/nvidia-h100-pcie-80gb/runs.csv": "7cd3b107077c0da0636ccb333ccfeb346b61a84d752b30c4ba2b35158308e1ef",
+    "preflight/rabe_staats_S3small/nvidia-h100-pcie-80gb/runs.csv": "f5e651b50b2d9e1d697147e398f1f7e561b231cd8ed26aac0ba8a8b0d7e19904",
+    "preflight/sdpa_cudnn_S1/nvidia-h100-pcie-80gb/runs.csv": "1d22743c21f3431b44e309a9578dd6c74a33ecd08938bcfe7ccb04bf1a5f4607",
+    "preflight/sdpa_cudnn_S3small/nvidia-h100-pcie-80gb/runs.csv": "4ce743807d0dd6a38a4ea67fb1a191e63c5dc6c8040774b952ec39e32e06fd14",
+    "preflight/sdpa_efficient_S1/nvidia-h100-pcie-80gb/runs.csv": "6a7036fdfdc720fbb97236f7bde9214e608643178ad6626247307d4a37412590",
+    "preflight/sdpa_efficient_S3small/nvidia-h100-pcie-80gb/runs.csv": "cb08887575dbc5aded0d8cbd0ddd931259f5f7c4a1963d4972c6120679dac9be",
+    "preflight/sdpa_flash_S1/nvidia-h100-pcie-80gb/runs.csv": "a161214677405eacc86a9464b277a46c8d50f3b508b3b8101e469291115e0dd4",
+    "preflight/sdpa_flash_S3small/nvidia-h100-pcie-80gb/runs.csv": "33a7a2260b5f1f8b1804f3290d29a1fbbe8435cb48091efb9975892d694ca2c5",
+    "preflight/sdpa_math_S1/nvidia-h100-pcie-80gb/runs.csv": "94bbb6145abfae07c48a6cc5cb66fd99946715283f54b21271316f27eeed3a2a",
+    "preflight/sdpa_math_S3small/nvidia-h100-pcie-80gb/runs.csv": "6edf153e9f7a2e99eef952c5f9002bcbfec167c22731538beb40c1b04682bbf9",
+    "preflight/triton_fa1_S1/nvidia-h100-pcie-80gb/runs.csv": "1828c6eb3b426591ac4e68bd121d5621d95f0f74d992214a8568003a396663ac",
+    "preflight/triton_fa1_S3small/nvidia-h100-pcie-80gb/runs.csv": "4ca364bd4fdb0d765b0e9e6095112f608d7a622c1ebfa611f26fde973f467843",
+    "preflight/triton_fa2_S1/nvidia-h100-pcie-80gb/runs.csv": "e9ee84c6e1019838294a22f8827d6cf45030711ebbcadf8e70dbe4591c5b7e15",
+    "preflight/triton_fa2_S3small/nvidia-h100-pcie-80gb/runs.csv": "4b213dc0e3838ea04f71a975de572a05cbc454d3baa38df0e00bb633615cbe62",
+    "preflight/triton_naive_S1/nvidia-h100-pcie-80gb/runs.csv": "3ff815b834afc4b965aa5b81bdcb7d148a37632e32d82ae53548b45d6e1f3993",
+    "preflight/triton_naive_S3small/nvidia-h100-pcie-80gb/runs.csv": "89f823800624f243d80fa37f37b29f1139fa48fca2f3ca318eec6f74d5ce7231",
+    "preflight/triton_rabe_staats_S1/nvidia-h100-pcie-80gb/runs.csv": "fba96b081597e01722cc9df4ef687a663d00f12d0e88bda435b0965fd2b83a50",
+    "preflight/triton_rabe_staats_S3small/nvidia-h100-pcie-80gb/runs.csv": "14c36c50b6fc284b9b82d83bbbf014a7a1b202f392ebde11f8ae91057bd0434b"
+  }
+}

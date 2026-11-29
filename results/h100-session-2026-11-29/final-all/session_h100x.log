@@ -1,0 +1,23 @@
+
+=== [lock_clock] start, elapsed 0 min, ~1.1 min est: fix the SM clock at 1050 MHz so every row runs at the same speed (reversed by unlock_clock)
+=== [lock_clock] ok in 0.0 min (estimate 1.1)
+
+=== [gradient_check] start, elapsed 0 min, ~3.4 min est: FA3 and the other methods against closed-form FP64 gradients
+=== [gradient_check] ok in 0.5 min (estimate 3.4)
+
+=== [lineage_S1_locked] start, elapsed 1 min, ~16.1 min est: RQ5: FA2 against FA3, same shape as before, clock locked, clock state in every row
+=== [lineage_S1_locked] ok in 13.6 min (estimate 16.1)
+
+=== [lineage_S2_locked] start, elapsed 14 min, ~3.4 min est: RQ5: d = 64, clock locked
+=== [lineage_S2_locked] ok in 2.1 min (estimate 3.4)
+
+=== [lineage_triton_locked] start, elapsed 16 min, ~10.3 min est: RQ5: Triton FA1/FA2 against official FA2/FA3 on the same Hopper GPU, clock locked (tuned tiles from the first run)
+=== [lineage_triton_locked] ok in 4.6 min (estimate 10.3)
+
+=== [nsight_h100] start, elapsed 21 min, ~34.5 min est: RQ2/RQ5: measured DRAM bytes on Hopper (no official FA1 here)
+=== [nsight_h100] ok in 20.9 min (estimate 34.5)
+
+=== [unlock_clock] start, elapsed 42 min, ~1.1 min est: restore the default clock behaviour
+=== [unlock_clock] ok in 0.0 min (estimate 1.1)
+
+manifest: /home/ubuntu/session_h100x/manifest.json (13 files hashed). Download the session folder, verify the hashes, and only then decide about the instance.

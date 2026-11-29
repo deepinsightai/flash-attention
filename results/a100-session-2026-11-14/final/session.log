@@ -1,0 +1,11 @@
+=== [0 min] 1 setup
+gpu: NVIDIA A100-SXM4-40GB 40GB
+torch_version: 2.8.0+cu128
+triton_version: 3.4.0
+git_commit: 0f72783+working-tree-20261114-1935
+flash_attn_version: 2.8.3.post2
+75 passed, 1 warning in 86.78s (0:01:26)
+58 passed, 1 skipped in 6.00s
+=== [2 min] 2 FA1 build (background, MAX_JOBS=16)
+=== [2 min] 3 tuning
+GPU NVIDIA A100-SXM4-40GB 40GB, smem/block 163 KB, batch 1 x heads 128, d 128, bfloat16

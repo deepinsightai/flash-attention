@@ -1,0 +1,21 @@
+[preflight] already done, skipping
+
+=== [rq1_S1] start, elapsed 0 min, ~18.4 min est: RQ1, RQ4, RQ6: speed, memory and scaling at the proposal shape
+=== [rq1_S1] ok in 14.9 min (estimate 18.4)
+
+=== [accuracy] start, elapsed 15 min, ~5.8 min est: RQ3: error under 4 synthetic input types + real GPT-2 activations, and at N where speed crosses over
+=== [accuracy] ok in 0.5 min (estimate 5.8)
+
+=== [rq3_scale_pareto] start, elapsed 15 min, ~9.2 min est: RQ3: Performer/Linformer error against time and memory
+=== [rq3_scale_pareto] ok in 0.2 min (estimate 9.2)
+
+=== [rq2_triton] start, elapsed 16 min, ~63.2 min est: RQ2: I/O awareness against engineering, same-stack (Triton) and official CUDA
+=== [rq2_triton] ok in 33.6 min (estimate 63.2)
+
+=== [rq1_S2] start, elapsed 49 min, ~9.2 min est: RQ1/RQ4: head-dimension sensitivity (d = 64, the FA papers' setting)
+=== [rq1_S2] ok in 12.4 min (estimate 9.2)
+
+=== [rq1_S3] start, elapsed 62 min, ~34.5 min est: RQ1/RQ4: occupancy (256 head-batches fill the GPU even at small N)
+=== [rq1_S3] failed (exit 1); see /home/ubuntu/session_a100/logs/rq1_S3.log in 36.2 min (estimate 34.5)
+
+=== [rq1_S4] start, elapsed 98 min, ~25.3 min est: RQ1: the FA1 paper's own setting (B=64, H=16, d=64)

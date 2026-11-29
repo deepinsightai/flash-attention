@@ -1,0 +1,5 @@
+==PROF== Connected to process 35784 (/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12)
+==PROF== Profiling "vectorized_elementwise_kernel" - 0: 0%....50%....100% - 9 passes
+==PROF== Profiling "device_kernel" - 1: 0%....50%....100% - 9 passes
+==PROF== Disconnected from process 35784
+==PROF== Report: /home/ubuntu/bench/results_ncu/reports/flash_attn_v3_N8192_causal_fwd.ncu-rep

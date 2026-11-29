@@ -1,0 +1,8 @@
+==PROF== Connected to process 42116 (/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12)
+==PROF== Profiling "_bmm_kernel" - 0: 0%
+==WARNING== Backing up device memory in system memory. Kernel replay might be slow. Consider using "--replay-mode application" to avoid memory save-and-restore.
+....50%....100% - 6 passes
+==PROF== Profiling "_softmax_fwd_kernel" - 1: 0%....50%....100% - 6 passes
+==PROF== Profiling "_bmm_kernel" - 2: 0%....50%....100% - 6 passes
+==PROF== Disconnected from process 42116
+==PROF== Report: /home/ubuntu/bench/results_ncu/reports/triton_naive_N8192_causal_fwd.ncu-rep

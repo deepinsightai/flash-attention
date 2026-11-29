@@ -1,0 +1,10 @@
+gpu: NVIDIA H100 PCIe 80GB
+gpu_mem_gb: 79.19
+compute_capability: 9.0
+sm_count: 114
+torch_version: 2.8.0+cu128
+cuda_version: 12.8
+triton_version: 3.4.0
+driver_version: 570.148.08
+git_commit: 0673d0d+working-tree-hopper-20261129-0119
+flash_attn_version: 2.8.3.post2

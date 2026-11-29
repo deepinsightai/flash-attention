@@ -1,0 +1,10 @@
+method,mode,N,read,write,us
+triton_naive,fwd,4096,566.0,525.3,2562.1
+triton_rabe_staats,fwd,4096,932.7,702.5,3422.4
+triton_fa1,fwd,4096,60.5,314.8,9126.3
+triton_fa2,fwd,4096,25.4,5.8,554.2
+triton_fa3,fwd,4096,25.2,10.2,644.5
+triton_fa4,fwd,4096,25.2,1.2,577.3
+triton_naive,bwd,4096,2019.0,1124.0,7031.8
+triton_rabe_staats,bwd,4096,3218.0,2262.0,11199.8
+triton_fa2,bwd,4096,162.0,45.3,3233.4

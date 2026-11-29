@@ -1,0 +1,26 @@
+
+=== [gradient_check] start, elapsed 0 min, ~4.6 min est: closed-form FP64 gradient check of every method (study.validation)
+=== [gradient_check] ok in 0.4 min (estimate 4.6)
+
+=== [s4_cudnn_fix] start, elapsed 0 min, ~3.4 min est: S4 cuDNN forward+backward and causal backward were lost to the 2^30-element crash
+=== [s4_cudnn_fix] ok in 0.8 min (estimate 3.4)
+
+=== [sparsity_seeded] start, elapsed 1 min, ~4.6 min est: seeded GPU arms, window-arm accuracy against FP64
+=== [sparsity_seeded] ok in 0.2 min (estimate 4.6)
+
+=== [linformer_variants] start, elapsed 1 min, ~3.4 min est: adds the Linformer pooling projection (smooth-input case) to the accuracy study
+=== [linformer_variants] ok in 0.2 min (estimate 3.4)
+
+=== [fp16_vs_bf16] start, elapsed 2 min, ~9.2 min est: RQ6: same-session fp16 against bf16, speed and error
+=== [fp16_vs_bf16] ok in 0.6 min (estimate 9.2)
+
+=== [call_overhead] start, elapsed 2 min, ~3.4 min est: RQ6: eager launch overhead against CUDA-graph replay at small N
+=== [call_overhead] ok in 0.3 min (estimate 3.4)
+
+=== [kernel_trace] start, elapsed 2 min, ~3.4 min est: RQ4: kernel-level view of the dip in naive's speedup near N=16K
+=== [kernel_trace] ok in 0.2 min (estimate 3.4)
+
+=== [drift_repeat] start, elapsed 3 min, ~10.3 min est: three fresh-process repeats with per-row clock, temperature and throttle state
+=== [drift_repeat] ok in 0.2 min (estimate 10.3)
+
+=== [tile_ablation] start, elapsed 3 min, ~51.7 min est: RQ2: does runtime follow bytes when only the tile changes (timing pass)

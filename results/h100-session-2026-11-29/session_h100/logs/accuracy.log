@@ -1,0 +1,11 @@
+$ /home/ubuntu/bench-venv/bin/python -u -m bench.sweep --methods sdpa_flash flash_attn flash_attn_v3 --batch 1 --heads 8 --head-dim 128 --n 4096 16384 32768 --mask noncausal --pass-type forward --repeats 3 --warmup 3 --dtype bf16 --out-dir /home/ubuntu/session_h100/accuracy_large --check-error --error-chunked --error-max-n 32768
+GPU: NVIDIA H100 PCIe 80GB (cc 9.0), torch 2.8.0+cu128, writing to /home/ubuntu/session_h100/accuracy_large/nvidia-h100-pcie-80gb
+ok   sdpa_flash     noncausal forward          N=4096    median     0.433 ms
+ok   sdpa_flash     noncausal forward          N=16384   median     4.116 ms
+ok   sdpa_flash     noncausal forward          N=32768   median    19.324 ms
+ok   flash_attn     noncausal forward          N=4096    median     0.460 ms
+ok   flash_attn     noncausal forward          N=16384   median     4.047 ms
+ok   flash_attn     noncausal forward          N=32768   median    17.553 ms
+ok   flash_attn_v3  noncausal forward          N=4096    median     0.265 ms
+ok   flash_attn_v3  noncausal forward          N=16384   median     2.238 ms
+ok   flash_attn_v3  noncausal forward          N=32768   median     8.943 ms

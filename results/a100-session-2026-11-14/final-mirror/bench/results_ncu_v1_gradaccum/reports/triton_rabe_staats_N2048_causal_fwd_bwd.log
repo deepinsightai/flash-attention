@@ -1,0 +1,43 @@
+==PROF== Connected to process 38555 (/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12)
+==PROF== Profiling "_bmm_kernel" - 0: 0%....50%....100% - 6 passes
+==PROF== Profiling "_summary_kernel" - 1: 0%....50%....100% - 6 passes
+==PROF== Profiling "_bmm_kernel" - 2: 0%....50%....100% - 6 passes
+==PROF== Profiling "_merge_kernel" - 3: 0%....50%....100% - 6 passes
+==PROF== Profiling "_finalize_kernel" - 4: 0%....50%....100% - 6 passes
+==PROF== Profiling "elementwise_kernel" - 5: 0%....50%....100% - 6 passes
+==PROF== Profiling "elementwise_kernel" - 6: 0%....50%....100% - 6 passes
+==PROF== Profiling "_bmm_kernel" - 7: 0%....50%....100% - 6 passes
+==PROF== Profiling "_summary_kernel" - 8: 0%....50%....100% - 6 passes
+==PROF== Profiling "_bmm_kernel" - 9: 0%....50%....100% - 6 passes
+==PROF== Profiling "_merge_kernel" - 10: 0%....50%....100% - 6 passes
+==PROF== Profiling "_finalize_kernel" - 11: 0%....50%....100% - 6 passes
+==PROF== Profiling "elementwise_kernel" - 12: 0%....50%....100% - 6 passes
+==PROF== Profiling "elementwise_kernel" - 13: 0%....50%....100% - 6 passes
+==PROF== Profiling "_delta_kernel" - 14: 0%....50%....100% - 6 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 15: 0%....50%....100% - 6 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 16: 0%....50%....100% - 6 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 17: 0%....50%....100% - 6 passes
+==PROF== Profiling "elementwise_kernel" - 18: 0%....50%....100% - 6 passes
+==PROF== Profiling "elementwise_kernel" - 19: 0%....50%....100% - 6 passes
+==PROF== Profiling "_bmm_kernel" - 20: 0%....50%....100% - 6 passes
+==PROF== Profiling "_bmm_kernel" - 21: 0%....50%....100% - 6 passes
+==PROF== Profiling "_bwd_elem_kernel" - 22: 0%....50%....100% - 6 passes
+==PROF== Profiling "_bmm_kernel" - 23: 0%....50%....100% - 6 passes
+==PROF== Profiling "_bmm_kernel" - 24: 0%....50%....100% - 6 passes
+==PROF== Profiling "_bmm_kernel" - 25: 0%....50%....100% - 6 passes
+==PROF== Profiling "elementwise_kernel" - 26: 0%....50%....100% - 6 passes
+==PROF== Profiling "elementwise_kernel" - 27: 0%....50%....100% - 6 passes
+==PROF== Profiling "_bmm_kernel" - 28: 0%....50%....100% - 6 passes
+==PROF== Profiling "_bmm_kernel" - 29: 0%....50%....100% - 6 passes
+==PROF== Profiling "_bwd_elem_kernel" - 30: 0%....50%....100% - 6 passes
+==PROF== Profiling "_bmm_kernel" - 31: 0%....50%....100% - 6 passes
+==PROF== Profiling "_bmm_kernel" - 32: 0%....50%....100% - 6 passes
+==PROF== Profiling "_bmm_kernel" - 33: 0%....50%....100% - 6 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 34: 0%....50%....100% - 6 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 35: 0%....50%....100% - 6 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 36: 0%....50%....100% - 6 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 37: 0%....50%....100% - 6 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 38: 0%....50%....100% - 6 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 39: 0%....50%....100% - 6 passes
+==PROF== Disconnected from process 38555
+==PROF== Report: /home/ubuntu/bench/results_ncu/reports/triton_rabe_staats_N2048_causal_fwd_bwd.ncu-rep

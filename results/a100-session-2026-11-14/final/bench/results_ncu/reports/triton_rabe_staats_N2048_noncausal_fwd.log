@@ -1,0 +1,17 @@
+==PROF== Connected to process 56061 (/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12)
+==PROF== Profiling "_bmm_kernel" - 0: 0%....50%....100% - 6 passes
+==PROF== Profiling "_summary_kernel" - 1: 0%....50%....100% - 6 passes
+==PROF== Profiling "_bmm_kernel" - 2: 0%....50%....100% - 6 passes
+==PROF== Profiling "_merge_kernel" - 3: 0%....50%....100% - 6 passes
+==PROF== Profiling "_finalize_kernel" - 4: 0%....50%....100% - 6 passes
+==PROF== Profiling "elementwise_kernel" - 5: 0%....50%....100% - 6 passes
+==PROF== Profiling "elementwise_kernel" - 6: 0%....50%....100% - 6 passes
+==PROF== Profiling "_bmm_kernel" - 7: 0%....50%....100% - 6 passes
+==PROF== Profiling "_summary_kernel" - 8: 0%....50%....100% - 6 passes
+==PROF== Profiling "_bmm_kernel" - 9: 0%....50%....100% - 6 passes
+==PROF== Profiling "_merge_kernel" - 10: 0%....50%....100% - 6 passes
+==PROF== Profiling "_finalize_kernel" - 11: 0%....50%....100% - 6 passes
+==PROF== Profiling "elementwise_kernel" - 12: 0%....50%....100% - 6 passes
+==PROF== Profiling "elementwise_kernel" - 13: 0%....50%....100% - 6 passes
+==PROF== Disconnected from process 56061
+==PROF== Report: /home/ubuntu/bench/results_ncu/reports/triton_rabe_staats_N2048_noncausal_fwd.ncu-rep

@@ -1,0 +1,11 @@
+method,pass_,slope,n_points
+flash_attn,bwd,1.1479632221030345,5
+flash_attn,fwd,1.1072651124262203,5
+triton_fa1,bwd,2.6529686950876172,5
+triton_fa1,fwd,2.491949227618225,5
+triton_fa2,bwd,1.1310063801293568,5
+triton_fa2,fwd,1.1480548321943524,5
+triton_naive,bwd,2.2012473539371484,5
+triton_naive,fwd,2.2600038217940797,5
+triton_rabe_staats,bwd,1.8603674986020429,5
+triton_rabe_staats,fwd,1.8614391804815775,5

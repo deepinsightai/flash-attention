@@ -1,0 +1,1 @@
+method,N,mask,pass,kernels,dram_read_MB,dram_write_MB,dram_total_MB,kernel_time_ms,dram_bw_pct_of_peak,sm_throughput_pct

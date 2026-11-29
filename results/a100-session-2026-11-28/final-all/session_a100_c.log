@@ -1,0 +1,23 @@
+[preflight] already done, skipping
+[rq1_S1] already done, skipping
+[accuracy] already done, skipping
+[rq3_scale_pareto] already done, skipping
+[rq2_triton] already done, skipping
+[rq1_S2] already done, skipping
+
+=== [rq1_S3] start, elapsed 0 min, ~34.5 min est: RQ1/RQ4: occupancy (256 head-batches fill the GPU even at small N)
+=== [rq1_S3] ok in 9.6 min (estimate 34.5)
+
+=== [rq1_S4] start, elapsed 10 min, ~25.3 min est: RQ1: the FA1 paper's own setting (B=64, H=16, d=64)
+=== [rq1_S4] failed (exit 1); see /home/ubuntu/session_a100/logs/rq1_S4.log in 14.7 min (estimate 25.3)
+
+=== [sparsity] start, elapsed 24 min, ~11.5 min est: own version of the sparsity pilot, on GPU (compare with the CPU pilot)
+=== [sparsity] ok in 0.2 min (estimate 11.5)
+
+=== [nsight] start, elapsed 24 min, ~40.2 min est: RQ2: measured HBM traffic (A100 metric names)
+=== [nsight] failed (exit 1); see /home/ubuntu/session_a100/logs/nsight.log in 11.9 min (estimate 40.2)
+
+=== [repro_check] start, elapsed 36 min, ~4.6 min est: RQ6: does a late rerun match the early run (drift within the session)
+=== [repro_check] ok in 0.1 min (estimate 4.6)
+
+manifest: /home/ubuntu/session_a100/manifest.json (60 files hashed). Download the session folder, verify the hashes, and only then decide about the instance.

@@ -1,0 +1,4 @@
+==PROF== Connected to process 19892 (/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12)
+==PROF== Profiling "fmha_fwd_loop_kernel" - 0: 0%....50%....100% - 6 passes
+==PROF== Disconnected from process 19892
+==PROF== Report: /home/ubuntu/bench/results_ncu/reports/flash_attn_v1_N2048_causal_fwd.ncu-rep

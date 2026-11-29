@@ -1,0 +1,485 @@
+=== [0 min] 3 tuning (FA1 tuned at N=1024,4096 only)
+GPU NVIDIA A100-SXM4-40GB 40GB, smem/block 163 KB, batch 1 x heads 128, d 128, bfloat16
+fa1 fwd                best (32, 128, 4, 1) geo-mean     5.300 ms | default     9.652 ms | x1.82 | 60 candidates, 92 s
+fa1 bwd                best (32, 64, 4, 1) geo-mean    20.170 ms | default    20.170 ms | x1.00 | 46 candidates, 177 s
+fa2 fwd                best (128, 32, 4, 2) geo-mean     6.639 ms | default     6.639 ms | x1.00 | 44 candidates, 121 s
+fa2 bwd                best (32, 64, 4, 1) geo-mean    88.721 ms | default    88.721 ms | x1.00 | 46 candidates, 907 s
+bmm[naive]             best (64, 64, 32, 4, 2) geo-mean    13.946 ms | default    13.946 ms | x1.00 | 100 candidates, 118 s
+softmax[naive]         best (1024, 4) geo-mean    13.215 ms | default    13.215 ms | x1.00 | 20 candidates, 19 s
+bmm[rabe_staats]       best (128, 64, 64, 4, 3) geo-mean    36.218 ms | default    40.099 ms | x1.11 | 100 candidates, 251 s
+rs_elem[rabe_staats]   best (16, 2) geo-mean    36.167 ms | default    36.203 ms | x1.00 | 12 candidates, 18 s
+wrote /home/ubuntu/bench/configs/tuning/nvidia-a100-sxm4-40gb-40gb.json
+=== [28 min] 4 correctness with tuned configs
+............................................................             [100%]
+60 passed in 23.74s
+dtype bf16, N 1024, heads 128, d 128
+method               mask         max_abs       rmse  verdict
+naive                noncausal     0.0082    0.00030  ok
+naive                causal        0.0239    0.00056  ok
+rabe_staats          noncausal     0.0076    0.00021  ok
+rabe_staats          causal        0.0124    0.00040  ok
+performer            noncausal     3.6564    0.28905  approximate
+performer            causal        4.4063    0.33802  approximate
+linformer            noncausal     8.2927    0.54810  approximate
+sdpa_flash           noncausal     0.0012    0.00011  ok
+sdpa_flash           causal        0.0083    0.00025  ok
+sdpa_efficient       noncausal     0.0012    0.00011  ok
+sdpa_efficient       causal        0.0083    0.00025  ok
+sdpa_math            noncausal     0.0010    0.00009  ok
+sdpa_math            causal        0.0078    0.00020  ok
+flash_attn           noncausal     0.0012    0.00011  ok
+flash_attn           causal        0.0083    0.00025  ok
+flash_attn_v1        noncausal          -          -  UNAVAILABLE (ImportError)
+flash_attn_v1        causal             -          -  UNAVAILABLE (ImportError)
+tutorial_fa2         noncausal          -          -  UNAVAILABLE (NotImplementedError)
+tutorial_fa2         causal             -          -  UNAVAILABLE (NotImplementedError)
+triton_naive         noncausal     0.0061    0.00022  ok
+triton_naive         causal        0.0159    0.00044  ok
+triton_rabe_staats   noncausal     0.0012    0.00012  ok
+triton_rabe_staats   causal        0.0083    0.00025  ok
+triton_fa1           noncausal     0.0012    0.00011  ok
+triton_fa1           causal        0.0083    0.00025  ok
+triton_fa2           noncausal     0.0011    0.00011  ok
+triton_fa2           causal        0.0083    0.00024  ok
+triton_fa3           noncausal     0.0011    0.00011  ok
+triton_fa3           causal        0.0083    0.00024  ok
+triton_fa4           noncausal     0.0019    0.00012  ok
+triton_fa4           causal        0.0083    0.00026  ok
+dtype fp16, N 1024, heads 128, d 128
+method               mask         max_abs       rmse  verdict
+tutorial_fa2         noncausal     0.0001    0.00001  ok
+tutorial_fa2         causal        0.0011    0.00003  ok
+triton_fa2           noncausal     0.0001    0.00001  ok
+triton_fa2           causal        0.0011    0.00003  ok
+flash_attn           noncausal     0.0001    0.00001  ok
+flash_attn           causal        0.0011    0.00003  ok
+=== [29 min] 5a RQ2 BF16 sweep
+GPU: NVIDIA A100-SXM4-40GB 40GB (cc 8.0), torch 2.8.0+cu128, writing to results_rq2/nvidia-a100-sxm4-40gb-40gb
+ok   triton_naive   noncausal forward          N=1024    median     1.436 ms
+ok   triton_naive   noncausal forward          N=2048    median     4.639 ms
+ok   triton_naive   noncausal forward          N=4096    median    18.402 ms
+ok   triton_naive   noncausal forward          N=8192    median    92.990 ms
+OOM  triton_naive noncausal forward N=16384; skipping larger N
+ok   triton_rabe_staats noncausal forward          N=1024    median     1.869 ms
+ok   triton_rabe_staats noncausal forward          N=2048    median     6.021 ms
+ok   triton_rabe_staats noncausal forward          N=4096    median    22.317 ms
+ok   triton_rabe_staats noncausal forward          N=8192    median    83.825 ms
+ok   triton_rabe_staats noncausal forward          N=16384   median   338.322 ms
+ok   triton_fa1     noncausal forward          N=1024    median     1.909 ms
+ok   triton_fa1     noncausal forward          N=2048    median     6.838 ms
+ok   triton_fa1     noncausal forward          N=4096    median    26.333 ms
+ok   triton_fa1     noncausal forward          N=8192    median   102.700 ms
+ok   triton_fa1     noncausal forward          N=16384   median   408.693 ms
+ok   triton_fa2     noncausal forward          N=1024    median     0.597 ms
+ok   triton_fa2     noncausal forward          N=2048    median     1.926 ms
+ok   triton_fa2     noncausal forward          N=4096    median     6.953 ms
+ok   triton_fa2     noncausal forward          N=8192    median    26.897 ms
+ok   triton_fa2     noncausal forward          N=16384   median   106.754 ms
+ok   flash_attn     noncausal forward          N=1024    median     0.446 ms
+ok   flash_attn     noncausal forward          N=2048    median     1.338 ms
+ok   flash_attn     noncausal forward          N=4096    median     4.959 ms
+ok   flash_attn     noncausal forward          N=8192    median    20.126 ms
+ok   flash_attn     noncausal forward          N=16384   median    80.695 ms
+ok   triton_naive   causal    forward          N=1024    median     1.321 ms
+ok   triton_naive   causal    forward          N=2048    median     4.769 ms
+ok   triton_naive   causal    forward          N=4096    median    18.364 ms
+ok   triton_naive   causal    forward          N=8192    median    93.200 ms
+OOM  triton_naive causal forward N=16384; skipping larger N
+ok   triton_rabe_staats causal    forward          N=1024    median     1.874 ms
+ok   triton_rabe_staats causal    forward          N=2048    median     5.918 ms
+ok   triton_rabe_staats causal    forward          N=4096    median    22.309 ms
+ok   triton_rabe_staats causal    forward          N=8192    median    63.273 ms
+ok   triton_rabe_staats causal    forward          N=16384   median   212.795 ms
+ok   triton_fa1     causal    forward          N=1024    median     1.192 ms
+ok   triton_fa1     causal    forward          N=2048    median     3.839 ms
+ok   triton_fa1     causal    forward          N=4096    median    14.004 ms
+ok   triton_fa1     causal    forward          N=8192    median    53.186 ms
+ok   triton_fa1     causal    forward          N=16384   median   208.722 ms
+ok   triton_fa2     causal    forward          N=1024    median     0.438 ms
+ok   triton_fa2     causal    forward          N=2048    median     1.162 ms
+ok   triton_fa2     causal    forward          N=4096    median     3.797 ms
+ok   triton_fa2     causal    forward          N=8192    median    14.015 ms
+ok   triton_fa2     causal    forward          N=16384   median    54.202 ms
+ok   flash_attn     causal    forward          N=1024    median     0.347 ms
+ok   flash_attn     causal    forward          N=2048    median     0.857 ms
+ok   flash_attn     causal    forward          N=4096    median     2.784 ms
+ok   flash_attn     causal    forward          N=8192    median    10.667 ms
+ok   flash_attn     causal    forward          N=16384   median    41.435 ms
+ok   triton_naive   noncausal forward_backward N=1024    median     3.424 ms
+ok   triton_naive   noncausal forward_backward N=2048    median    12.527 ms
+ok   triton_naive   noncausal forward_backward N=4096    median    52.490 ms
+OOM  triton_naive noncausal forward_backward N=8192; skipping larger N
+ok   triton_rabe_staats noncausal forward_backward N=1024    median     5.442 ms
+ok   triton_rabe_staats noncausal forward_backward N=2048    median    19.176 ms
+ok   triton_rabe_staats noncausal forward_backward N=4096    median    70.357 ms
+ok   triton_rabe_staats noncausal forward_backward N=8192    median   273.305 ms
+ok   triton_rabe_staats noncausal forward_backward N=16384   median  1097.427 ms
+ok   triton_fa1     noncausal forward_backward N=1024    median     6.512 ms
+ok   triton_fa1     noncausal forward_backward N=2048    median    24.349 ms
+ok   triton_fa1     noncausal forward_backward N=4096    median    94.655 ms
+ok   triton_fa1     noncausal forward_backward N=8192    median   375.336 ms
+ok   triton_fa1     noncausal forward_backward N=16384   median  1499.977 ms
+ok   triton_fa2     noncausal forward_backward N=1024    median     8.371 ms
+ok   triton_fa2     noncausal forward_backward N=2048    median    30.566 ms
+ok   triton_fa2     noncausal forward_backward N=4096    median   117.062 ms
+ok   triton_fa2     noncausal forward_backward N=8192    median   459.011 ms
+ok   triton_fa2     noncausal forward_backward N=16384   median  1819.395 ms
+ok   flash_attn     noncausal forward_backward N=1024    median     1.640 ms
+ok   flash_attn     noncausal forward_backward N=2048    median     5.226 ms
+ok   flash_attn     noncausal forward_backward N=4096    median    19.951 ms
+ok   flash_attn     noncausal forward_backward N=8192    median    77.627 ms
+ok   flash_attn     noncausal forward_backward N=16384   median   307.515 ms
+ok   triton_naive   causal    forward_backward N=1024    median     3.447 ms
+ok   triton_naive   causal    forward_backward N=2048    median    12.673 ms
+ok   triton_naive   causal    forward_backward N=4096    median    52.419 ms
+OOM  triton_naive causal forward_backward N=8192; skipping larger N
+ok   triton_rabe_staats causal    forward_backward N=1024    median     5.452 ms
+ok   triton_rabe_staats causal    forward_backward N=2048    median    19.169 ms
+ok   triton_rabe_staats causal    forward_backward N=4096    median    70.228 ms
+ok   triton_rabe_staats causal    forward_backward N=8192    median   206.040 ms
+ok   triton_rabe_staats causal    forward_backward N=16384   median   688.927 ms
+ok   triton_fa1     causal    forward_backward N=1024    median     3.808 ms
+ok   triton_fa1     causal    forward_backward N=2048    median    13.393 ms
+ok   triton_fa1     causal    forward_backward N=4096    median    50.192 ms
+ok   triton_fa1     causal    forward_backward N=8192    median   195.244 ms
+ok   triton_fa1     causal    forward_backward N=16384   median   773.458 ms
+ok   triton_fa2     causal    forward_backward N=1024    median     4.965 ms
+ok   triton_fa2     causal    forward_backward N=2048    median    16.692 ms
+ok   triton_fa2     causal    forward_backward N=4096    median    61.366 ms
+ok   triton_fa2     causal    forward_backward N=8192    median   234.664 ms
+ok   triton_fa2     causal    forward_backward N=16384   median   918.576 ms
+ok   flash_attn     causal    forward_backward N=1024    median     1.153 ms
+ok   flash_attn     causal    forward_backward N=2048    median     3.278 ms
+ok   flash_attn     causal    forward_backward N=4096    median    11.101 ms
+ok   flash_attn     causal    forward_backward N=8192    median    40.869 ms
+ok   flash_attn     causal    forward_backward N=16384   median   158.522 ms
+=== [32 min] 5c RQ2 FP16 sweep vs official Triton tutorial
+GPU: NVIDIA A100-SXM4-40GB 40GB (cc 8.0), torch 2.8.0+cu128, writing to results_rq2/nvidia-a100-sxm4-40gb-40gb
+ok   tutorial_fa2   noncausal forward          N=1024    median     0.642 ms
+ok   tutorial_fa2   noncausal forward          N=2048    median     1.873 ms
+ok   tutorial_fa2   noncausal forward          N=4096    median     6.899 ms
+ok   tutorial_fa2   noncausal forward          N=8192    median    26.994 ms
+ok   tutorial_fa2   noncausal forward          N=16384   median   106.755 ms
+ok   triton_fa2     noncausal forward          N=1024    median     0.607 ms
+ok   triton_fa2     noncausal forward          N=2048    median     1.915 ms
+ok   triton_fa2     noncausal forward          N=4096    median     7.047 ms
+ok   triton_fa2     noncausal forward          N=8192    median    27.465 ms
+ok   triton_fa2     noncausal forward          N=16384   median   108.766 ms
+ok   flash_attn     noncausal forward          N=1024    median     0.442 ms
+ok   flash_attn     noncausal forward          N=2048    median     1.340 ms
+ok   flash_attn     noncausal forward          N=4096    median     5.062 ms
+ok   flash_attn     noncausal forward          N=8192    median    20.866 ms
+ok   flash_attn     noncausal forward          N=16384   median    82.621 ms
+ok   tutorial_fa2   causal    forward          N=1024    median     0.492 ms
+ok   tutorial_fa2   causal    forward          N=2048    median     1.193 ms
+ok   tutorial_fa2   causal    forward          N=4096    median     3.815 ms
+ok   tutorial_fa2   causal    forward          N=8192    median    14.141 ms
+ok   tutorial_fa2   causal    forward          N=16384   median    54.731 ms
+ok   triton_fa2     causal    forward          N=1024    median     0.443 ms
+ok   triton_fa2     causal    forward          N=2048    median     1.162 ms
+ok   triton_fa2     causal    forward          N=4096    median     3.804 ms
+ok   triton_fa2     causal    forward          N=8192    median    14.148 ms
+ok   triton_fa2     causal    forward          N=16384   median    55.358 ms
+ok   flash_attn     causal    forward          N=1024    median     0.346 ms
+ok   flash_attn     causal    forward          N=2048    median     0.861 ms
+ok   flash_attn     causal    forward          N=4096    median     2.792 ms
+ok   flash_attn     causal    forward          N=8192    median    10.898 ms
+ok   flash_attn     causal    forward          N=16384   median    42.439 ms
+FAIL tutorial_fa2 noncausal forward_backward N=1024: NotImplementedError('Triton tutorial backward is causal-only')
+FAIL tutorial_fa2 noncausal forward_backward N=2048: NotImplementedError('Triton tutorial backward is causal-only')
+FAIL tutorial_fa2 noncausal forward_backward N=4096: NotImplementedError('Triton tutorial backward is causal-only')
+FAIL tutorial_fa2 noncausal forward_backward N=8192: NotImplementedError('Triton tutorial backward is causal-only')
+FAIL tutorial_fa2 noncausal forward_backward N=16384: NotImplementedError('Triton tutorial backward is causal-only')
+ok   triton_fa2     noncausal forward_backward N=1024    median     8.237 ms
+ok   triton_fa2     noncausal forward_backward N=2048    median    30.574 ms
+ok   triton_fa2     noncausal forward_backward N=4096    median   117.081 ms
+ok   triton_fa2     noncausal forward_backward N=8192    median   458.844 ms
+ok   triton_fa2     noncausal forward_backward N=16384   median  1821.133 ms
+ok   flash_attn     noncausal forward_backward N=1024    median     1.629 ms
+ok   flash_attn     noncausal forward_backward N=2048    median     5.322 ms
+ok   flash_attn     noncausal forward_backward N=4096    median    20.284 ms
+ok   flash_attn     noncausal forward_backward N=8192    median    78.989 ms
+ok   flash_attn     noncausal forward_backward N=16384   median   311.776 ms
+ok   tutorial_fa2   causal    forward_backward N=1024    median    43.844 ms
+ok   tutorial_fa2   causal    forward_backward N=2048    median   162.613 ms
+ok   tutorial_fa2   causal    forward_backward N=4096    median   628.240 ms
+ok   tutorial_fa2   causal    forward_backward N=8192    median  2471.594 ms
+ok   tutorial_fa2   causal    forward_backward N=16384   median  9788.149 ms
+ok   triton_fa2     causal    forward_backward N=1024    median     4.942 ms
+ok   triton_fa2     causal    forward_backward N=2048    median    16.717 ms
+ok   triton_fa2     causal    forward_backward N=4096    median    61.307 ms
+ok   triton_fa2     causal    forward_backward N=8192    median   234.495 ms
+ok   triton_fa2     causal    forward_backward N=16384   median   919.332 ms
+ok   flash_attn     causal    forward_backward N=1024    median     1.156 ms
+ok   flash_attn     causal    forward_backward N=2048    median     3.271 ms
+ok   flash_attn     causal    forward_backward N=4096    median    11.231 ms
+ok   flash_attn     causal    forward_backward N=8192    median    41.302 ms
+ok   flash_attn     causal    forward_backward N=16384   median   160.737 ms
+=== [36 min] 5b RQ2 official FA1 (separate venv)
+dtype bf16, N 1024, heads 128, d 128
+method               mask         max_abs       rmse  verdict
+flash_attn_v1        noncausal     0.0015    0.00012  ok
+flash_attn_v1        causal        0.0083    0.00025  ok
+GPU: NVIDIA A100-SXM4-40GB 40GB (cc 8.0), torch 2.8.0+cu128, writing to results_rq2_fa1venv/nvidia-a100-sxm4-40gb-40gb
+ok   flash_attn_v1  noncausal forward          N=1024    median     1.214 ms
+ok   flash_attn_v1  noncausal forward          N=2048    median     4.807 ms
+ok   flash_attn_v1  noncausal forward          N=4096    median    18.068 ms
+ok   flash_attn_v1  noncausal forward          N=8192    median    68.632 ms
+ok   flash_attn_v1  noncausal forward          N=16384   median   271.912 ms
+ok   flash_attn_v1  causal    forward          N=1024    median     0.679 ms
+ok   flash_attn_v1  causal    forward          N=2048    median     2.458 ms
+ok   flash_attn_v1  causal    forward          N=4096    median     9.507 ms
+ok   flash_attn_v1  causal    forward          N=8192    median    35.230 ms
+ok   flash_attn_v1  causal    forward          N=16384   median   138.104 ms
+FAIL flash_attn_v1 noncausal forward_backward N=1024: RuntimeError('Expected out.is_contiguous() to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)')
+FAIL flash_attn_v1 noncausal forward_backward N=2048: RuntimeError('Expected out.is_contiguous() to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)')
+FAIL flash_attn_v1 noncausal forward_backward N=4096: RuntimeError('Expected out.is_contiguous() to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)')
+FAIL flash_attn_v1 noncausal forward_backward N=8192: RuntimeError('Expected out.is_contiguous() to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)')
+FAIL flash_attn_v1 noncausal forward_backward N=16384: RuntimeError('Expected out.is_contiguous() to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)')
+FAIL flash_attn_v1 causal forward_backward N=1024: RuntimeError('Expected out.is_contiguous() to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)')
+FAIL flash_attn_v1 causal forward_backward N=2048: RuntimeError('Expected out.is_contiguous() to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)')
+FAIL flash_attn_v1 causal forward_backward N=4096: RuntimeError('Expected out.is_contiguous() to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)')
+FAIL flash_attn_v1 causal forward_backward N=8192: RuntimeError('Expected out.is_contiguous() to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)')
+FAIL flash_attn_v1 causal forward_backward N=16384: RuntimeError('Expected out.is_contiguous() to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)')
+=== [36 min] P primary study: B=1, H=8, d=128, BF16, N=512..65536, both masks and passes, 10 repeats
+GPU: NVIDIA A100-SXM4-40GB 40GB (cc 8.0), torch 2.8.0+cu128, writing to results_primary/nvidia-a100-sxm4-40gb-40gb
+ok   naive          noncausal forward          N=512     median     0.150 ms
+ok   naive          noncausal forward          N=1024    median     0.175 ms
+ok   naive          noncausal forward          N=2048    median     0.545 ms
+ok   naive          noncausal forward          N=4096    median     2.090 ms
+ok   naive          noncausal forward          N=8192    median     8.617 ms
+ok   naive          noncausal forward          N=16384   median    20.810 ms
+ok   naive          noncausal forward          N=32768   median    85.368 ms
+OOM  naive noncausal forward N=65536; skipping larger N
+ok   rabe_staats    noncausal forward          N=512     median     0.572 ms
+ok   rabe_staats    noncausal forward          N=1024    median     0.721 ms
+ok   rabe_staats    noncausal forward          N=2048    median     2.285 ms
+ok   rabe_staats    noncausal forward          N=4096    median     8.150 ms
+ok   rabe_staats    noncausal forward          N=8192    median    32.014 ms
+ok   rabe_staats    noncausal forward          N=16384   median   127.177 ms
+ok   rabe_staats    noncausal forward          N=32768   median   507.892 ms
+ok   rabe_staats    noncausal forward          N=65536   median  2030.019 ms
+ok   performer      noncausal forward          N=512     median     0.693 ms
+ok   performer      noncausal forward          N=1024    median     0.992 ms
+ok   performer      noncausal forward          N=2048    median     1.931 ms
+ok   performer      noncausal forward          N=4096    median     3.525 ms
+ok   performer      noncausal forward          N=8192    median     6.786 ms
+ok   performer      noncausal forward          N=16384   median    13.342 ms
+ok   performer      noncausal forward          N=32768   median    26.299 ms
+ok   performer      noncausal forward          N=65536   median    52.326 ms
+ok   linformer      noncausal forward          N=512     median     0.253 ms
+ok   linformer      noncausal forward          N=1024    median     0.248 ms
+ok   linformer      noncausal forward          N=2048    median     0.245 ms
+ok   linformer      noncausal forward          N=4096    median     0.262 ms
+ok   linformer      noncausal forward          N=8192    median     0.413 ms
+ok   linformer      noncausal forward          N=16384   median     0.700 ms
+ok   linformer      noncausal forward          N=32768   median     1.286 ms
+ok   linformer      noncausal forward          N=65536   median     2.713 ms
+ok   sdpa_flash     noncausal forward          N=512     median     0.104 ms
+ok   sdpa_flash     noncausal forward          N=1024    median     0.112 ms
+ok   sdpa_flash     noncausal forward          N=2048    median     0.204 ms
+ok   sdpa_flash     noncausal forward          N=4096    median     0.495 ms
+ok   sdpa_flash     noncausal forward          N=8192    median     1.450 ms
+ok   sdpa_flash     noncausal forward          N=16384   median     5.472 ms
+ok   sdpa_flash     noncausal forward          N=32768   median    21.569 ms
+ok   sdpa_flash     noncausal forward          N=65536   median    86.683 ms
+ok   sdpa_efficient noncausal forward          N=512     median     0.090 ms
+ok   sdpa_efficient noncausal forward          N=1024    median     0.132 ms
+ok   sdpa_efficient noncausal forward          N=2048    median     0.286 ms
+ok   sdpa_efficient noncausal forward          N=4096    median     0.766 ms
+ok   sdpa_efficient noncausal forward          N=8192    median     2.693 ms
+ok   sdpa_efficient noncausal forward          N=16384   median     9.929 ms
+ok   sdpa_efficient noncausal forward          N=32768   median    39.532 ms
+ok   sdpa_efficient noncausal forward          N=65536   median   156.730 ms
+ok   sdpa_math      noncausal forward          N=512     median     0.333 ms
+ok   sdpa_math      noncausal forward          N=1024    median     0.655 ms
+ok   sdpa_math      noncausal forward          N=2048    median     2.124 ms
+ok   sdpa_math      noncausal forward          N=4096    median     7.209 ms
+ok   sdpa_math      noncausal forward          N=8192    median    27.366 ms
+ok   sdpa_math      noncausal forward          N=16384   median   107.477 ms
+OOM  sdpa_math noncausal forward N=32768; skipping larger N
+ok   flash_attn     noncausal forward          N=512     median     0.179 ms
+ok   flash_attn     noncausal forward          N=1024    median     0.170 ms
+ok   flash_attn     noncausal forward          N=2048    median     0.237 ms
+ok   flash_attn     noncausal forward          N=4096    median     0.498 ms
+ok   flash_attn     noncausal forward          N=8192    median     1.389 ms
+ok   flash_attn     noncausal forward          N=16384   median     5.159 ms
+ok   flash_attn     noncausal forward          N=32768   median    20.131 ms
+ok   flash_attn     noncausal forward          N=65536   median    80.607 ms
+ok   naive          causal    forward          N=512     median     0.233 ms
+ok   naive          causal    forward          N=1024    median     0.255 ms
+ok   naive          causal    forward          N=2048    median     0.800 ms
+ok   naive          causal    forward          N=4096    median     3.052 ms
+ok   naive          causal    forward          N=8192    median    12.177 ms
+ok   naive          causal    forward          N=16384   median    40.199 ms
+OOM  naive causal forward N=32768; skipping larger N
+ok   rabe_staats    causal    forward          N=512     median     0.623 ms
+ok   rabe_staats    causal    forward          N=1024    median     0.846 ms
+ok   rabe_staats    causal    forward          N=2048    median     2.779 ms
+ok   rabe_staats    causal    forward          N=4096    median    10.043 ms
+ok   rabe_staats    causal    forward          N=8192    median    29.794 ms
+ok   rabe_staats    causal    forward          N=16384   median    96.798 ms
+ok   rabe_staats    causal    forward          N=32768   median   347.626 ms
+ok   rabe_staats    causal    forward          N=65536   median  1309.142 ms
+ok   performer      causal    forward          N=512     median     1.913 ms
+ok   performer      causal    forward          N=1024    median     3.457 ms
+ok   performer      causal    forward          N=2048    median     6.856 ms
+ok   performer      causal    forward          N=4096    median    13.499 ms
+ok   performer      causal    forward          N=8192    median    26.895 ms
+ok   performer      causal    forward          N=16384   median    53.614 ms
+ok   performer      causal    forward          N=32768   median   107.020 ms
+ok   performer      causal    forward          N=65536   median   213.842 ms
+skip linformer: no causal mode
+ok   sdpa_flash     causal    forward          N=512     median     0.103 ms
+ok   sdpa_flash     causal    forward          N=1024    median     0.105 ms
+ok   sdpa_flash     causal    forward          N=2048    median     0.180 ms
+ok   sdpa_flash     causal    forward          N=4096    median     0.350 ms
+ok   sdpa_flash     causal    forward          N=8192    median     0.954 ms
+ok   sdpa_flash     causal    forward          N=16384   median     3.044 ms
+ok   sdpa_flash     causal    forward          N=32768   median    11.485 ms
+ok   sdpa_flash     causal    forward          N=65536   median    44.558 ms
+ok   sdpa_efficient causal    forward          N=512     median     0.089 ms
+ok   sdpa_efficient causal    forward          N=1024    median     0.121 ms
+ok   sdpa_efficient causal    forward          N=2048    median     0.210 ms
+ok   sdpa_efficient causal    forward          N=4096    median     0.529 ms
+ok   sdpa_efficient causal    forward          N=8192    median     1.582 ms
+ok   sdpa_efficient causal    forward          N=16384   median     5.467 ms
+ok   sdpa_efficient causal    forward          N=32768   median    20.141 ms
+ok   sdpa_efficient causal    forward          N=65536   median    79.849 ms
+ok   sdpa_math      causal    forward          N=512     median     0.396 ms
+ok   sdpa_math      causal    forward          N=1024    median     0.763 ms
+ok   sdpa_math      causal    forward          N=2048    median     2.475 ms
+ok   sdpa_math      causal    forward          N=4096    median     8.626 ms/home/ubuntu/bench-venv/lib/python3.12/site-packages/torch/autograd/graph.py:829: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:179.)
+ok   sdpa_math      causal    forward          N=8192    median    33.164 ms
+ok   sdpa_math      causal    forward          N=16384   median   127.869 ms
+OOM  sdpa_math causal forward N=32768; skipping larger N
+ok   flash_attn     causal    forward          N=512     median     0.166 ms
+ok   flash_attn     causal    forward          N=1024    median     0.167 ms
+ok   flash_attn     causal    forward          N=2048    median     0.215 ms
+ok   flash_attn     causal    forward          N=4096    median     0.392 ms
+ok   flash_attn     causal    forward          N=8192    median     0.964 ms
+ok   flash_attn     causal    forward          N=16384   median     3.022 ms
+ok   flash_attn     causal    forward          N=32768   median    11.011 ms
+ok   flash_attn     causal    forward          N=65536   median    43.310 ms
+ok   naive          noncausal forward_backward N=512     median     0.555 ms
+ok   naive          noncausal forward_backward N=1024    median     0.556 ms
+ok   naive          noncausal forward_backward N=2048    median     1.255 ms
+ok   naive          noncausal forward_backward N=4096    median     4.492 ms
+ok   naive          noncausal forward_backward N=8192    median    17.300 ms
+ok   naive          noncausal forward_backward N=16384   median    60.249 ms
+OOM  naive noncausal forward_backward N=32768; skipping larger N
+ok   rabe_staats    noncausal forward_backward N=512     median     4.221 ms
+ok   rabe_staats    noncausal forward_backward N=1024    median     4.262 ms
+ok   rabe_staats    noncausal forward_backward N=2048    median     9.440 ms
+ok   rabe_staats    noncausal forward_backward N=4096    median    31.085 ms
+ok   rabe_staats    noncausal forward_backward N=8192    median   122.355 ms
+ok   rabe_staats    noncausal forward_backward N=16384   median   506.822 ms
+ok   rabe_staats    noncausal forward_backward N=32768   median  2142.050 ms
+ok   rabe_staats    noncausal forward_backward N=65536   median  9552.145 ms
+ok   performer      noncausal forward_backward N=512     median     1.780 ms
+ok   performer      noncausal forward_backward N=1024    median     2.317 ms
+ok   performer      noncausal forward_backward N=2048    median     4.360 ms
+ok   performer      noncausal forward_backward N=4096    median     8.156 ms
+ok   performer      noncausal forward_backward N=8192    median    15.811 ms
+ok   performer      noncausal forward_backward N=16384   median    31.314 ms
+ok   performer      noncausal forward_backward N=32768   median    63.232 ms
+ok   performer      noncausal forward_backward N=65536   median   130.476 ms
+ok   linformer      noncausal forward_backward N=512     median     0.765 ms
+ok   linformer      noncausal forward_backward N=1024    median     0.750 ms
+ok   linformer      noncausal forward_backward N=2048    median     0.752 ms
+ok   linformer      noncausal forward_backward N=4096    median     0.753 ms
+ok   linformer      noncausal forward_backward N=8192    median     0.901 ms
+ok   linformer      noncausal forward_backward N=16384   median     1.617 ms
+ok   linformer      noncausal forward_backward N=32768   median     3.035 ms
+ok   linformer      noncausal forward_backward N=65536   median     6.295 ms
+ok   sdpa_flash     noncausal forward_backward N=512     median     0.346 ms
+ok   sdpa_flash     noncausal forward_backward N=1024    median     0.349 ms
+ok   sdpa_flash     noncausal forward_backward N=2048    median     0.643 ms
+ok   sdpa_flash     noncausal forward_backward N=4096    median     1.717 ms
+ok   sdpa_flash     noncausal forward_backward N=8192    median     5.351 ms
+ok   sdpa_flash     noncausal forward_backward N=16384   median    20.891 ms
+ok   sdpa_flash     noncausal forward_backward N=32768   median    80.038 ms
+ok   sdpa_flash     noncausal forward_backward N=65536   median   319.394 ms
+ok   sdpa_efficient noncausal forward_backward N=512     median     0.329 ms
+ok   sdpa_efficient noncausal forward_backward N=1024    median     0.449 ms
+ok   sdpa_efficient noncausal forward_backward N=2048    median     1.299 ms
+ok   sdpa_efficient noncausal forward_backward N=4096    median     3.727 ms
+ok   sdpa_efficient noncausal forward_backward N=8192    median    12.487 ms
+ok   sdpa_efficient noncausal forward_backward N=16384   median    48.336 ms
+ok   sdpa_efficient noncausal forward_backward N=32768   median   188.122 ms
+ok   sdpa_efficient noncausal forward_backward N=65536   median   745.469 ms
+ok   sdpa_math      noncausal forward_backward N=512     median     0.836 ms
+ok   sdpa_math      noncausal forward_backward N=1024    median     1.619 ms
+ok   sdpa_math      noncausal forward_backward N=2048    median     5.615 ms
+ok   sdpa_math      noncausal forward_backward N=4096    median    18.459 ms
+ok   sdpa_math      noncausal forward_backward N=8192    median    67.317 ms
+ok   sdpa_math      noncausal forward_backward N=16384   median   271.593 ms
+OOM  sdpa_math noncausal forward_backward N=32768; skipping larger N
+ok   flash_attn     noncausal forward_backward N=512     median     0.539 ms
+ok   flash_attn     noncausal forward_backward N=1024    median     0.559 ms
+ok   flash_attn     noncausal forward_backward N=2048    median     0.746 ms
+ok   flash_attn     noncausal forward_backward N=4096    median     1.657 ms
+ok   flash_attn     noncausal forward_backward N=8192    median     5.087 ms
+ok   flash_attn     noncausal forward_backward N=16384   median    20.119 ms
+ok   flash_attn     noncausal forward_backward N=32768   median    76.869 ms
+ok   flash_attn     noncausal forward_backward N=65536   median   305.476 ms
+ok   naive          causal    forward_backward N=512     median     0.711 ms
+ok   naive          causal    forward_backward N=1024    median     0.700 ms
+ok   naive          causal    forward_backward N=2048    median     1.833 ms
+ok   naive          causal    forward_backward N=4096    median     6.818 ms
+ok   naive          causal    forward_backward N=8192    median    26.444 ms
+ok   naive          causal    forward_backward N=16384   median    96.322 ms
+OOM  naive causal forward_backward N=32768; skipping larger N
+ok   rabe_staats    causal    forward_backward N=512     median     4.460 ms
+ok   rabe_staats    causal    forward_backward N=1024    median     4.398 ms
+ok   rabe_staats    causal    forward_backward N=2048    median    11.083 ms
+ok   rabe_staats    causal    forward_backward N=4096    median    37.979 ms
+ok   rabe_staats    causal    forward_backward N=8192    median   112.510 ms
+ok   rabe_staats    causal    forward_backward N=16384   median   386.263 ms
+ok   rabe_staats    causal    forward_backward N=32768   median  1455.563 ms
+ok   rabe_staats    causal    forward_backward N=65536   median  6011.053 ms
+ok   performer      causal    forward_backward N=512     median     6.154 ms
+ok   performer      causal    forward_backward N=1024    median    10.817 ms
+ok   performer      causal    forward_backward N=2048    median    25.023 ms
+ok   performer      causal    forward_backward N=4096    median    69.673 ms
+ok   performer      causal    forward_backward N=8192    median   221.868 ms
+ok   performer      causal    forward_backward N=16384   median   765.384 ms
+ok   performer      causal    forward_backward N=32768   median  2818.855 ms
+ok   performer      causal    forward_backward N=65536   median 10790.070 ms
+skip linformer: no causal mode
+ok   sdpa_flash     causal    forward_backward N=512     median     0.330 ms
+ok   sdpa_flash     causal    forward_backward N=1024    median     0.335 ms
+ok   sdpa_flash     causal    forward_backward N=2048    median     0.459 ms
+ok   sdpa_flash     causal    forward_backward N=4096    median     1.157 ms
+ok   sdpa_flash     causal    forward_backward N=8192    median     3.287 ms
+ok   sdpa_flash     causal    forward_backward N=16384   median    10.858 ms
+ok   sdpa_flash     causal    forward_backward N=32768   median    40.954 ms
+ok   sdpa_flash     causal    forward_backward N=65536   median   163.028 ms
+ok   sdpa_efficient causal    forward_backward N=512     median     0.340 ms
+ok   sdpa_efficient causal    forward_backward N=1024    median     0.453 ms
+ok   sdpa_efficient causal    forward_backward N=2048    median     0.817 ms
+ok   sdpa_efficient causal    forward_backward N=4096    median     2.365 ms
+ok   sdpa_efficient causal    forward_backward N=8192    median     7.475 ms
+ok   sdpa_efficient causal    forward_backward N=16384   median    26.320 ms
+ok   sdpa_efficient causal    forward_backward N=32768   median    98.304 ms
+ok   sdpa_efficient causal    forward_backward N=65536   median   385.153 ms
+ok   sdpa_math      causal    forward_backward N=512     median     0.880 ms
+ok   sdpa_math      causal    forward_backward N=1024    median     1.710 ms
+ok   sdpa_math      causal    forward_backward N=2048    median     5.950 ms
+ok   sdpa_math      causal    forward_backward N=4096    median    19.866 ms
+ok   sdpa_math      causal    forward_backward N=8192    median    73.112 ms
+ok   sdpa_math      causal    forward_backward N=16384   median   292.352 ms
+OOM  sdpa_math causal forward_backward N=32768; skipping larger N
+ok   flash_attn     causal    forward_backward N=512     median     0.485 ms
+ok   flash_attn     causal    forward_backward N=1024    median     0.489 ms
+ok   flash_attn     causal    forward_backward N=2048    median     0.540 ms
+ok   flash_attn     causal    forward_backward N=4096    median     1.123 ms
+ok   flash_attn     causal    forward_backward N=8192    median     3.144 ms
+ok   flash_attn     causal    forward_backward N=16384   median    10.455 ms
+ok   flash_attn     causal    forward_backward N=32768   median    39.943 ms
+ok   flash_attn     causal    forward_backward N=65536   median   157.400 ms
+=== [47 min] analysis on the primary CSV
+Analyzed 2250 measured runs; wrote outputs to results_primary/nvidia-a100-sxm4-40gb-40gb/analysis
+=== [47 min] bundle
+-rw-rw-r-- 1 ubuntu ubuntu 632927 Nov 15 03:35 /home/ubuntu/rq2-results.tar.gz
+=== [47 min] ALL DONE

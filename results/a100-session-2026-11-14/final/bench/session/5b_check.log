@@ -1,0 +1,4 @@
+dtype bf16, N 1024, heads 128, d 128
+method               mask         max_abs       rmse  verdict
+flash_attn_v1        noncausal     0.0015    0.00012  ok
+flash_attn_v1        causal        0.0083    0.00025  ok

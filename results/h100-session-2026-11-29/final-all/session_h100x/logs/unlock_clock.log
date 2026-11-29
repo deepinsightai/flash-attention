@@ -1,0 +1,4 @@
+$ bash -c 'sudo nvidia-smi -rgc && nvidia-smi --query-gpu=clocks.sm,clocks.max.sm --format=csv'
+All done.
+clocks.current.sm [MHz], clocks.max.sm [MHz]
+345 MHz, 1755 MHz

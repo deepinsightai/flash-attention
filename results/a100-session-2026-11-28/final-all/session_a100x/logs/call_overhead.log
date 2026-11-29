@@ -1,0 +1,32 @@
+$ /home/ubuntu/bench-venv/bin/python -u -m scripts.call_overhead --out /home/ubuntu/session_a100x/overhead
+ok sdpa_flash      N=256    eager     51.6 us  graph     18.2 us
+ok sdpa_flash      N=512    eager     52.7 us  graph     33.3 us
+ok sdpa_flash      N=1024   eager     69.5 us  graph     66.9 us
+ok sdpa_flash      N=2048   eager    146.9 us  graph    145.7 us
+ok sdpa_flash      N=4096   eager    439.4 us  graph    438.2 us
+ok flash_attn      N=256    eager    116.0 us  graph     13.6 us
+ok flash_attn      N=512    eager    113.7 us  graph     25.2 us
+ok flash_attn      N=1024   eager    113.3 us  graph     50.4 us
+ok flash_attn      N=2048   eager    138.1 us  graph    135.9 us
+ok flash_attn      N=4096   eager    406.1 us  graph    407.3 us
+ok sdpa_efficient  N=256    eager     40.8 us  graph     14.5 us
+ok sdpa_efficient  N=512    eager     41.2 us  graph     25.4 us
+ok sdpa_efficient  N=1024   eager     79.2 us  graph     78.1 us
+ok sdpa_efficient  N=2048   eager    230.6 us  graph    229.6 us
+ok sdpa_efficient  N=4096   eager    710.5 us  graph    709.0 us
+ok sdpa_cudnn      N=256    eager     58.7 us  graph      9.6 us
+ok sdpa_cudnn      N=512    eager     59.8 us  graph     14.9 us
+ok sdpa_cudnn      N=1024   eager     58.7 us  graph     53.7 us
+ok sdpa_cudnn      N=2048   eager    152.8 us  graph    117.2 us
+ok sdpa_cudnn      N=4096   eager    391.4 us  graph    389.3 us
+ok triton_fa2      N=256    eager     86.6 us  graph     17.4 us
+ok triton_fa2      N=512    eager     87.6 us  graph     29.7 us
+ok triton_fa2      N=1024   eager     87.8 us  graph     54.3 us
+ok triton_fa2      N=2048   eager    171.5 us  graph    169.3 us
+ok triton_fa2      N=4096   eager    517.7 us  graph    514.7 us
+ok naive           N=256    eager     84.3 us  graph     20.4 us
+ok naive           N=512    eager     87.1 us  graph     35.9 us
+ok naive           N=1024   eager    101.3 us  graph     96.6 us
+ok naive           N=2048   eager    434.3 us  graph    429.9 us
+ok naive           N=4096   eager   1730.9 us  graph   1727.2 us
+wrote /home/ubuntu/session_a100x/overhead/nvidia-a100-sxm4-40gb-40gb/overhead.csv

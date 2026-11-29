@@ -1,0 +1,55 @@
+== triton_naive fwd N=4096 causal   bytes, ns
+TOTAL triton_naive fwd N=4096  read_MB 566.0  write_MB 525.3  gpu_time_us 2562.1
+  n=  2  read  295876864.0  write  266432768.0  time    1527232.0  _bmm_kernel
+  n=  1  read  270082816.0  write  258867712.0  time    1034880.0  _softmax_fwd_kernel
+== triton_rabe_staats fwd N=4096 causal   bytes, ns
+TOTAL triton_rabe_staats fwd N=4096  read_MB 932.7  write_MB 702.5  gpu_time_us 3422.4
+  n=  8  read  352932352.0  write  492103424.0  time    2182912.0  _bmm_kernel
+  n=  4  read  536957696.0  write  210440192.0  time    1140864.0  _summary_kernel
+  n=  4  read   17075200.0  write        256.0  time      26656.0  _merge_kernel
+  n=  4  read   17068032.0  write          0.0  time      37312.0  _finalize_kernel
+  n=  4  read    8479232.0  write          0.0  time      25344.0  void at::elementwise_kernel<128, 4, void at::gpu
+  n=  4  read     181248.0  write          0.0  time       9280.0  void at::elementwise_kernel<128, 2, void at::gpu
+== triton_fa1 fwd N=4096 causal   bytes, ns
+TOTAL triton_fa1 fwd N=4096  read_MB 60.5  write_MB 314.8  gpu_time_us 9126.3
+  n=  1  read   43308032.0  write  304031744.0  time    9074528.0  _fa1_fwd_kernel
+  n=  1  read   16782080.0  write          0.0  time      19936.0  void at::vectorized_elementwise_kernel<4, at::bf
+  n=  3  read      13568.0  write   10736896.0  time      27936.0  void at::vectorized_elementwise_kernel<4, at::Fi
+  n=  1  read     267520.0  write          0.0  time       1984.0  void at::vectorized_elementwise_kernel<4, at::CU
+  n=  1  read     147712.0  write          0.0  time       1920.0  void at::vectorized_elementwise_kernel<4, at::lo
+== triton_fa2 fwd N=4096 causal   bytes, ns
+TOTAL triton_fa2 fwd N=4096  read_MB 25.4  write_MB 5.8  gpu_time_us 554.2
+  n=  1  read   25395968.0  write    5820928.0  time     554240.0  _fa2_fwd_kernel
+== triton_fa3 fwd N=4096 causal   bytes, ns
+TOTAL triton_fa3 fwd N=4096  read_MB 25.2  write_MB 10.2  gpu_time_us 644.5
+  n=  1  read   25221120.0  write   10225408.0  time     644512.0  _fa3_fwd_kernel
+== triton_fa4 fwd N=4096 causal   bytes, ns
+TOTAL triton_fa4 fwd N=4096  read_MB 25.2  write_MB 1.2  gpu_time_us 577.3
+  n=  1  read   25203200.0  write    1166336.0  time     577280.0  _fa4_fwd_kernel
+== triton_naive bwd N=4096 causal   bytes, ns
+TOTAL triton_naive bwd N=4096  read_MB 2019.0  write_MB 1124.0  gpu_time_us 7031.8
+  n=  6  read 1145643776.0  write  541089280.0  time    3812832.0  _bmm_kernel
+  n=  1  read  554189824.0  write  324222976.0  time    2121376.0  _softmax_bwd_kernel
+  n=  1  read  268786944.0  write  258686464.0  time    1037344.0  _softmax_fwd_kernel
+  n=  3  read   50378752.0  write          0.0  time      60256.0  void at::vectorized_elementwise_kernel<4, at::CU
+== triton_rabe_staats bwd N=4096 causal   bytes, ns
+TOTAL triton_rabe_staats bwd N=4096  read_MB 3218.0  write_MB 2262.0  gpu_time_us 11199.8
+  n= 28  read 1443970816.0  write 1538682112.0  time    6977696.0  _bmm_kernel
+  n=  4  read 1075479552.0  write  514243584.0  time    2797344.0  _bwd_elem_kernel
+  n=  4  read  537795584.0  write  209017344.0  time    1145120.0  _summary_kernel
+  n=  3  read   50371840.0  write          0.0  time      59936.0  void at::vectorized_elementwise_kernel<4, at::bf
+  n=  3  read   50351616.0  write          0.0  time      60128.0  void at::vectorized_elementwise_kernel<4, at::CU
+  n=  4  read   17058304.0  write          0.0  time      36032.0  _finalize_kernel
+  n=  4  read   17051648.0  write          0.0  time      26080.0  _merge_kernel
+  n=  1  read   16831488.0  write          0.0  time      20352.0  _delta_kernel
+  n=  4  read    8478976.0  write          0.0  time      24992.0  void at::elementwise_kernel<128, 4, void at::gpu
+  n= 12  read     545280.0  write          0.0  time      26752.0  void at::elementwise_kernel<128, 2, void at::gpu
+  n=  3  read      26112.0  write     102912.0  time      25408.0  void at::vectorized_elementwise_kernel<4, at::Fi
+== triton_fa2 bwd N=4096 causal   bytes, ns
+TOTAL triton_fa2 bwd N=4096  read_MB 162.0  write_MB 45.3  gpu_time_us 3233.4
+  n=  1  read   52602368.0  write   27971840.0  time    2532320.0  _fa2_bwd_kernel
+  n=  3  read   50357248.0  write          0.0  time      59968.0  void at::vectorized_elementwise_kernel<4, at::CU
+  n=  1  read   25392896.0  write    2029568.0  time     566400.0  _fa2_fwd_kernel
+  n=  1  read   16794112.0  write          0.0  time      20448.0  _delta_kernel
+  n=  1  read   16782080.0  write          0.0  time      20000.0  void at::vectorized_elementwise_kernel<4, at::bf
+  n=  1  read      33536.0  write   15286272.0  time      34272.0  void at::vectorized_elementwise_kernel<4, at::Fi

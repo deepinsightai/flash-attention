@@ -1,0 +1,95 @@
+ok   triton_naive_N2048_noncausal_fwd
+ok   triton_rabe_staats_N2048_noncausal_fwd
+ok   triton_fa1_N2048_noncausal_fwd
+ok   triton_fa2_N2048_noncausal_fwd
+ok   flash_attn_N2048_noncausal_fwd
+ok   flash_attn_v1_N2048_noncausal_fwd
+ok   triton_naive_N2048_noncausal_fwd_bwd
+ok   triton_rabe_staats_N2048_noncausal_fwd_bwd
+ok   triton_fa1_N2048_noncausal_fwd_bwd
+ok   triton_fa2_N2048_noncausal_fwd_bwd
+ok   flash_attn_N2048_noncausal_fwd_bwd
+ok   flash_attn_v1_N2048_noncausal_fwd_bwd
+ok   triton_naive_N2048_causal_fwd
+ok   triton_rabe_staats_N2048_causal_fwd
+ok   triton_fa1_N2048_causal_fwd
+ok   triton_fa2_N2048_causal_fwd
+ok   flash_attn_N2048_causal_fwd
+ok   flash_attn_v1_N2048_causal_fwd
+ok   triton_naive_N2048_causal_fwd_bwd
+ok   triton_rabe_staats_N2048_causal_fwd_bwd
+ok   triton_fa1_N2048_causal_fwd_bwd
+ok   triton_fa2_N2048_causal_fwd_bwd
+ok   flash_attn_N2048_causal_fwd_bwd
+ok   flash_attn_v1_N2048_causal_fwd_bwd
+ok   triton_naive_N8192_noncausal_fwd
+ok   triton_rabe_staats_N8192_noncausal_fwd
+ok   triton_fa1_N8192_noncausal_fwd
+ok   triton_fa2_N8192_noncausal_fwd
+ok   flash_attn_N8192_noncausal_fwd
+ok   flash_attn_v1_N8192_noncausal_fwd
+FAIL triton_naive_N8192_noncausal_fwd_bwd: Traceback (most recent call last):
+ok   triton_rabe_staats_N8192_noncausal_fwd_bwd
+ok   triton_fa1_N8192_noncausal_fwd_bwd
+ok   triton_fa2_N8192_noncausal_fwd_bwd
+ok   flash_attn_N8192_noncausal_fwd_bwd
+ok   flash_attn_v1_N8192_noncausal_fwd_bwd
+ok   triton_naive_N8192_causal_fwd
+ok   triton_rabe_staats_N8192_causal_fwd
+ok   triton_fa1_N8192_causal_fwd
+ok   triton_fa2_N8192_causal_fwd
+ok   flash_attn_N8192_causal_fwd
+ok   flash_attn_v1_N8192_causal_fwd
+FAIL triton_naive_N8192_causal_fwd_bwd: Traceback (most recent call last):
+ok   triton_rabe_staats_N8192_causal_fwd_bwd
+ok   triton_fa1_N8192_causal_fwd_bwd
+ok   triton_fa2_N8192_causal_fwd_bwd
+ok   flash_attn_N8192_causal_fwd_bwd
+ok   flash_attn_v1_N8192_causal_fwd_bwd
+method                    N mask      pass     kernels     HBM MB   time ms   BW %
+flash_attn             2048 causal    fwd            1      353.3     0.959   23.7
+flash_attn             2048 causal    fwd_bwd        4     1490.1     3.887   24.7
+flash_attn             2048 noncausal fwd            1      290.1     1.583   11.8
+flash_attn             2048 noncausal fwd_bwd        4     1449.9     6.386   14.6
+flash_attn             8192 causal    fwd            1     1969.3    12.907    9.8
+flash_attn             8192 causal    fwd_bwd        4     6679.2    50.434    8.5
+flash_attn             8192 noncausal fwd            1     1274.7    24.443    3.4
+flash_attn             8192 noncausal fwd_bwd        4     6751.8    94.990    4.6
+flash_attn_v1          2048 causal    fwd            1     3005.5     2.546   75.9
+flash_attn_v1          2048 causal    fwd_bwd        8     7266.6     8.568   54.5
+flash_attn_v1          2048 noncausal fwd            1     5766.7     4.602   80.6
+flash_attn_v1          2048 noncausal fwd_bwd        8    13085.4    15.503   54.3
+flash_attn_v1          8192 causal    fwd            1    45044.8    36.621   79.1
+flash_attn_v1          8192 causal    fwd_bwd        8   101402.4   121.706   53.6
+flash_attn_v1          8192 noncausal fwd            1    88105.2    70.547   80.3
+flash_attn_v1          8192 noncausal fwd_bwd        8   195478.4   236.922   53.1
+triton_fa1             2048 causal    fwd            7     3168.2     4.430   46.0
+triton_fa1             2048 causal    fwd_bwd       11    10355.3    14.748   45.2
+triton_fa1             2048 noncausal fwd            7     5865.2     8.339   45.2
+triton_fa1             2048 noncausal fwd_bwd       11    19589.2    27.792   45.3
+triton_fa1             8192 causal    fwd            7    45648.3    63.840   46.0
+triton_fa1             8192 causal    fwd_bwd       11   152959.5   219.862   44.7
+triton_fa1             8192 noncausal fwd            7    88839.7   129.287   44.2
+triton_fa1             8192 noncausal fwd_bwd       11   299356.0   433.954   44.4
+triton_fa2             2048 causal    fwd            1      285.4     1.368   13.4
+triton_fa2             2048 causal    fwd_bwd        4     1228.5     5.912   13.4
+triton_fa2             2048 noncausal fwd            1      262.9     1.995    8.5
+triton_fa2             2048 noncausal fwd_bwd        4     1224.7     9.748    8.1
+triton_fa2             8192 causal    fwd            1     1185.6    18.682    4.1
+triton_fa2             8192 causal    fwd_bwd        4     5047.0    81.881    4.0
+triton_fa2             8192 noncausal fwd            1     1077.3    30.915    2.2
+triton_fa2             8192 noncausal fwd_bwd        4     5057.5   149.415    2.2
+triton_naive           2048 causal    fwd            3     4552.4     4.814   60.8
+triton_naive           2048 causal    fwd_bwd        8    13003.1    11.846   70.6
+triton_naive           2048 noncausal fwd            3     4552.0     4.512   64.9
+triton_naive           2048 noncausal fwd_bwd        8    12994.8    11.545   72.4
+triton_naive           8192 causal    fwd            3    70167.4    75.313   59.9
+triton_naive           8192 noncausal fwd            3    70472.3    70.185   64.6
+triton_rabe_staats     2048 causal    fwd           14     7592.9     6.259   78.0
+triton_rabe_staats     2048 causal    fwd_bwd       37    25426.2    20.009   81.7
+triton_rabe_staats     2048 noncausal fwd           14     7592.8     6.243   78.2
+triton_rabe_staats     2048 noncausal fwd_bwd       37    25454.5    20.002   81.8
+triton_rabe_staats     8192 causal    fwd           72    87623.8    69.886   80.6
+triton_rabe_staats     8192 causal    fwd_bwd      167   285988.0   226.212   81.3
+triton_rabe_staats     8192 noncausal fwd           88   116519.3    92.560   80.9
+triton_rabe_staats     8192 noncausal fwd_bwd      207   379363.3   299.897   81.3

@@ -1,0 +1,17 @@
+
+=== [preflight] start, elapsed 0 min, ~6 min est: FA3 and every comparison arm must run before timing
+=== [preflight] ok in 3.5 min (estimate 6)
+
+=== [lineage_S1] start, elapsed 3 min, ~16.1 min est: RQ5: FA2 against FA3 on the same Hopper GPU, same shape and harness as the A100 study
+=== [lineage_S1] ok in 11.6 min (estimate 16.1)
+
+=== [lineage_S2] start, elapsed 15 min, ~5.8 min est: RQ5: d = 64, the shape used in the FA3 paper
+=== [lineage_S2] ok in 1.4 min (estimate 5.8)
+
+=== [lineage_triton] start, elapsed 16 min, ~34.5 min est: RQ5: separates hardware from algorithm (Triton FA1/FA2 on the same Hopper GPU)
+=== [lineage_triton] ok in 22.9 min (estimate 34.5)
+
+=== [accuracy] start, elapsed 39 min, ~3.4 min est: FA3 numerical error against FP64
+=== [accuracy] ok in 0.1 min (estimate 3.4)
+
+manifest: /home/ubuntu/session_h100/manifest.json (38 files hashed). Download the session folder, verify the hashes, and only then decide about the instance.

@@ -1,0 +1,3 @@
+version,kind,BM,BN,warps,stages,error
+1,bwd,128,128,4,2,"triton.runtime.errors.OutOfResources: out of resource: shared memory, Required: 230400, Hardware limit: 166912. Reducing block sizes or `num_stages` may help."
+1,bwd,128,128,4,1,"triton.runtime.errors.OutOfResources: out of resource: shared memory, Required: 229376, Hardware limit: 166912. Reducing block sizes or `num_stages` may help."

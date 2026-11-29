@@ -1,0 +1,7 @@
+==PROF== Connected to process 34387 (/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12)
+==PROF== Profiling "flash_fwd_kernel" - 0: 0%....50%....100% - 9 passes
+==PROF== Profiling "flash_bwd_dot_do_o_kernel" - 1: 0%....50%....100% - 9 passes
+==PROF== Profiling "flash_bwd_dq_dk_dv_loop_seqk_..." - 2: 0%....50%....100% - 9 passes
+==PROF== Profiling "flash_bwd_convert_dq_kernel" - 3: 0%....50%....100% - 9 passes
+==PROF== Disconnected from process 34387
+==PROF== Report: /home/ubuntu/bench/results_ncu/reports/flash_attn_N8192_noncausal_fwd_bwd.ncu-rep

@@ -1,0 +1,7 @@
+method,gpu,precision,mask,pass_type,N,batch_size,head_dim,heads,input_scale,timestamp_utc
+triton_naive,NVIDIA A100-SXM4-40GB 40GB,BF16,noncausal,forward,65536,1,128,8,1.0,2026-11-29T06:37:44Z
+triton_naive,NVIDIA A100-SXM4-40GB 40GB,BF16,causal,forward,65536,1,128,8,1.0,2026-11-29T06:39:21Z
+triton_naive,NVIDIA A100-SXM4-40GB 40GB,BF16,noncausal,backward,32768,1,128,8,1.0,2026-11-29T06:40:09Z
+triton_naive,NVIDIA A100-SXM4-40GB 40GB,BF16,causal,backward,32768,1,128,8,1.0,2026-11-29T06:45:20Z
+triton_naive,NVIDIA A100-SXM4-40GB 40GB,BF16,noncausal,forward_backward,32768,1,128,8,1.0,2026-11-29T06:47:59Z
+triton_naive,NVIDIA A100-SXM4-40GB 40GB,BF16,causal,forward_backward,32768,1,128,8,1.0,2026-11-29T06:53:09Z

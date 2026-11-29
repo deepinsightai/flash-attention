@@ -1,0 +1,4 @@
+==PROF== Connected to process 55815 (/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12)
+==PROF== Profiling "flash_bwd_dot_do_o_kernel": 0%....50%....100% - 49 passes
+==PROF== Disconnected from process 55815
+==PROF== Report: /home/ubuntu/bench/closeout/bwd/flash_attn_bwd_N8192.ncu-rep

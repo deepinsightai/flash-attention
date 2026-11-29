@@ -1,0 +1,60 @@
+{
+  "session": "hopperx",
+  "started_utc": "2026-11-29T09:30:51Z",
+  "quick": false,
+  "budget_min": 120.0,
+  "stages": {
+    "lock_clock": {
+      "status": "ok",
+      "minutes": 0.0,
+      "est_min": 1.1
+    },
+    "gradient_check": {
+      "status": "ok",
+      "minutes": 0.5,
+      "est_min": 3.4
+    },
+    "lineage_S1_locked": {
+      "status": "ok",
+      "minutes": 13.6,
+      "est_min": 16.1
+    },
+    "lineage_S2_locked": {
+      "status": "ok",
+      "minutes": 2.1,
+      "est_min": 3.4
+    },
+    "lineage_triton_locked": {
+      "status": "ok",
+      "minutes": 4.6,
+      "est_min": 10.3
+    },
+    "nsight_h100": {
+      "status": "ok",
+      "minutes": 20.9,
+      "est_min": 34.5
+    },
+    "unlock_clock": {
+      "status": "ok",
+      "minutes": 0.0,
+      "est_min": 1.1
+    }
+  },
+  "git_commit": "0673d0d+working-tree-hopper-20261129-0119",
+  "total_minutes": 41.7,
+  "sha256": {
+    "done/gradient_check": "c95fd5878acdcc10b6a4d331bffd525358f5de1955128bba1dd1305a4dab2bd8",
+    "done/lineage_S1_locked": "8713a9b6b4d9ef174927eee41b73c1bfb125c99000318b396946cb9a6499c9dd",
+    "done/lineage_S2_locked": "e0356139aba369dea578a8809daa0087718f04257bb3ab01a6e0ccab744c09ba",
+    "done/lineage_triton_locked": "289b36122a8edf59f768708129824154043d160447c945a8be32b4899f03e0ff",
+    "done/lock_clock": "474d7fc59a40ab329da658634565a697c496703c765fbdb7789ce8c43cbd5e1a",
+    "done/nsight_h100": "75be6f4784f837b18a54b57ec6e2449f754d81552658014eed949c826f1826ca",
+    "done/unlock_clock": "75be6f4784f837b18a54b57ec6e2449f754d81552658014eed949c826f1826ca",
+    "gradcheck/nvidia-h100-pcie-80gb/gradcheck.csv": "b169e7b2e9e26f30fc73c47b3a1d663c96db5189fb42f1fbabf1c31fa2d100b5",
+    "lineage_S1_locked/nvidia-h100-pcie-80gb/oom.csv": "f8934cffda61a72b6b95cd525a0ec93b0fbdb083e6f8a7838b6e41db385a6e3f",
+    "lineage_S1_locked/nvidia-h100-pcie-80gb/runs.csv": "11b28592b139e278c4a40d963cb0e1ff9d1446d3faa79e05ac054fee5c0aa412",
+    "lineage_S2_locked/nvidia-h100-pcie-80gb/runs.csv": "4a9fa48e82fcd048c419ec8abad93d41430412fbc56bef0e4b7f0d8b872fd6aa",
+    "lineage_triton_locked/nvidia-h100-pcie-80gb/oom.csv": "8aa40c7c1634fa2e138e62ac9ee0ac6e134611f1a7e38c3b927994c9cc709d79",
+    "lineage_triton_locked/nvidia-h100-pcie-80gb/runs.csv": "d9b539c89b1eb269e09eaace25c6ceb2befb3b32d6061c168f09ede86270fed5"
+  }
+}

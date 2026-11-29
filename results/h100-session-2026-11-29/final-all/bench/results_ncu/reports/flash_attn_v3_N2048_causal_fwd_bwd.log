@@ -1,0 +1,8 @@
+==PROF== Connected to process 30022 (/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12)
+==PROF== Profiling "vectorized_elementwise_kernel" - 0: 0%....50%....100% - 9 passes
+==PROF== Profiling "device_kernel" - 1: 0%....50%....100% - 9 passes
+==PROF== Profiling "device_kernel" - 2: 0%....50%....100% - 9 passes
+==PROF== Profiling "device_kernel" - 3: 0%....50%....100% - 9 passes
+==PROF== Profiling "device_kernel" - 4: 0%....50%....100% - 9 passes
+==PROF== Disconnected from process 30022
+==PROF== Report: /home/ubuntu/bench/results_ncu/reports/flash_attn_v3_N2048_causal_fwd_bwd.ncu-rep

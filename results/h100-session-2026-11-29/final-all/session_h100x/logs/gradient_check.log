@@ -1,0 +1,7 @@
+$ /home/ubuntu/bench-venv/bin/python -u -m scripts.gradient_check --out /home/ubuntu/session_h100x/gradcheck
+/home/ubuntu/bench-venv/lib/python3.12/site-packages/torch/autograd/graph.py:829: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:179.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+done d=64
+done d=128
+wrote /home/ubuntu/session_h100x/gradcheck/nvidia-h100-pcie-80gb/gradcheck.csv (162 rows)
+all exact methods within tolerance (forward <= 4x the bf16 floor, gradients <= 0.05 relative error)

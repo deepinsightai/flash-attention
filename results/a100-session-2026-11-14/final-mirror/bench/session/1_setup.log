@@ -1,0 +1,195 @@
+
+=== [0s] GPU
+NVIDIA A100-SXM4-40GB, 40960 MiB, 8.0, 570.148.08
+
+=== [0s] uv and Python 3.12 venv at /home/ubuntu/bench-venv
+downloading uv 0.13.8 x86_64-unknown-linux-gnu
+installing to /home/ubuntu/.local/bin
+  uv
+  uvx
+everything's installed!
+Downloading cpython-3.12.16-linux-x86_64-gnu (download) (33.1MiB)
+ Downloaded cpython-3.12.16-linux-x86_64-gnu (download)
+Using CPython 3.12.16
+Creating virtual environment at: /home/ubuntu/bench-venv
+Activate with: source /home/ubuntu/bench-venv/bin/activate
+
+=== [1s] PyTorch 2.8.0
+Using Python 3.12.16 environment at: /home/ubuntu/bench-venv
+Resolved 25 packages in 430ms
+Downloading setuptools (1.2MiB)
+Downloading torch (847.9MiB)
+Downloading nvidia-cufile-cu12 (1.1MiB)
+Downloading sympy (6.0MiB)
+Downloading nvidia-cusolver-cu12 (255.1MiB)
+ Downloaded setuptools
+Downloading triton (148.4MiB)
+Downloading nvidia-nvjitlink-cu12 (37.4MiB)
+Downloading networkx (2.0MiB)
+Downloading nvidia-cublas-cu12 (566.8MiB)
+Downloading nvidia-cuda-nvrtc-cu12 (84.0MiB)
+Downloading nvidia-cusparse-cu12 (274.9MiB)
+Downloading nvidia-cusparselt-cu12 (273.9MiB)
+Downloading nvidia-curand-cu12 (60.7MiB)
+Downloading nvidia-cufft-cu12 (184.2MiB)
+Downloading nvidia-cuda-cupti-cu12 (9.8MiB)
+Downloading nvidia-cudnn-cu12 (674.0MiB)
+Downloading nvidia-nccl-cu12 (307.4MiB)
+ Downloaded networkx
+ Downloaded nvidia-cufile-cu12
+ Downloaded sympy
+ Downloaded nvidia-cuda-cupti-cu12
+ Downloaded triton
+ Downloaded nvidia-nvjitlink-cu12
+ Downloaded nvidia-curand-cu12
+ Downloaded nvidia-cuda-nvrtc-cu12
+ Downloaded torch
+ Downloaded nvidia-cusolver-cu12
+ Downloaded nvidia-cufft-cu12
+ Downloaded nvidia-cusparse-cu12
+ Downloaded nvidia-cusparselt-cu12
+ Downloaded nvidia-cublas-cu12
+ Downloaded nvidia-nccl-cu12
+ Downloaded nvidia-cudnn-cu12
+Prepared 25 packages in 21.78s
+Installed 25 packages in 241ms
+ + filelock==4.2.4
+ + fsspec==2026.9.0
+ + jinja2==3.1.6
+ + markupsafe==3.0.3
+ + mpmath==1.3.0
+ + networkx==3.7
+ + nvidia-cublas-cu12==12.8.4.1
+ + nvidia-cuda-cupti-cu12==12.8.90
+ + nvidia-cuda-nvrtc-cu12==12.8.93
+ + nvidia-cuda-runtime-cu12==12.8.90
+ + nvidia-cudnn-cu12==9.10.2.21
+ + nvidia-cufft-cu12==11.3.3.83
+ + nvidia-cufile-cu12==1.13.1.3
+ + nvidia-curand-cu12==10.3.9.90
+ + nvidia-cusolver-cu12==11.7.3.90
+ + nvidia-cusparse-cu12==12.5.8.93
+ + nvidia-cusparselt-cu12==0.7.1
+ + nvidia-nccl-cu12==2.27.3
+ + nvidia-nvjitlink-cu12==12.8.93
+ + nvidia-nvtx-cu12==12.8.90
+ + setuptools==78.1.0
+ + sympy==1.14.0
+ + torch==2.8.0+cu128
+ + triton==3.4.0
+ + typing-extensions==4.16.0
+Using Python 3.12.16 environment at: /home/ubuntu/bench-venv
+Resolved 46 packages in 439ms
+Downloading pip (1.9MiB)
+Downloading pillow (6.8MiB)
+Downloading pandas (11.5MiB)
+Downloading matplotlib (9.4MiB)
+Downloading numpy (16.0MiB)
+Downloading fonttools (5.2MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading pygments (1.2MiB)
+ Downloaded pygments
+ Downloaded kiwisolver
+ Downloaded pip
+ Downloaded fonttools
+ Downloaded pillow
+ Downloaded matplotlib
+ Downloaded pandas
+ Downloaded numpy
+Prepared 21 packages in 483ms
+Installed 21 packages in 40ms
+ + contourpy==1.4.0
+ + cycler==0.12.1
+ + einops==0.8.2
+ + fonttools==4.68.0
+ + iniconfig==2.3.1
+ + kiwisolver==1.5.1
+ + matplotlib==3.11.2
+ + ninja==1.13.2
+ + numpy==2.5.4
+ + packaging==26.3
+ + pandas==3.1.1
+ + pillow==13.0.0
+ + pip==26.3
+ + pluggy==1.7.0
+ + psutil==7.2.2
+ + pygments==2.21.0
+ + pyparsing==3.3.3
+ + pytest==9.2.0
+ + python-dateutil==4.0.0
+ + tzdata==2026.6
+ + wheel==0.48.0
+
+=== [25s] flash-attn 2.8.3.post2
+wheel: https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3.post2/flash_attn-2.8.3.post2+cu12torch2.8cxx11abiTRUE-cp312-cp312-linux_x86_64.whl
+Using Python 3.12.16 environment at: /home/ubuntu/bench-venv
+Resolved 27 packages in 2.86s
+Downloading flash-attn (244.4MiB)
+ Downloaded flash-attn
+Prepared 1 package in 2.91s
+Installed 1 package in 7ms
+ + flash-attn==2.8.3.post2+cu12torch2.8cxx11abitrue (from https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3.post2/flash_attn-2.8.3.post2+cu12torch2.8cxx11abiTRUE-cp312-cp312-linux_x86_64.whl)
+
+=== [35s] environment record
+gpu: NVIDIA A100-SXM4-40GB 40GB
+gpu_mem_gb: 39.49
+compute_capability: 8.0
+sm_count: 108
+torch_version: 2.8.0+cu128
+cuda_version: 12.8
+triton_version: 3.4.0
+driver_version: 570.148.08
+git_commit: 0f72783+working-tree-20261114-1935
+flash_attn_version: 2.8.3.post2
+
+=== [39s] tests (harness, validation, analysis)
+........................................................................ [ 96%]
+...                                                                      [100%]
+=============================== warnings summary ===============================
+tests/test_bench.py::test_sweep_writes_analysis_compatible_csv_and_resumes
+  /home/ubuntu/bench-venv/lib/python3.12/site-packages/torch/autograd/graph.py:829: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:179.)
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+75 passed, 1 warning in 86.78s (0:01:26)
+
+=== [127s] tests (baselines)
+..................................................s........              [100%]
+58 passed, 1 skipped in 6.00s
+
+=== [134s] cross-check vs FP64 reference
+dtype bf16, N 1024, heads 8, d 128
+method               mask         max_abs       rmse  verdict
+naive                noncausal     0.0062    0.00030  ok
+naive                causal        0.0174    0.00056  ok
+rabe_staats          noncausal     0.0034    0.00021  ok
+rabe_staats          causal        0.0096    0.00040  ok
+performer            noncausal     3.7456    0.29892  approximate
+performer            causal        3.5328    0.35255  approximate
+linformer            noncausal     6.6124    0.54909  approximate
+sdpa_flash           noncausal     0.0010    0.00011  ok
+sdpa_flash           causal        0.0081    0.00025  ok
+sdpa_efficient       noncausal     0.0011    0.00011  ok
+sdpa_efficient       causal        0.0081    0.00025  ok
+sdpa_math            noncausal     0.0010    0.00008  ok
+sdpa_math            causal        0.0076    0.00020  ok
+flash_attn           noncausal     0.0010    0.00011  ok
+flash_attn           causal        0.0081    0.00025  ok
+flash_attn_v1        noncausal          -          -  UNAVAILABLE (ImportError)
+flash_attn_v1        causal             -          -  UNAVAILABLE (ImportError)
+tutorial_fa2         noncausal          -          -  UNAVAILABLE (NotImplementedError)
+tutorial_fa2         causal             -          -  UNAVAILABLE (NotImplementedError)
+triton_naive         noncausal     0.0037    0.00022  ok
+triton_naive         causal        0.0137    0.00044  ok
+triton_rabe_staats   noncausal     0.0010    0.00012  ok
+triton_rabe_staats   causal        0.0081    0.00025  ok
+triton_fa1           noncausal     0.0010    0.00011  ok
+triton_fa1           causal        0.0081    0.00025  ok
+triton_fa2           noncausal     0.0010    0.00011  ok
+triton_fa2           causal        0.0081    0.00024  ok
+triton_fa3           noncausal     0.0010    0.00011  ok
+triton_fa3           causal        0.0081    0.00024  ok
+triton_fa4           noncausal     0.0013    0.00012  ok
+triton_fa4           causal        0.0081    0.00026  ok
+
+=== [146s] done. Activate with: source /home/ubuntu/bench-venv/bin/activate

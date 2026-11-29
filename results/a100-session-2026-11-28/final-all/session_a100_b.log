@@ -1,0 +1,8 @@
+[preflight] already done, skipping
+[rq1_S1] already done, skipping
+[accuracy] already done, skipping
+[rq3_scale_pareto] already done, skipping
+[rq2_triton] already done, skipping
+[rq1_S2] already done, skipping
+
+=== [rq1_S3] start, elapsed 0 min, ~34.5 min est: RQ1/RQ4: occupancy (256 head-batches fill the GPU even at small N)

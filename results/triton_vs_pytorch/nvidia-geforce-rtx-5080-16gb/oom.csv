@@ -1,0 +1,17 @@
+method,gpu,precision,mask,pass_type,N,batch_size,head_dim,heads,timestamp_utc
+naive,NVIDIA GeForce RTX 5080 16GB,BF16,noncausal,forward,16384,4,64,8,2026-11-14T23:57:25Z
+triton_naive,NVIDIA GeForce RTX 5080 16GB,BF16,noncausal,forward,16384,4,64,8,2026-11-14T23:57:36Z
+naive,NVIDIA GeForce RTX 5080 16GB,BF16,causal,forward,16384,4,64,8,2026-11-14T23:58:57Z
+triton_naive,NVIDIA GeForce RTX 5080 16GB,BF16,causal,forward,16384,4,64,8,2026-11-14T23:59:07Z
+naive,NVIDIA GeForce RTX 5080 16GB,BF16,noncausal,forward_backward,16384,4,64,8,2026-11-15T00:00:47Z
+triton_naive,NVIDIA GeForce RTX 5080 16GB,BF16,noncausal,forward_backward,16384,4,64,8,2026-11-15T00:01:06Z
+naive,NVIDIA GeForce RTX 5080 16GB,BF16,causal,forward_backward,16384,4,64,8,2026-11-15T00:06:18Z
+triton_naive,NVIDIA GeForce RTX 5080 16GB,BF16,causal,forward_backward,16384,4,64,8,2026-11-15T00:06:37Z
+naive,NVIDIA GeForce RTX 5080 16GB,BF16,noncausal,forward,16384,4,64,8,2026-11-15T00:14:54Z
+triton_naive,NVIDIA GeForce RTX 5080 16GB,BF16,noncausal,forward,16384,4,64,8,2026-11-15T00:15:03Z
+naive,NVIDIA GeForce RTX 5080 16GB,BF16,causal,forward,16384,4,64,8,2026-11-15T00:15:11Z
+triton_naive,NVIDIA GeForce RTX 5080 16GB,BF16,causal,forward,16384,4,64,8,2026-11-15T00:15:19Z
+naive,NVIDIA GeForce RTX 5080 16GB,BF16,noncausal,forward_backward,16384,4,64,8,2026-11-15T00:15:27Z
+triton_naive,NVIDIA GeForce RTX 5080 16GB,BF16,noncausal,forward_backward,16384,4,64,8,2026-11-15T00:15:34Z
+naive,NVIDIA GeForce RTX 5080 16GB,BF16,causal,forward_backward,16384,4,64,8,2026-11-15T00:15:42Z
+triton_naive,NVIDIA GeForce RTX 5080 16GB,BF16,causal,forward_backward,16384,4,64,8,2026-11-15T00:15:51Z

@@ -1,0 +1,24 @@
+$ /home/ubuntu/bench-venv/bin/python -u -m scripts.accuracy_sweep --heads 8 --n 512 1024 2048 4096 --out /home/ubuntu/session_a100x/accuracy_v2
+done normal_1 N=512
+done normal_1 N=1024
+done normal_1 N=2048
+done normal_1 N=4096
+done normal_0.5 N=512
+done normal_0.5 N=1024
+done normal_0.5 N=2048
+done normal_0.5 N=4096
+done lowrank_16 N=512
+done lowrank_16 N=1024
+done lowrank_16 N=2048
+done lowrank_16 N=4096
+done smooth N=512
+done smooth N=1024
+done smooth N=2048
+done smooth N=4096
+done gpt2_layer0 N=512
+done gpt2_layer0 N=1024
+done gpt2_layer5 N=512
+done gpt2_layer5 N=1024
+done gpt2_layer11 N=512
+done gpt2_layer11 N=1024
+wrote /home/ubuntu/session_a100x/accuracy_v2/nvidia-a100-sxm4-40gb-40gb/accuracy.csv (704 rows)

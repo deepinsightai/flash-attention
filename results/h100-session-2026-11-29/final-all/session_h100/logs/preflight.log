@@ -1,0 +1,19 @@
+$ /home/ubuntu/bench-venv/bin/python -u -m scripts.preflight --out /home/ubuntu/session_h100/preflight --session hopper
+
+PREFLIGHT RESULT
+  ok   naive                (REQUIRED)
+  ok   rabe_staats          (optional)
+  ok   sdpa_math            (optional)
+  ok   sdpa_efficient       (REQUIRED)
+  ok   sdpa_flash           (REQUIRED)
+  ok   sdpa_cudnn           (optional)
+  ok   flash_attn           (REQUIRED)
+  ok   performer            (optional)
+  ok   linformer            (optional)
+  ok   triton_naive         (optional)
+  ok   triton_rabe_staats   (optional)
+  ok   triton_fa1           (REQUIRED)
+  ok   triton_fa2           (REQUIRED)
+  ok   flash_attn_v3        (REQUIRED)
+
+All required methods run. Optional failures are recorded; their rows will be marked as failures in the data.

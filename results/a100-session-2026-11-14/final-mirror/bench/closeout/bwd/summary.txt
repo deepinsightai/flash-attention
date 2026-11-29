@@ -1,0 +1,47 @@
+== triton_fa2 (_fa2_bwd)
+ _fa2_bwd_kernel (128, 128, 1)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.0
+ Memory Throughput % 73.05
+ DRAM Throughput % 2.73
+ Duration ms 38.58
+ Compute (SM) Throughput % 47.45
+ Memory Throughput Gbyte/s 42.48
+ Block Size 128
+ Grid Size 16384
+ Registers Per Thread register/thread 255
+ Theoretical Occupancy % 12.50
+ Achieved Occupancy % 12.47
+ _fa2_bwd_dq_kernel (64, 128, 1)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.0
+ Memory Throughput % 56.73
+ DRAM Throughput % 4.35
+ Duration ms 24.13
+ Compute (SM) Throughput % 57.36
+ Memory Throughput Gbyte/s 67.58
+ Block Size 128
+ Grid Size 8192
+ Registers Per Thread register/thread 255
+ Theoretical Occupancy % 12.50
+ Achieved Occupancy % 12.43
+== triton_fa1 (_fa1_bwd_kernel)
+ _fa1_bwd_kernel (128, 1, 1)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.0
+ Memory Throughput % 43.75
+ DRAM Throughput % 43.75
+ Duration ms 154.88
+ Compute (SM) Throughput % 14.76
+ Memory Throughput Gbyte/s 680.43
+ Block Size 128
+ Grid Size 128
+ Registers Per Thread register/thread 255
+ Theoretical Occupancy % 12.50
+ Achieved Occupancy % 7.61
+== flash_attn (flash_bwd)
+ void flash_bwd_dot_do_o_kernel<1, Flash_bwd_kernel_traits<128, 64, 128, 8, 2, 4, 2, 0, 0, bfloat16_t, Flash_kernel_traits<128, 64, 128, 8, bfloat16_t>>>(Flash_bwd_params) (128, 1, 128)x(256, 1, 1), Context 1, Stream 7, Device 0, CC 8.0
+ Memory Throughput % 85.20
+ DRAM Throughput % 85.20
+ Duration us 802.08
+ Compute (SM) Throughput % 11.68
+ Memory Throughput Tbyte/s 1.32
+ Block Size 256
+ Grid Size 16384
+ Registers Per Thread register/thread 49
+ Theoretical Occupancy % 50
+ Achieved Occupancy % 40.70

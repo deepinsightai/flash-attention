@@ -1,0 +1,5 @@
+
+=== [preflight] start, elapsed 0 min, ~6 min est: finds crashing wrappers in minutes instead of mid-sweep
+=== [preflight] ok in 2.3 min (estimate 6)
+
+manifest: /home/ubuntu/session_a100/manifest.json (29 files hashed). Download the session folder, verify the hashes, and only then decide about the instance.

@@ -1,0 +1,9 @@
+GPU: NVIDIA A100-SXM4-40GB 40GB (cc 8.0), torch 2.8.0+cu128, writing to results_primary_performer_split/nvidia-a100-sxm4-40gb-40gb
+ok   performer      causal    forward_backward N=512     median     4.721 ms
+ok   performer      causal    forward_backward N=1024    median     8.893 ms
+ok   performer      causal    forward_backward N=2048    median    15.107 ms
+ok   performer      causal    forward_backward N=4096    median    29.395 ms
+ok   performer      causal    forward_backward N=8192    median    60.752 ms
+ok   performer      causal    forward_backward N=16384   median   120.102 ms
+ok   performer      causal    forward_backward N=32768   median   242.050 ms
+ok   performer      causal    forward_backward N=65536   median   511.325 ms

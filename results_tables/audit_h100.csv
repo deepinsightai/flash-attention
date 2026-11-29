@@ -1,0 +1,4 @@
+stage,rows,methods,min_repeats,audit,commit,torch,gpu
+lineage_S1,4350,10,10,pass,0673d0d+working-tree-hopper-20261129-0119,2.8.0+cu128,NVIDIA H100 PCIe 80GB
+lineage_S2,1920,4,10,pass,0673d0d+working-tree-hopper-20261129-0119,2.8.0+cu128,NVIDIA H100 PCIe 80GB
+lineage_triton,2040,7,10,pass,0673d0d+working-tree-hopper-20261129-0119,2.8.0+cu128,NVIDIA H100 PCIe 80GB

@@ -1,0 +1,7 @@
+$ bash -c 'sudo nvidia-smi -pm 1 && sudo nvidia-smi -lgc 1050,1050 && nvidia-smi --query-gpu=clocks.sm,clocks.max.sm --format=csv'
+Persistence mode is already Enabled for GPU 00000000:06:00.0.
+All done.
+GPU clocks set to "(gpuClkMin 1050, gpuClkMax 1050)" for GPU 00000000:06:00.0
+All done.
+clocks.current.sm [MHz], clocks.max.sm [MHz]
+1050 MHz, 1755 MHz

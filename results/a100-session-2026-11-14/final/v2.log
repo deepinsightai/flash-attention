@@ -1,0 +1,124 @@
+=== [0 min] 1 waiting for the first Nsight run
+=== [0 min] 2 re-tune ALL groups with the fixed early-stop (first tuning abandoned most candidates)
+GPU NVIDIA A100-SXM4-40GB 40GB, smem/block 163 KB, batch 1 x heads 128, d 128, bfloat16
+fa1 fwd                best (32, 128, 4, 2) geo-mean     5.298 ms | default     6.170 ms | x1.16 | 60 candidates, 29 s
+fa1 bwd                best (16, 64, 4, 1) geo-mean    17.199 ms | default    18.403 ms | x1.07 | 46 candidates, 152 s
+fa2 fwd                best (128, 32, 4, 3) geo-mean     5.720 ms | default     6.662 ms | x1.16 | 44 candidates, 85 s
+fa2 bwd                best (32, 64, 4, 1) geo-mean    26.490 ms | default    26.490 ms | x1.00 | 46 candidates, 225 s
+fa2 bwd_dq             best (128, 32, 4, 2) geo-mean    24.810 ms | default    26.491 ms | x1.07 | 34 candidates, 215 s
+bmm[naive]             best (128, 64, 64, 4, 3) geo-mean    11.463 ms | default    13.239 ms | x1.15 | 100 candidates, 88 s
+softmax[naive]         best (1024, 8) geo-mean    11.142 ms | default    11.453 ms | x1.03 | 20 candidates, 14 s
+bmm[rabe_staats]       best (128, 64, 64, 4, 3) geo-mean    36.270 ms | default    40.080 ms | x1.11 | 100 candidates, 151 s
+rs_elem[rabe_staats]   best (16, 2) geo-mean    36.251 ms | default    36.294 ms | x1.00 | 12 candidates, 15 s
+wrote /home/ubuntu/bench/configs/tuning/nvidia-a100-sxm4-40gb-40gb.json
+=== [16 min] 3 correctness
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+76 passed, 1 warning in 41.94s
+dtype bf16, N 1024, heads 128, d 128
+method               mask         max_abs       rmse  verdict
+naive                noncausal     0.0082    0.00030  ok
+naive                causal        0.0239    0.00056  ok
+rabe_staats          noncausal     0.0076    0.00021  ok
+rabe_staats          causal        0.0124    0.00040  ok
+performer            noncausal     3.6564    0.28905  approximate
+performer            causal        4.4063    0.33802  approximate
+linformer            noncausal     8.2927    0.54810  approximate
+sdpa_flash           noncausal     0.0012    0.00011  ok
+sdpa_flash           causal        0.0083    0.00025  ok
+sdpa_efficient       noncausal     0.0012    0.00011  ok
+sdpa_efficient       causal        0.0083    0.00025  ok
+sdpa_math            noncausal     0.0010    0.00009  ok
+sdpa_math            causal        0.0078    0.00020  ok
+flash_attn           noncausal     0.0012    0.00011  ok
+flash_attn           causal        0.0083    0.00025  ok
+flash_attn_v1        noncausal          -          -  UNAVAILABLE (ImportError)
+flash_attn_v1        causal             -          -  UNAVAILABLE (ImportError)
+tutorial_fa2         noncausal          -          -  UNAVAILABLE (NotImplementedError)
+tutorial_fa2         causal             -          -  UNAVAILABLE (NotImplementedError)
+triton_naive         noncausal     0.0061    0.00022  ok
+triton_naive         causal        0.0159    0.00044  ok
+triton_rabe_staats   noncausal     0.0012    0.00012  ok
+triton_rabe_staats   causal        0.0083    0.00025  ok
+triton_fa1           noncausal     0.0012    0.00011  ok
+triton_fa1           causal        0.0083    0.00025  ok
+triton_fa2           noncausal     0.0011    0.00011  ok
+triton_fa2           causal        0.0083    0.00024  ok
+triton_fa3           noncausal     0.0011    0.00011  ok
+triton_fa3           causal        0.0083    0.00024  ok
+triton_fa4           noncausal     0.0019    0.00012  ok
+triton_fa4           causal        0.0083    0.00026  ok
+dtype bf16, N 1024, heads 128, d 128
+method               mask         max_abs       rmse  verdict
+flash_attn_v1        noncausal     0.0018    0.00012  ok
+flash_attn_v1        causal        0.0092    0.00025  ok
+=== [17 min] 4a RQ2 v2 BF16
+GPU: NVIDIA A100-SXM4-40GB 40GB (cc 8.0), torch 2.8.0+cu128, writing to results_rq2_v2/nvidia-a100-sxm4-40gb-40gb
+ok   triton_naive   noncausal forward          N=1024    median     1.418 ms
+ok   triton_naive   noncausal forward          N=2048    median     4.666 ms
+ok   triton_naive   noncausal forward          N=4096    median    15.684 ms
+ok   triton_naive   noncausal forward          N=8192    median    62.820 ms
+OOM  triton_naive noncausal forward N=16384; skipping larger N
+ok   triton_rabe_staats noncausal forward          N=1024    median     1.861 ms
+ok   triton_rabe_staats noncausal forward          N=2048    median     6.038 ms
+ok   triton_rabe_staats noncausal forward          N=4096    median    22.304 ms
+ok   triton_rabe_staats noncausal forward          N=8192    median    83.881 ms
+ok   triton_rabe_staats noncausal forward          N=16384   median   338.478 ms
+ok   triton_fa1     noncausal forward          N=1024    median     1.919 ms
+ok   triton_fa1     noncausal forward          N=2048    median     6.897 ms
+ok   triton_fa1     noncausal forward          N=4096    median    26.545 ms
+ok   triton_fa1     noncausal forward          N=8192    median   104.032 ms
+ok   triton_fa1     noncausal forward          N=16384   median   413.068 ms
+ok   triton_fa2     noncausal forward          N=1024    median     0.540 ms
+ok   triton_fa2     noncausal forward          N=2048    median     1.666 ms
+ok   triton_fa2     noncausal forward          N=4096    median     6.254 ms
+ok   triton_fa2     noncausal forward          N=8192    median    24.906 ms
+ok   triton_fa2     noncausal forward          N=16384   median    99.879 ms
+ok   flash_attn     noncausal forward          N=1024    median     0.444 ms
+ok   flash_attn     noncausal forward          N=2048    median     1.340 ms
+ok   flash_attn     noncausal forward          N=4096    median     5.012 ms
+ok   flash_attn     noncausal forward          N=8192    median    20.154 ms
+ok   flash_attn     noncausal forward          N=16384   median    80.693 ms
+ok   triton_naive   causal    forward          N=1024    median     1.284 ms
+ok   triton_naive   causal    forward          N=2048    median     4.118 ms
+ok   triton_naive   causal    forward          N=4096    median    16.742 ms
+ok   triton_naive   causal    forward          N=8192    median    65.958 ms
+OOM  triton_naive causal forward N=16384; skipping larger N
+ok   triton_rabe_staats causal    forward          N=1024    median     1.873 ms
+ok   triton_rabe_staats causal    forward          N=2048    median     5.934 ms
+ok   triton_rabe_staats causal    forward          N=4096    median    22.307 ms
+ok   triton_rabe_staats causal    forward          N=8192    median    63.368 ms
+ok   triton_rabe_staats causal    forward          N=16384   median   212.958 ms
+ok   triton_fa1     causal    forward          N=1024    median     1.182 ms
+ok   triton_fa1     causal    forward          N=2048    median     3.789 ms
+ok   triton_fa1     causal    forward          N=4096    median    13.816 ms
+ok   triton_fa1     causal    forward          N=8192    median    52.367 ms
+ok   triton_fa1     causal    forward          N=16384   median   205.281 ms
+ok   triton_fa2     causal    forward          N=1024    median     0.453 ms
+ok   triton_fa2     causal    forward          N=2048    median     1.199 ms
+ok   triton_fa2     causal    forward          N=4096    median     3.968 ms
+ok   triton_fa2     causal    forward          N=8192    median    14.750 ms
+ok   triton_fa2     causal    forward          N=16384   median    57.337 ms
+ok   flash_attn     causal    forward          N=1024    median     0.341 ms
+ok   flash_attn     causal    forward          N=2048    median     0.861 ms
+ok   flash_attn     causal    forward          N=4096    median     2.773 ms
+ok   flash_attn     causal    forward          N=8192    median    10.733 ms
+ok   flash_attn     causal    forward          N=16384   median    41.860 ms
+ok   triton_naive   noncausal forward_backward N=1024    median     2.989 ms
+ok   triton_naive   noncausal forward_backward N=2048    median    10.518 ms
+ok   triton_naive   noncausal forward_backward N=4096    median    41.027 ms
+OOM  triton_naive noncausal forward_backward N=8192; skipping larger N
+ok   triton_rabe_staats noncausal forward_backward N=1024    median     5.446 ms
+ok   triton_rabe_staats noncausal forward_backward N=2048    median    19.173 ms
+ok   triton_rabe_staats noncausal forward_backward N=4096    median    70.466 ms
+ok   triton_rabe_staats noncausal forward_backward N=8192    median   273.504 ms
+ok   triton_rabe_staats noncausal forward_backward N=16384   median  1098.755 ms
+ok   triton_fa1     noncausal forward_backward N=1024    median     6.120 ms
+ok   triton_fa1     noncausal forward_backward N=2048    median    22.986 ms
+ok   triton_fa1     noncausal forward_backward N=4096    median    88.992 ms
+ok   triton_fa1     noncausal forward_backward N=8192    median   354.401 ms
+ok   triton_fa1     noncausal forward_backward N=16384   median  1407.317 ms
+ok   triton_fa2     noncausal forward_backward N=1024    median     2.290 ms
+ok   triton_fa2     noncausal forward_backward N=2048    median     7.835 ms
+ok   triton_fa2     noncausal forward_backward N=4096    median    30.405 ms
+ok   triton_fa2     noncausal forward_backward N=8192    median   119.813 ms
+04:21:49 paused a100_v2.sh after tuning (stage 3 not run)

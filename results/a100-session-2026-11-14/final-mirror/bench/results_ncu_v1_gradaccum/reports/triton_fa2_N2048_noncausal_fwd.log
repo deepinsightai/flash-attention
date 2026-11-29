@@ -1,0 +1,4 @@
+==PROF== Connected to process 36797 (/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12)
+==PROF== Profiling "_fa2_fwd_kernel" - 0: 0%....50%....100% - 6 passes
+==PROF== Disconnected from process 36797
+==PROF== Report: /home/ubuntu/bench/results_ncu/reports/triton_fa2_N2048_noncausal_fwd.ncu-rep

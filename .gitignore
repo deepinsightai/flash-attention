@@ -12,7 +12,6 @@ env/
 .ipynb_checkpoints/
 
 # Experiment outputs
-results/
 outputs/
 *.log
 
@@ -21,3 +20,35 @@ outputs/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local run helpers and stray files
+COMMIT
+.upload-files.txt
+0f72783+working-tree-*
+*.zip
+
+# Local-only organisation (kept on disk, not committed)
+archive/
+course/
+data/raw/
+
+# Large Nsight reports and LaTeX build output
+*.ncu-rep
+*.aux
+*.bbl
+*.blg
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.tar.gz
+
+# Final deliverables that the blanket *.pdf rule would drop
+!paper/final_paper.pdf
+!paper/non_experimental.pdf
+!paper/figures/*.pdf
+!proposal/proposal.pdf
+
+# Curated result logs are data, keep them
+!results/**/*.log

@@ -1,0 +1,7 @@
+stage,rows,methods,min_repeats,min_sizes,audit,gpus,commits
+rq1_S1,4330,10,10,6,pass,1,0673d0d+working-tree-20261128-2259
+rq1_S2,4330,10,10,6,pass,1,0673d0d+working-tree-20261128-2259
+rq1_S3,3410,10,10,3,9 series have fewer than 4 input sizes (cannot fit a scaling curve),1,0673d0d+working-tree-20261128-2259
+rq1_S4,2630,10,10,2,18 series have fewer than 4 input sizes (cannot fit a scaling curve),1,0673d0d+working-tree-20261128-2259
+rq2_h128,3270,12,10,3,15 series have fewer than 4 input sizes (cannot fit a scaling curve),1,0673d0d+working-tree-20261128-2259
+rq2_h8,1820,4,10,6,pass,1,0673d0d+working-tree-20261128-2259

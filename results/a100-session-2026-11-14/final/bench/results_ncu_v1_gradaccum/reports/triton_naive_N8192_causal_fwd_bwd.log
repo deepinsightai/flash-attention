@@ -1,0 +1,29 @@
+==PROF== Connected to process 43101 (/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/bench/scripts/profile_target.py", line 59, in <module>
+    main()
+  File "/home/ubuntu/bench/scripts/profile_target.py", line 47, in main
+    call()
+  File "/home/ubuntu/bench/scripts/profile_target.py", line 41, in call
+    out.backward(grad)
+  File "/home/ubuntu/bench-venv/lib/python3.12/site-packages/torch/_tensor.py", line 647, in backward
+    torch.autograd.backward(
+  File "/home/ubuntu/bench-venv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 354, in backward
+    _engine_run_backward(
+  File "/home/ubuntu/bench-venv/lib/python3.12/site-packages/torch/autograd/graph.py", line 829, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/bench-venv/lib/python3.12/site-packages/torch/autograd/function.py", line 311, in apply
+    return user_fn(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/bench/bench/triton_attn/naive.py", line 172, in backward
+    dp = bmm(do3, v3, tb=True)                        # dO V^T
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/bench/bench/triton_attn/naive.py", line 70, in bmm
+    out = torch.empty((BH, M, N), device=a.device, dtype=out_dtype or a.dtype)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 GiB. GPU 0 has a total capacity of 39.49 GiB of which 5.97 GiB is free. Including non-PyTorch memory, this process has 33.52 GiB memory in use. Of the allocated memory 17.50 GiB is allocated by PyTorch, and 15.50 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+==PROF== Disconnected from process 43101
+==ERROR== The application returned an error code (1).

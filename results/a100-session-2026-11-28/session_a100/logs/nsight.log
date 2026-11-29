@@ -1,0 +1,7 @@
+$ bash scripts/ncu_rq2.sh
+=== 08:24:17 waiting for the timed sweeps to finish
+=== 08:24:17 timed sweeps finished
+=== 08:24:17 installing Nsight Compute
+Terminated
+Terminated
+Nsight Compute not available; stopping

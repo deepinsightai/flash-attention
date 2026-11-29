@@ -1,0 +1,7 @@
+method,gpu,precision,mask,pass_type,N,batch_size,head_dim,heads,input_scale,timestamp_utc
+triton_naive,NVIDIA H100 PCIe 80GB,BF16,noncausal,forward,16384,1,128,128,1.0,2026-11-29T09:00:39Z
+triton_naive,NVIDIA H100 PCIe 80GB,BF16,causal,forward,16384,1,128,128,1.0,2026-11-29T09:00:59Z
+triton_naive,NVIDIA H100 PCIe 80GB,BF16,noncausal,backward,16384,1,128,128,1.0,2026-11-29T09:01:15Z
+triton_naive,NVIDIA H100 PCIe 80GB,BF16,causal,backward,16384,1,128,128,1.0,2026-11-29T09:02:17Z
+triton_naive,NVIDIA H100 PCIe 80GB,BF16,noncausal,forward_backward,16384,1,128,128,1.0,2026-11-29T09:02:56Z
+triton_naive,NVIDIA H100 PCIe 80GB,BF16,causal,forward_backward,16384,1,128,128,1.0,2026-11-29T09:04:00Z

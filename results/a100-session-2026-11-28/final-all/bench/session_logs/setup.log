@@ -1,0 +1,33 @@
+
+=== [0s] GPU
+NVIDIA A100-SXM4-40GB, 40960 MiB, 8.0, 570.148.08
+
+=== [0s] uv and Python 3.12 venv at /home/ubuntu/bench-venv
+downloading uv 0.13.10 x86_64-unknown-linux-gnu
+installing to /home/ubuntu/.local/bin
+  uv
+  uvx
+everything's installed!
+
+=== [1s] PyTorch 2.8.0
+Using Python 3.12.16 environment at: /home/ubuntu/bench-venv
+Checked 1 package in 2ms
+Using Python 3.12.16 environment at: /home/ubuntu/bench-venv
+Checked 13 packages in 3ms
+
+=== [1s] flash-attn 2.8.3.post2
+already installed: 2.8.3.post2
+
+=== [4s] environment record
+gpu: NVIDIA A100-SXM4-40GB 40GB
+gpu_mem_gb: 39.49
+compute_capability: 8.0
+sm_count: 108
+torch_version: 2.8.0+cu128
+cuda_version: 12.8
+triton_version: 3.4.0
+driver_version: 570.148.08
+git_commit: 0673d0d+working-tree-20261128-2259
+flash_attn_version: 2.8.3.post2
+
+=== [6s] done. Activate with: source /home/ubuntu/bench-venv/bin/activate
