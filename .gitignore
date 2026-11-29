@@ -49,6 +49,7 @@ data/raw/
 !paper/non_experimental.pdf
 !paper/figures/*.pdf
 !proposal/proposal.pdf
+!slides/*.pdf
 
 # Curated result logs are data, keep them
 !results/**/*.log
