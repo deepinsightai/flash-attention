@@ -50,6 +50,7 @@ data/raw/
 !paper/figures/*.pdf
 !proposal/proposal.pdf
 !slides/*.pdf
+!figures/**/*.pdf
 
 # Curated result logs are data, keep them
 !results/**/*.log
